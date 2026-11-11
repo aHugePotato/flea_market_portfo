@@ -1,0 +1,75 @@
+"use client"
+import NLink from "@/components/NLink"
+import { CustomIconButton } from "@/components/CustomMuiComponents";
+import HomeIcon from '@mui/icons-material/Home';
+import Box from "@mui/material/Box";
+import InputBase from "@mui/material/InputBase";
+import SearchIcon from '@mui/icons-material/Search';
+import Button from "@mui/material/Button";
+import Popover from '@mui/material/Popover'
+import { useState, MouseEvent } from "react";
+import Paper from "@mui/material/Paper";
+
+export default function () {
+  const [MobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const mobileMenu = (
+    <Box sx={{
+      display: { xs: (MobileMenuOpen ? "block" : "none"), md: "none" },
+      position: "fixed", top: "0px", left: "0px",
+      width: "100%",
+      height: "100%"
+    }}
+      onClick={e => { if (e.target === e.currentTarget) setMobileMenuOpen(false) }
+      }
+    >
+      <Paper sx={
+        {
+          width: "100%",
+          borderRadius: "0px",
+          boxShadow: "0px 0px 30px rgb(0 0 0 / 0.5)"
+        }}>
+        <Box sx={{ px: "2em", py: "0.5em" }}>
+          <SearchBar sx={{ width: "100%", borderRadius: "100em" }} />
+        </Box>
+      </Paper>
+    </Box >
+  )
+
+  return (
+    <Box component="nav" sx={{
+      width: "100%", height: "3em", top: "0px", px: "0.5em", position: "sticky", zIndex: 2,
+      display: "flex", alignItems: "center", justifyContent: "space-between",
+      backgroundColor: "white", borderBottom: "1px solid", borderColor: "borderGray.main"
+    }}>
+      <CustomIconButton href="/" component={NLink} size="small" sx={{ borderRadius: "0.4em" }} aria-label="ホームボタン">
+        <HomeIcon sx={{ color: "primary.dark", }} />
+      </CustomIconButton>
+
+      <SearchBar sx={{ display: { xs: "none", md: "flex" } }} />
+      <Box sx={{ display: "flex", gap: "0.5em" }}>
+        <CustomIconButton size="small" sx={{ borderRadius: "0.4em", display: { md: "none" } }} aria-label="検索ボタン"
+          onClick={() => setMobileMenuOpen(true)}>
+          <SearchIcon sx={{ color: "primary.dark" }} />
+        </CustomIconButton>
+        <Box>
+          <Button variant="contained" disableElevation sx={{ fontSize: "0.7em" }}>ログイン</Button>
+        </Box>
+      </Box>
+      {mobileMenu}
+    </Box>
+  );
+}
+
+function SearchBar({ sx }: { sx?: object }) {
+  return (
+    <Box sx={{
+      pl: "1em", width: "400px", height: "2.25em", border: "1px solid", borderColor: "borderGray.main", borderRadius: "0.4em",
+      overflow: "hidden", display: "flex", backgroundColor: "#F4F4F4", ...sx
+    }}>
+      <InputBase placeholder="何をお探しですか" inputProps={{ 'aria-label': '検索' }} sx={{ flexGrow: 1, }} />
+      <CustomIconButton sx={{ width: "1.5em", borderRadius: "0px", ":hover": { backgroundColor: "transparent" } }}>
+        <SearchIcon sx={{ color: "primary.dark", ":hover": { fontSize: "1.2em" } }} />
+      </CustomIconButton>
+    </Box>
+  )
+}
