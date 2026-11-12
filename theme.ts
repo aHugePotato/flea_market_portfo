@@ -27,7 +27,7 @@ const theme = createTheme({
         }
     },
     typography: {
-        fontFamily: 'var(--font-mplus1)',
+        fontFamily: 'var(--font-themeFont)',
     },
 })
 
