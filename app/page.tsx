@@ -1,4 +1,3 @@
-"use client"
 import prisma from "@/lib/prisma";
 import Box from "@mui/material/Box";
 import Image from 'next/image'
@@ -13,6 +12,8 @@ export default async function Home({
 }) {
   const awaitedSearchParams = await searchParams
   let curPage: number = Number(awaitedSearchParams.page || 1)
+  let pageCount = await prisma.item.count()
+  pageCount = pageCount % 24 ? pageCount / 24 + 1 : pageCount / 24
 
   let items = await prisma.item.findMany({
     skip: (curPage - 1) * 24,
@@ -23,12 +24,14 @@ export default async function Home({
     <>
       <Box sx={{
         minHeight: "100%", py: "50px", px: { xs: "10px", sm: "50px" },
-        display: "flex", justifyContent: "center"
+        display: "flex", justifyContent: "center", minWidth: 0,
       }}>
-        <Box sx={{ minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto", }}>
+        <Box sx={{
+          minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto",
+          "--item-size": "225px",
+          width: { xs: "100%", sm: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1)    + 10px)" },
+        }}>
           <Box sx={{
-            "--item-size": "225px",
-            width: { xs: "100%,", sm: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1)    + 10px)" },
           }}>
             <p style={{ fontSize: "1.5em", fontWeight: "bold", marginTop: 0 }}>新着商品</p>
             <Box sx={{
@@ -42,7 +45,7 @@ export default async function Home({
                     position: "absolute", width: "100%", height: "100%", zIndex: 1,
                     borderRadius: "8px", "&:hover": { backgroundColor: "rgb(0 0 0 / 0.05)" }
                   }}>
-                    <NLink href={`/item/${i.id}`} aria-label="商品"
+                    <NLink href={`/item/${i.id}`} aria-label={i.name}
                       style={{ display: "block", width: "100%", height: "100%" }} />
                   </Box>
                   <Box sx={{
@@ -60,7 +63,7 @@ export default async function Home({
             </Box>
           </Box>
           <Box sx={{ mt: "20ppx", display: "flex", justifyContent: "center" }}>
-            <Pagination count={10} page={curPage} basePath={"/"} />
+            <Pagination color="primary" count={pageCount} page={curPage} basePath={"/"} />
           </Box>
         </Box>
       </Box>
