@@ -46,3 +46,13 @@ export { Prisma }
  * 
  */
 export type item = Prisma.itemModel
+/**
+ * Model category
+ * 
+ */
+export type category = Prisma.categoryModel
+/**
+ * Model user
+ * 
+ */
+export type user = Prisma.userModel

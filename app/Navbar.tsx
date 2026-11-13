@@ -15,7 +15,7 @@ export default function () {
   const mobileMenu = (
     <Box sx={{
       display: { xs: (MobileMenuOpen ? "block" : "none"), md: "none" },
-      position: "fixed", top: "0px", left: "0px",
+      position: "fixed", top: 0, left: 0,
       width: "100%",
       height: "100%"
     }}
@@ -25,7 +25,7 @@ export default function () {
       <Paper sx={
         {
           width: "100%",
-          borderRadius: "0px",
+          borderRadius: 0,
           boxShadow: "0px 0px 30px rgb(0 0 0 / 0.5)"
         }}>
         <Box sx={{ px: "2em", py: "0.5em" }}>
@@ -67,7 +67,7 @@ function SearchBar({ sx }: { sx?: object }) {
       overflow: "hidden", display: "flex", backgroundColor: "#F4F4F4", ...sx
     }}>
       <InputBase placeholder="何をお探しですか" inputProps={{ 'aria-label': '検索' }} sx={{ flexGrow: 1, }} />
-      <CustomIconButton sx={{ width: "1.5em", borderRadius: "0px", ":hover": { backgroundColor: "transparent" } }}>
+      <CustomIconButton sx={{ width: "1.5em", borderRadius: 0, ":hover": { backgroundColor: "transparent" } }}>
         <SearchIcon sx={{ color: "primary.dark", ":hover": { fontSize: "1.2em" } }} />
       </CustomIconButton>
     </Box>

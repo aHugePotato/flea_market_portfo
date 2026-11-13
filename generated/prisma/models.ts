@@ -9,4 +9,6 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/item'
+export type * from './models/category'
+export type * from './models/user'
 export type * from './commonInputTypes'

@@ -6,7 +6,7 @@ import CssBaseline from '@mui/material/CssBaseline'
 import theme from '@/theme'
 import localFont from 'next/font/local'
 import Navbar from "./Navbar";
-
+import Box from "@mui/material/Box";
 
 const themeFont = localFont({
   src: "../fonts/NotoSansJP-VariableFont_wght.ttf",
@@ -21,7 +21,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ja" className={`${themeFont.className} ${themeFont.variable} `}>
-      <body>
+      <body style={{
+        minHeight: "100vh",
+        margin: 0,
+        display: "grid",
+        gridTemplateRows: "auto 1fr auto",
+      }}>
         <AppRouterCacheProvider>
           <ThemeProvider theme={theme}>
             <CssBaseline />
@@ -29,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </ThemeProvider>
         </AppRouterCacheProvider>
+        <Box component="footer" sx={{ backgroundColor: "#F4F4F4", minHeight: "100px" }}></Box>
       </body>
     </html>
   );

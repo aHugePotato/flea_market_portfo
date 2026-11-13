@@ -8,7 +8,31 @@ datasource db {
 }
 
 model item {
-  id          String  @id @db.Uuid
-  name        String  @db.VarChar(256)
-  description String? @db.VarChar(2048)
+  id                               String    @id @db.Uuid
+  name                             String    @db.VarChar(256)
+  description                      String?   @db.VarChar(2048)
+  conditon                         Int       @default(0)
+  category                         Int?
+  user                             String?   @db.Uuid
+  createdAt                        DateTime? @default(now()) @db.Timestamp(6)
+  category_item_categoryTocategory category? @relation("item_categoryTocategory", fields: [category], references: [id], onDelete: Restrict, map: "fk_item_category")
+  user_item_userTouser             user?     @relation("item_userTouser", fields: [user], references: [id], onDelete: Cascade, map: "fk_item_user")
+}
+
+model category {
+  id                           Int        @id @default(autoincrement())
+  name                         String     @db.VarChar(64)
+  parent                       Int?
+  category                     category?  @relation("categoryTocategory", fields: [parent], references: [id], onDelete: Cascade, map: "fk_category_category")
+  other_category               category[] @relation("categoryTocategory")
+  item_item_categoryTocategory item[]     @relation("item_categoryTocategory")
+}
+
+model user {
+  id                   String  @id @db.Uuid
+  name                 String  @db.Char(64)
+  description          String? @db.VarChar(256)
+  avatar_url           String? @db.VarChar(1024)
+  balance              Int     @default(0)
+  item_item_userTouser item[]  @relation("item_userTouser")
 }
