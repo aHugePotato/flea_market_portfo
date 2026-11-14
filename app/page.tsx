@@ -29,17 +29,17 @@ export default async function Home({
         <Box sx={{
           minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto",
           "--item-size": "225px",
-          width: { xs: "100%", sm: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1)    + 10px)" },
+          width: { xs: "100%", sm: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1))" },
         }}>
-          <Box sx={{
-          }}>
+          <Box sx={{}}>
             <p style={{ fontSize: "1.5em", fontWeight: "bold", marginTop: 0 }}>新着商品</p>
             <Box sx={{
-              display: "flex", flexWrap: "wrap", justifyContent: "flex-start", gap: "10px"
+              display: "grid", gridTemplateColumns:{xs:"repeat(2,1fr)",sm:"repeat(auto-fill,var(--item-size))"}, 
+              gap:"10px", justifyContent:"center"
             }}>
               {items.map((i) => (
                 <Box
-                  sx={{ width: { xs: "calc((100% - 10px) / 2 )", sm: "var(--item-size)" }, position: "relative" }}
+                  sx={{ width: { xs: "100%", sm: "var(--item-size)" }, position: "relative" }}
                   key={i.id}>
                   <Box sx={{
                     position: "absolute", width: "100%", height: "100%", zIndex: 1,
