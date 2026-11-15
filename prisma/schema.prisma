@@ -8,15 +8,16 @@ datasource db {
 }
 
 model item {
-  id                               String    @id @db.Uuid
-  name                             String    @db.VarChar(256)
-  description                      String?   @db.VarChar(2048)
-  conditon                         Int       @default(0)
+  id                               String     @id @db.Uuid
+  name                             String     @db.VarChar(256)
+  description                      String?    @db.VarChar(2048)
+  conditon                         Int        @default(0)
   category                         Int?
-  user                             String?   @db.Uuid
-  createdAt                        DateTime? @default(now()) @db.Timestamp(6)
-  category_item_categoryTocategory category? @relation("item_categoryTocategory", fields: [category], references: [id], onDelete: Restrict, map: "fk_item_category")
-  user_item_userTouser             user?     @relation("item_userTouser", fields: [user], references: [id], onDelete: Cascade, map: "fk_item_user")
+  user                             String?    @db.Uuid
+  createdAt                        DateTime?  @default(now()) @db.Timestamp(6)
+  category_item_categoryTocategory category?  @relation("item_categoryTocategory", fields: [category], references: [id], onDelete: Restrict, map: "fk_item_category")
+  user_item_userTouser             user?      @relation("item_userTouser", fields: [user], references: [id], onDelete: Cascade, map: "fk_item_user")
+  item_img                         item_img[]
 }
 
 model category {
@@ -35,4 +36,11 @@ model user {
   avatar_url           String? @db.VarChar(1024)
   balance              Int     @default(0)
   item_item_userTouser item[]  @relation("item_userTouser")
+}
+
+model item_img {
+  object_id String @id @db.VarChar(64)
+  item_id   String @db.Uuid
+  order     Int
+  item      item   @relation(fields: [item_id], references: [id], onDelete: Cascade, map: "fk_item_img_item")
 }

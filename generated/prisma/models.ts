@@ -11,4 +11,5 @@
 export type * from './models/item'
 export type * from './models/category'
 export type * from './models/user'
+export type * from './models/item_img'
 export type * from './commonInputTypes'

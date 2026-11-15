@@ -37,7 +37,7 @@ export default function () {
 
   return (
     <Box component="nav" sx={{
-      width: "100%", height: "3em", top: "0px", px: "0.5em", position: "sticky", zIndex: 2,
+      width: "100%", height: "3.2em", top: "0px", px: "0.5em", position: "sticky", zIndex: 2,
       display: "flex", alignItems: "center", justifyContent: "space-between",
       backgroundColor: "white", borderBottom: "1px solid", borderColor: "borderGray.main"
     }}>

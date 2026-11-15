@@ -32,3 +32,8 @@ export type category = Prisma.categoryModel
  * 
  */
 export type user = Prisma.userModel
+/**
+ * Model item_img
+ * 
+ */
+export type item_img = Prisma.item_imgModel

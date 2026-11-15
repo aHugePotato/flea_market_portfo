@@ -399,7 +399,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   item: 'item',
   category: 'category',
-  user: 'user'
+  user: 'user',
+  item_img: 'item_img'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "item" | "category" | "user"
+    modelProps: "item" | "category" | "user" | "item_img"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -641,6 +642,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    item_img: {
+      payload: Prisma.$item_imgPayload<ExtArgs>
+      fields: Prisma.item_imgFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.item_imgFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_imgPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.item_imgFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_imgPayload>
+        }
+        findFirst: {
+          args: Prisma.item_imgFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_imgPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.item_imgFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_imgPayload>
+        }
+        findMany: {
+          args: Prisma.item_imgFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_imgPayload>[]
+        }
+        create: {
+          args: Prisma.item_imgCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_imgPayload>
+        }
+        createMany: {
+          args: Prisma.item_imgCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.item_imgCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_imgPayload>[]
+        }
+        delete: {
+          args: Prisma.item_imgDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_imgPayload>
+        }
+        update: {
+          args: Prisma.item_imgUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_imgPayload>
+        }
+        deleteMany: {
+          args: Prisma.item_imgDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.item_imgUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.item_imgUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_imgPayload>[]
+        }
+        upsert: {
+          args: Prisma.item_imgUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_imgPayload>
+        }
+        aggregate: {
+          args: Prisma.Item_imgAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateItem_img>
+        }
+        groupBy: {
+          args: Prisma.item_imgGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Item_imgGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.item_imgCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Item_imgCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -711,6 +786,15 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const Item_imgScalarFieldEnum = {
+  object_id: 'object_id',
+  item_id: 'item_id',
+  order: 'order'
+} as const
+
+export type Item_imgScalarFieldEnum = (typeof Item_imgScalarFieldEnum)[keyof typeof Item_imgScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -952,6 +1036,7 @@ export type GlobalOmitConfig = {
   item?: Prisma.itemOmit
   category?: Prisma.categoryOmit
   user?: Prisma.userOmit
+  item_img?: Prisma.item_imgOmit
 }
 
 /* Types for Logging */
