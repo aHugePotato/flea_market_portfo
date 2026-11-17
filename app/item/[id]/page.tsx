@@ -1,22 +1,54 @@
 import Box from "@mui/material/Box";
 import prisma from "@/lib/prisma";
+import * as z from "zod";
 import { notFound } from "next/navigation";
+import Carousel from "./Carousel";
+import Typography from "@mui/material/Typography";
+import { grey, red } from '@mui/material/colors'
+import Button from "@mui/material/Button";
+import { dateToDateString } from "@/utils/helpers";
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import Image from "next/image";
+import Divider from "@mui/material/Divider";
+import NLink from "@/components/NLink"
+
+export const instant = false
 
 export default async function ({
     params,
 }: {
     params: Promise<{ id: string }>
 }) {
+    const paramsSchema = z.object({ id: z.uuid() })
     let awaitedParams = await params
-    if (!awaitedParams.id)
+    if (!z.validate(paramsSchema, awaitedParams))
         notFound()
     let thisItem = await prisma.item.findUnique({
         where: { id: awaitedParams.id },
-        include: { item_img: true }
+        include: {
+            item_img: { orderBy: { order: "asc" } },
+            user_item_userTouser: {
+                select: {
+                    name: true,
+                    id: true,
+                    prof_pic_oid: true
+                }
+            },
+            category_item_categoryTocategory: true,
+            item_condition: true,
+            _count: {
+                select: { item_like_item_like_itemToitem: true }
+            }
+        }
     })
     if (!thisItem)
         notFound()
-    thisItem?.item_img.sort((a, b) => a.order - b.order)
+
+    let imgPaths = thisItem.item_img.map(a => process.env.R2_URL + a.object_id)
+    if (!imgPaths.length)
+        imgPaths.push("/img/no_image.jpg")
+    let profPicPath = thisItem.user_item_userTouser!.prof_pic_oid
+    profPicPath = profPicPath ? process.env.R2_URL + profPicPath : "/img/no_profile_pic.jpg"
 
     return (
         <Box sx={{
@@ -25,15 +57,64 @@ export default async function ({
         }}>
             <Box sx={{
                 width: "1000px", display: "grid", height: "fit-content",
-                gridTemplateAreas: { xs: '"a a" "b b" "c c"', md: '"a b" "c b"', },
-                gridTemplateColumns: "1fr 400px",
+                gridTemplateAreas: { xs: '"a" "b" "c"', md: '"a b" "c b"', },
+                gridTemplateColumns: { xs: null, md: "1fr 400px" },
             }}>
-                <Box sx={{ gridArea: "a" }}>
-
+                <Carousel imgUrlPaths={imgPaths}
+                    mainImgSizes="(min-width: 600px) 750px, 100vw" sx={{ gridArea: "a" }} />
+                <Box sx={{
+                    gridArea: "b", position: { xs: null, md: "sticky" }, top: "4em", left: 0, alignSelf: "start",
+                    overflow: "auto", pl: { xs: 0, md: "50px" }, pt: { xs: "50px", md: 0 }
+                }}>
+                    <Typography variant="h5" component="h1" >{thisItem.name}</Typography>
+                    <Typography sx={{ mt: "10px", color: grey[800] }}>
+                        {dateToDateString(thisItem.createdAt!)}
+                    </Typography>
+                    <Typography variant="h4" component="p" sx={{ mt: "40px", color: red[600] }} >￥{thisItem.price}
+                        <span style={{ color: "gray", fontSize: "0.5em" }}>&nbsp;税込</span>
+                    </Typography>
+                    <Button variant="contained" disableElevation sx={{ mt: "20px", width: "100%" }}>購入する</Button>
+                    <NLink href={`/user/${thisItem.user_item_userTouser!.id}`}
+                        aria-label={`${thisItem.user_item_userTouser!.name}のプロフィール`}>
+                        <Box sx={{
+                            height: "80px", mt: "50px", borderRadius: "8px", border: "1px solid",
+                            borderColor: "borderGray.main", p: "8px",
+                            backgroundColor: "white", "&:hover": { filter: "brightness(0.98)" },
+                            display: "flex", justifyContent: "space-between", alignItems: "center",
+                        }}>
+                            <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                                <Box sx={{ position: "relative", borderRadius: "50%", overflow: "hidden", width: "50px", height: "50px" }}>
+                                    <Image
+                                        src={profPicPath} alt="プロフィール写真" fill loading="eager"
+                                        style={{ objectFit: 'cover' }}
+                                        sizes="50px">
+                                    </Image>
+                                </Box>
+                                <Box>
+                                    {thisItem.user_item_userTouser!.name}
+                                </Box>
+                            </Box>
+                            <ChevronRightIcon />
+                        </Box>
+                    </NLink>
+                    <Divider sx={{ mt: "40px" }} />
+                    <Typography variant="h6" component="h3" sx={{ mt: "10px" }}>商品の情報</Typography>
+                    <Box sx={{ mt: "20px", display: "grid", gridTemplateColumns: "auto auto", columnGap: "35px" }}>
+                        <Typography>商品の状態</Typography><Typography sx={{ color: grey[600] }}>
+                            {thisItem.item_condition.name}
+                        </Typography>
+                        <Typography>カテゴリー</Typography><Typography sx={{ color: grey[600] }}>
+                            {thisItem.category_item_categoryTocategory!.name}
+                        </Typography>
+                    </Box>
                 </Box>
-                <Box sx={{ gridArea: "b" }}>b</Box>
-                <Box sx={{ gridArea: "c" }}>c</Box>
+                <Box sx={{ gridArea: "c" }}>
+                    <Divider sx={{ mt: "75px" }} />
+                    <Typography variant="h6" component="h3" sx={{ mt: "10px" }}>商品の説明</Typography>
+                    <Typography sx={{ mt: "10px" }}>{thisItem.description}</Typography>
+                </Box>
             </Box>
         </Box>
     )
 }
+

@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box"
 import Image from "next/image"
 import NLink from "./NLink"
+import Typography from "@mui/material/Typography"
 
 export default function ({ title, imgUrl, linkUrlPath, sx , imageSizes}: {
     title: string,
@@ -29,7 +30,7 @@ export default function ({ title, imgUrl, linkUrlPath, sx , imageSizes}: {
                     style={{ objectFit: 'cover' }}
                     sizes={imageSizes}></Image>
             </Box>
-            <p style={{ marginLeft: "0.5em", marginRight: "0.5em", }}>{title}</p>
+            <Typography style={{ marginLeft: "0.5em", marginRight: "0.5em", }}>{title}</Typography>
         </Box>
     )
 }

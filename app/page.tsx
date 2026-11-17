@@ -6,6 +6,7 @@ import Pagination from "@/components/Pagination";
 import Typography from "@mui/material/Typography";
 import ItemCard from "@/components/ItemCard";
 
+export const instant = false
 
 export default async function Home({
   searchParams,
@@ -19,7 +20,15 @@ export default async function Home({
 
   let items = await prisma.item.findMany({
     skip: (curPage - 1) * 24,
-    take: 24
+    take: 24,
+    select: {
+      id: true,
+      name: true,
+      item_img: {
+        orderBy: { order: "asc" },
+        take: 1
+      }
+    }
   })
 
   return (
@@ -43,11 +52,12 @@ export default async function Home({
                 sx={{ fontWeight: "bold", mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
                 新着商品
               </Typography>
-              {items.map((i) => (
-                <ItemCard title={i.name} imgUrl={`/img/no_image.jpg`} linkUrlPath={`/item/${i.id}`}
-                  imageSizes="(50vw, (min-width: 600px) 225px"
-                  sx={{ width: { xs: "100%", md: "var(--item-size)" } }} key={i.id} />
-              ))}
+              {items.map((a) => {
+                let imgUrl = a.item_img.length ? process.env.R2_URL! + a.item_img[0].object_id : "/img/no_image.jpg"
+                return (<ItemCard title={a.name} imgUrl={imgUrl} linkUrlPath={`/item/${a.id}`}
+                  imageSizes="(min-width: 600px) 225px, 50vw"
+                  sx={{ width: { xs: "100%", md: "var(--item-size)" } }} key={a.id} />)
+              })}
             </Box>
           </Box>
           <Box sx={{ mt: "20ppx", display: "flex", justifyContent: "center" }}>

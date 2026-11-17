@@ -400,7 +400,9 @@ export const ModelName = {
   item: 'item',
   category: 'category',
   user: 'user',
-  item_img: 'item_img'
+  item_img: 'item_img',
+  item_like: 'item_like',
+  item_condition: 'item_condition'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -416,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "item" | "category" | "user" | "item_img"
+    modelProps: "item" | "category" | "user" | "item_img" | "item_like" | "item_condition"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -716,6 +718,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    item_like: {
+      payload: Prisma.$item_likePayload<ExtArgs>
+      fields: Prisma.item_likeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.item_likeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_likePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.item_likeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_likePayload>
+        }
+        findFirst: {
+          args: Prisma.item_likeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_likePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.item_likeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_likePayload>
+        }
+        findMany: {
+          args: Prisma.item_likeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_likePayload>[]
+        }
+        create: {
+          args: Prisma.item_likeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_likePayload>
+        }
+        createMany: {
+          args: Prisma.item_likeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.item_likeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_likePayload>[]
+        }
+        delete: {
+          args: Prisma.item_likeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_likePayload>
+        }
+        update: {
+          args: Prisma.item_likeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_likePayload>
+        }
+        deleteMany: {
+          args: Prisma.item_likeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.item_likeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.item_likeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_likePayload>[]
+        }
+        upsert: {
+          args: Prisma.item_likeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_likePayload>
+        }
+        aggregate: {
+          args: Prisma.Item_likeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateItem_like>
+        }
+        groupBy: {
+          args: Prisma.item_likeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Item_likeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.item_likeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Item_likeCountAggregateOutputType> | number
+        }
+      }
+    }
+    item_condition: {
+      payload: Prisma.$item_conditionPayload<ExtArgs>
+      fields: Prisma.item_conditionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.item_conditionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_conditionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.item_conditionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_conditionPayload>
+        }
+        findFirst: {
+          args: Prisma.item_conditionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_conditionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.item_conditionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_conditionPayload>
+        }
+        findMany: {
+          args: Prisma.item_conditionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_conditionPayload>[]
+        }
+        create: {
+          args: Prisma.item_conditionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_conditionPayload>
+        }
+        createMany: {
+          args: Prisma.item_conditionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.item_conditionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_conditionPayload>[]
+        }
+        delete: {
+          args: Prisma.item_conditionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_conditionPayload>
+        }
+        update: {
+          args: Prisma.item_conditionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_conditionPayload>
+        }
+        deleteMany: {
+          args: Prisma.item_conditionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.item_conditionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.item_conditionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_conditionPayload>[]
+        }
+        upsert: {
+          args: Prisma.item_conditionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$item_conditionPayload>
+        }
+        aggregate: {
+          args: Prisma.Item_conditionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateItem_condition>
+        }
+        groupBy: {
+          args: Prisma.item_conditionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Item_conditionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.item_conditionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Item_conditionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -762,7 +912,8 @@ export const ItemScalarFieldEnum = {
   conditon: 'conditon',
   category: 'category',
   user: 'user',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  price: 'price'
 } as const
 
 export type ItemScalarFieldEnum = (typeof ItemScalarFieldEnum)[keyof typeof ItemScalarFieldEnum]
@@ -781,7 +932,7 @@ export const UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
-  avatar_url: 'avatar_url',
+  prof_pic_oid: 'prof_pic_oid',
   balance: 'balance'
 } as const
 
@@ -795,6 +946,23 @@ export const Item_imgScalarFieldEnum = {
 } as const
 
 export type Item_imgScalarFieldEnum = (typeof Item_imgScalarFieldEnum)[keyof typeof Item_imgScalarFieldEnum]
+
+
+export const Item_likeScalarFieldEnum = {
+  id: 'id',
+  item: 'item',
+  user: 'user'
+} as const
+
+export type Item_likeScalarFieldEnum = (typeof Item_likeScalarFieldEnum)[keyof typeof Item_likeScalarFieldEnum]
+
+
+export const Item_conditionScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type Item_conditionScalarFieldEnum = (typeof Item_conditionScalarFieldEnum)[keyof typeof Item_conditionScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1037,6 +1205,8 @@ export type GlobalOmitConfig = {
   category?: Prisma.categoryOmit
   user?: Prisma.userOmit
   item_img?: Prisma.item_imgOmit
+  item_like?: Prisma.item_likeOmit
+  item_condition?: Prisma.item_conditionOmit
 }
 
 /* Types for Logging */

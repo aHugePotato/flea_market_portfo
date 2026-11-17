@@ -54,7 +54,9 @@ export const ModelName = {
   item: 'item',
   category: 'category',
   user: 'user',
-  item_img: 'item_img'
+  item_img: 'item_img',
+  item_like: 'item_like',
+  item_condition: 'item_condition'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -80,7 +82,8 @@ export const ItemScalarFieldEnum = {
   conditon: 'conditon',
   category: 'category',
   user: 'user',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  price: 'price'
 } as const
 
 export type ItemScalarFieldEnum = (typeof ItemScalarFieldEnum)[keyof typeof ItemScalarFieldEnum]
@@ -99,7 +102,7 @@ export const UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
-  avatar_url: 'avatar_url',
+  prof_pic_oid: 'prof_pic_oid',
   balance: 'balance'
 } as const
 
@@ -113,6 +116,23 @@ export const Item_imgScalarFieldEnum = {
 } as const
 
 export type Item_imgScalarFieldEnum = (typeof Item_imgScalarFieldEnum)[keyof typeof Item_imgScalarFieldEnum]
+
+
+export const Item_likeScalarFieldEnum = {
+  id: 'id',
+  item: 'item',
+  user: 'user'
+} as const
+
+export type Item_likeScalarFieldEnum = (typeof Item_likeScalarFieldEnum)[keyof typeof Item_likeScalarFieldEnum]
+
+
+export const Item_conditionScalarFieldEnum = {
+  id: 'id',
+  name: 'name'
+} as const
+
+export type Item_conditionScalarFieldEnum = (typeof Item_conditionScalarFieldEnum)[keyof typeof Item_conditionScalarFieldEnum]
 
 
 export const SortOrder = {

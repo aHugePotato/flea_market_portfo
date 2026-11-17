@@ -37,3 +37,13 @@ export type user = Prisma.userModel
  * 
  */
 export type item_img = Prisma.item_imgModel
+/**
+ * Model item_like
+ * 
+ */
+export type item_like = Prisma.item_likeModel
+/**
+ * Model item_condition
+ * 
+ */
+export type item_condition = Prisma.item_conditionModel

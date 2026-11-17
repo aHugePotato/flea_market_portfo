@@ -29,11 +29,13 @@ export type AggregateItem = {
 export type ItemAvgAggregateOutputType = {
   conditon: number | null
   category: number | null
+  price: number | null
 }
 
 export type ItemSumAggregateOutputType = {
   conditon: number | null
   category: number | null
+  price: number | null
 }
 
 export type ItemMinAggregateOutputType = {
@@ -44,6 +46,7 @@ export type ItemMinAggregateOutputType = {
   category: number | null
   user: string | null
   createdAt: Date | null
+  price: number | null
 }
 
 export type ItemMaxAggregateOutputType = {
@@ -54,6 +57,7 @@ export type ItemMaxAggregateOutputType = {
   category: number | null
   user: string | null
   createdAt: Date | null
+  price: number | null
 }
 
 export type ItemCountAggregateOutputType = {
@@ -64,6 +68,7 @@ export type ItemCountAggregateOutputType = {
   category: number
   user: number
   createdAt: number
+  price: number
   _all: number
 }
 
@@ -71,11 +76,13 @@ export type ItemCountAggregateOutputType = {
 export type ItemAvgAggregateInputType = {
   conditon?: true
   category?: true
+  price?: true
 }
 
 export type ItemSumAggregateInputType = {
   conditon?: true
   category?: true
+  price?: true
 }
 
 export type ItemMinAggregateInputType = {
@@ -86,6 +93,7 @@ export type ItemMinAggregateInputType = {
   category?: true
   user?: true
   createdAt?: true
+  price?: true
 }
 
 export type ItemMaxAggregateInputType = {
@@ -96,6 +104,7 @@ export type ItemMaxAggregateInputType = {
   category?: true
   user?: true
   createdAt?: true
+  price?: true
 }
 
 export type ItemCountAggregateInputType = {
@@ -106,6 +115,7 @@ export type ItemCountAggregateInputType = {
   category?: true
   user?: true
   createdAt?: true
+  price?: true
   _all?: true
 }
 
@@ -203,6 +213,7 @@ export type ItemGroupByOutputType = {
   category: number | null
   user: string | null
   createdAt: Date | null
+  price: number
   _count: ItemCountAggregateOutputType | null
   _avg: ItemAvgAggregateOutputType | null
   _sum: ItemSumAggregateOutputType | null
@@ -236,9 +247,12 @@ export type itemWhereInput = {
   category?: Prisma.IntNullableFilter<"item"> | number | null
   user?: Prisma.UuidNullableFilter<"item"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"item"> | Date | string | null
+  price?: Prisma.IntFilter<"item"> | number
   category_item_categoryTocategory?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.categoryWhereInput> | null
+  item_condition?: Prisma.XOR<Prisma.Item_conditionScalarRelationFilter, Prisma.item_conditionWhereInput>
   user_item_userTouser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.userWhereInput> | null
   item_img?: Prisma.Item_imgListRelationFilter
+  item_like_item_like_itemToitem?: Prisma.Item_likeListRelationFilter
 }
 
 export type itemOrderByWithRelationInput = {
@@ -249,9 +263,12 @@ export type itemOrderByWithRelationInput = {
   category?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  price?: Prisma.SortOrder
   category_item_categoryTocategory?: Prisma.categoryOrderByWithRelationInput
+  item_condition?: Prisma.item_conditionOrderByWithRelationInput
   user_item_userTouser?: Prisma.userOrderByWithRelationInput
   item_img?: Prisma.item_imgOrderByRelationAggregateInput
+  item_like_item_like_itemToitem?: Prisma.item_likeOrderByRelationAggregateInput
 }
 
 export type itemWhereUniqueInput = Prisma.AtLeast<{
@@ -265,9 +282,12 @@ export type itemWhereUniqueInput = Prisma.AtLeast<{
   category?: Prisma.IntNullableFilter<"item"> | number | null
   user?: Prisma.UuidNullableFilter<"item"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"item"> | Date | string | null
+  price?: Prisma.IntFilter<"item"> | number
   category_item_categoryTocategory?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.categoryWhereInput> | null
+  item_condition?: Prisma.XOR<Prisma.Item_conditionScalarRelationFilter, Prisma.item_conditionWhereInput>
   user_item_userTouser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.userWhereInput> | null
   item_img?: Prisma.Item_imgListRelationFilter
+  item_like_item_like_itemToitem?: Prisma.Item_likeListRelationFilter
 }, "id">
 
 export type itemOrderByWithAggregationInput = {
@@ -278,6 +298,7 @@ export type itemOrderByWithAggregationInput = {
   category?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  price?: Prisma.SortOrder
   _count?: Prisma.itemCountOrderByAggregateInput
   _avg?: Prisma.itemAvgOrderByAggregateInput
   _max?: Prisma.itemMaxOrderByAggregateInput
@@ -296,17 +317,20 @@ export type itemScalarWhereWithAggregatesInput = {
   category?: Prisma.IntNullableWithAggregatesFilter<"item"> | number | null
   user?: Prisma.UuidNullableWithAggregatesFilter<"item"> | string | null
   createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"item"> | Date | string | null
+  price?: Prisma.IntWithAggregatesFilter<"item"> | number
 }
 
 export type itemCreateInput = {
   id: string
   name: string
   description?: string | null
-  conditon?: number
   createdAt?: Date | string | null
+  price?: number
   category_item_categoryTocategory?: Prisma.categoryCreateNestedOneWithoutItem_item_categoryTocategoryInput
+  item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   user_item_userTouser?: Prisma.userCreateNestedOneWithoutItem_item_userTouserInput
   item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
+  item_like_item_like_itemToitem?: Prisma.item_likeCreateNestedManyWithoutItem_item_like_itemToitemInput
 }
 
 export type itemUncheckedCreateInput = {
@@ -317,18 +341,22 @@ export type itemUncheckedCreateInput = {
   category?: number | null
   user?: string | null
   createdAt?: Date | string | null
+  price?: number
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUncheckedCreateNestedManyWithoutItem_item_like_itemToitemInput
 }
 
 export type itemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conditon?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
   category_item_categoryTocategory?: Prisma.categoryUpdateOneWithoutItem_item_categoryTocategoryNestedInput
+  item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   user_item_userTouser?: Prisma.userUpdateOneWithoutItem_item_userTouserNestedInput
   item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUpdateManyWithoutItem_item_like_itemToitemNestedInput
 }
 
 export type itemUncheckedUpdateInput = {
@@ -339,7 +367,9 @@ export type itemUncheckedUpdateInput = {
   category?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUncheckedUpdateManyWithoutItem_item_like_itemToitemNestedInput
 }
 
 export type itemCreateManyInput = {
@@ -350,14 +380,15 @@ export type itemCreateManyInput = {
   category?: number | null
   user?: string | null
   createdAt?: Date | string | null
+  price?: number
 }
 
 export type itemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conditon?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type itemUncheckedUpdateManyInput = {
@@ -368,6 +399,7 @@ export type itemUncheckedUpdateManyInput = {
   category?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type itemCountOrderByAggregateInput = {
@@ -378,11 +410,13 @@ export type itemCountOrderByAggregateInput = {
   category?: Prisma.SortOrder
   user?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  price?: Prisma.SortOrder
 }
 
 export type itemAvgOrderByAggregateInput = {
   conditon?: Prisma.SortOrder
   category?: Prisma.SortOrder
+  price?: Prisma.SortOrder
 }
 
 export type itemMaxOrderByAggregateInput = {
@@ -393,6 +427,7 @@ export type itemMaxOrderByAggregateInput = {
   category?: Prisma.SortOrder
   user?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  price?: Prisma.SortOrder
 }
 
 export type itemMinOrderByAggregateInput = {
@@ -403,11 +438,13 @@ export type itemMinOrderByAggregateInput = {
   category?: Prisma.SortOrder
   user?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  price?: Prisma.SortOrder
 }
 
 export type itemSumOrderByAggregateInput = {
   conditon?: Prisma.SortOrder
   category?: Prisma.SortOrder
+  price?: Prisma.SortOrder
 }
 
 export type ItemListRelationFilter = {
@@ -433,16 +470,16 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
   decrement?: number
   multiply?: number
   divide?: number
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
 }
 
 export type NullableIntFieldUpdateOperationsInput = {
@@ -551,14 +588,72 @@ export type itemUpdateOneRequiredWithoutItem_imgNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.itemUpdateToOneWithWhereWithoutItem_imgInput, Prisma.itemUpdateWithoutItem_imgInput>, Prisma.itemUncheckedUpdateWithoutItem_imgInput>
 }
 
+export type itemCreateNestedOneWithoutItem_like_item_like_itemToitemInput = {
+  create?: Prisma.XOR<Prisma.itemCreateWithoutItem_like_item_like_itemToitemInput, Prisma.itemUncheckedCreateWithoutItem_like_item_like_itemToitemInput>
+  connectOrCreate?: Prisma.itemCreateOrConnectWithoutItem_like_item_like_itemToitemInput
+  connect?: Prisma.itemWhereUniqueInput
+}
+
+export type itemUpdateOneRequiredWithoutItem_like_item_like_itemToitemNestedInput = {
+  create?: Prisma.XOR<Prisma.itemCreateWithoutItem_like_item_like_itemToitemInput, Prisma.itemUncheckedCreateWithoutItem_like_item_like_itemToitemInput>
+  connectOrCreate?: Prisma.itemCreateOrConnectWithoutItem_like_item_like_itemToitemInput
+  upsert?: Prisma.itemUpsertWithoutItem_like_item_like_itemToitemInput
+  connect?: Prisma.itemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.itemUpdateToOneWithWhereWithoutItem_like_item_like_itemToitemInput, Prisma.itemUpdateWithoutItem_like_item_like_itemToitemInput>, Prisma.itemUncheckedUpdateWithoutItem_like_item_like_itemToitemInput>
+}
+
+export type itemCreateNestedManyWithoutItem_conditionInput = {
+  create?: Prisma.XOR<Prisma.itemCreateWithoutItem_conditionInput, Prisma.itemUncheckedCreateWithoutItem_conditionInput> | Prisma.itemCreateWithoutItem_conditionInput[] | Prisma.itemUncheckedCreateWithoutItem_conditionInput[]
+  connectOrCreate?: Prisma.itemCreateOrConnectWithoutItem_conditionInput | Prisma.itemCreateOrConnectWithoutItem_conditionInput[]
+  createMany?: Prisma.itemCreateManyItem_conditionInputEnvelope
+  connect?: Prisma.itemWhereUniqueInput | Prisma.itemWhereUniqueInput[]
+}
+
+export type itemUncheckedCreateNestedManyWithoutItem_conditionInput = {
+  create?: Prisma.XOR<Prisma.itemCreateWithoutItem_conditionInput, Prisma.itemUncheckedCreateWithoutItem_conditionInput> | Prisma.itemCreateWithoutItem_conditionInput[] | Prisma.itemUncheckedCreateWithoutItem_conditionInput[]
+  connectOrCreate?: Prisma.itemCreateOrConnectWithoutItem_conditionInput | Prisma.itemCreateOrConnectWithoutItem_conditionInput[]
+  createMany?: Prisma.itemCreateManyItem_conditionInputEnvelope
+  connect?: Prisma.itemWhereUniqueInput | Prisma.itemWhereUniqueInput[]
+}
+
+export type itemUpdateManyWithoutItem_conditionNestedInput = {
+  create?: Prisma.XOR<Prisma.itemCreateWithoutItem_conditionInput, Prisma.itemUncheckedCreateWithoutItem_conditionInput> | Prisma.itemCreateWithoutItem_conditionInput[] | Prisma.itemUncheckedCreateWithoutItem_conditionInput[]
+  connectOrCreate?: Prisma.itemCreateOrConnectWithoutItem_conditionInput | Prisma.itemCreateOrConnectWithoutItem_conditionInput[]
+  upsert?: Prisma.itemUpsertWithWhereUniqueWithoutItem_conditionInput | Prisma.itemUpsertWithWhereUniqueWithoutItem_conditionInput[]
+  createMany?: Prisma.itemCreateManyItem_conditionInputEnvelope
+  set?: Prisma.itemWhereUniqueInput | Prisma.itemWhereUniqueInput[]
+  disconnect?: Prisma.itemWhereUniqueInput | Prisma.itemWhereUniqueInput[]
+  delete?: Prisma.itemWhereUniqueInput | Prisma.itemWhereUniqueInput[]
+  connect?: Prisma.itemWhereUniqueInput | Prisma.itemWhereUniqueInput[]
+  update?: Prisma.itemUpdateWithWhereUniqueWithoutItem_conditionInput | Prisma.itemUpdateWithWhereUniqueWithoutItem_conditionInput[]
+  updateMany?: Prisma.itemUpdateManyWithWhereWithoutItem_conditionInput | Prisma.itemUpdateManyWithWhereWithoutItem_conditionInput[]
+  deleteMany?: Prisma.itemScalarWhereInput | Prisma.itemScalarWhereInput[]
+}
+
+export type itemUncheckedUpdateManyWithoutItem_conditionNestedInput = {
+  create?: Prisma.XOR<Prisma.itemCreateWithoutItem_conditionInput, Prisma.itemUncheckedCreateWithoutItem_conditionInput> | Prisma.itemCreateWithoutItem_conditionInput[] | Prisma.itemUncheckedCreateWithoutItem_conditionInput[]
+  connectOrCreate?: Prisma.itemCreateOrConnectWithoutItem_conditionInput | Prisma.itemCreateOrConnectWithoutItem_conditionInput[]
+  upsert?: Prisma.itemUpsertWithWhereUniqueWithoutItem_conditionInput | Prisma.itemUpsertWithWhereUniqueWithoutItem_conditionInput[]
+  createMany?: Prisma.itemCreateManyItem_conditionInputEnvelope
+  set?: Prisma.itemWhereUniqueInput | Prisma.itemWhereUniqueInput[]
+  disconnect?: Prisma.itemWhereUniqueInput | Prisma.itemWhereUniqueInput[]
+  delete?: Prisma.itemWhereUniqueInput | Prisma.itemWhereUniqueInput[]
+  connect?: Prisma.itemWhereUniqueInput | Prisma.itemWhereUniqueInput[]
+  update?: Prisma.itemUpdateWithWhereUniqueWithoutItem_conditionInput | Prisma.itemUpdateWithWhereUniqueWithoutItem_conditionInput[]
+  updateMany?: Prisma.itemUpdateManyWithWhereWithoutItem_conditionInput | Prisma.itemUpdateManyWithWhereWithoutItem_conditionInput[]
+  deleteMany?: Prisma.itemScalarWhereInput | Prisma.itemScalarWhereInput[]
+}
+
 export type itemCreateWithoutCategory_item_categoryTocategoryInput = {
   id: string
   name: string
   description?: string | null
-  conditon?: number
   createdAt?: Date | string | null
+  price?: number
+  item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   user_item_userTouser?: Prisma.userCreateNestedOneWithoutItem_item_userTouserInput
   item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
+  item_like_item_like_itemToitem?: Prisma.item_likeCreateNestedManyWithoutItem_item_like_itemToitemInput
 }
 
 export type itemUncheckedCreateWithoutCategory_item_categoryTocategoryInput = {
@@ -568,7 +663,9 @@ export type itemUncheckedCreateWithoutCategory_item_categoryTocategoryInput = {
   conditon?: number
   user?: string | null
   createdAt?: Date | string | null
+  price?: number
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUncheckedCreateNestedManyWithoutItem_item_like_itemToitemInput
 }
 
 export type itemCreateOrConnectWithoutCategory_item_categoryTocategoryInput = {
@@ -608,16 +705,19 @@ export type itemScalarWhereInput = {
   category?: Prisma.IntNullableFilter<"item"> | number | null
   user?: Prisma.UuidNullableFilter<"item"> | string | null
   createdAt?: Prisma.DateTimeNullableFilter<"item"> | Date | string | null
+  price?: Prisma.IntFilter<"item"> | number
 }
 
 export type itemCreateWithoutUser_item_userTouserInput = {
   id: string
   name: string
   description?: string | null
-  conditon?: number
   createdAt?: Date | string | null
+  price?: number
   category_item_categoryTocategory?: Prisma.categoryCreateNestedOneWithoutItem_item_categoryTocategoryInput
+  item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
+  item_like_item_like_itemToitem?: Prisma.item_likeCreateNestedManyWithoutItem_item_like_itemToitemInput
 }
 
 export type itemUncheckedCreateWithoutUser_item_userTouserInput = {
@@ -627,7 +727,9 @@ export type itemUncheckedCreateWithoutUser_item_userTouserInput = {
   conditon?: number
   category?: number | null
   createdAt?: Date | string | null
+  price?: number
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUncheckedCreateNestedManyWithoutItem_item_like_itemToitemInput
 }
 
 export type itemCreateOrConnectWithoutUser_item_userTouserInput = {
@@ -660,10 +762,12 @@ export type itemCreateWithoutItem_imgInput = {
   id: string
   name: string
   description?: string | null
-  conditon?: number
   createdAt?: Date | string | null
+  price?: number
   category_item_categoryTocategory?: Prisma.categoryCreateNestedOneWithoutItem_item_categoryTocategoryInput
+  item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   user_item_userTouser?: Prisma.userCreateNestedOneWithoutItem_item_userTouserInput
+  item_like_item_like_itemToitem?: Prisma.item_likeCreateNestedManyWithoutItem_item_like_itemToitemInput
 }
 
 export type itemUncheckedCreateWithoutItem_imgInput = {
@@ -674,6 +778,8 @@ export type itemUncheckedCreateWithoutItem_imgInput = {
   category?: number | null
   user?: string | null
   createdAt?: Date | string | null
+  price?: number
+  item_like_item_like_itemToitem?: Prisma.item_likeUncheckedCreateNestedManyWithoutItem_item_like_itemToitemInput
 }
 
 export type itemCreateOrConnectWithoutItem_imgInput = {
@@ -696,10 +802,12 @@ export type itemUpdateWithoutItem_imgInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conditon?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
   category_item_categoryTocategory?: Prisma.categoryUpdateOneWithoutItem_item_categoryTocategoryNestedInput
+  item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   user_item_userTouser?: Prisma.userUpdateOneWithoutItem_item_userTouserNestedInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUpdateManyWithoutItem_item_like_itemToitemNestedInput
 }
 
 export type itemUncheckedUpdateWithoutItem_imgInput = {
@@ -710,6 +818,122 @@ export type itemUncheckedUpdateWithoutItem_imgInput = {
   category?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  item_like_item_like_itemToitem?: Prisma.item_likeUncheckedUpdateManyWithoutItem_item_like_itemToitemNestedInput
+}
+
+export type itemCreateWithoutItem_like_item_like_itemToitemInput = {
+  id: string
+  name: string
+  description?: string | null
+  createdAt?: Date | string | null
+  price?: number
+  category_item_categoryTocategory?: Prisma.categoryCreateNestedOneWithoutItem_item_categoryTocategoryInput
+  item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
+  user_item_userTouser?: Prisma.userCreateNestedOneWithoutItem_item_userTouserInput
+  item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
+}
+
+export type itemUncheckedCreateWithoutItem_like_item_like_itemToitemInput = {
+  id: string
+  name: string
+  description?: string | null
+  conditon?: number
+  category?: number | null
+  user?: string | null
+  createdAt?: Date | string | null
+  price?: number
+  item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
+}
+
+export type itemCreateOrConnectWithoutItem_like_item_like_itemToitemInput = {
+  where: Prisma.itemWhereUniqueInput
+  create: Prisma.XOR<Prisma.itemCreateWithoutItem_like_item_like_itemToitemInput, Prisma.itemUncheckedCreateWithoutItem_like_item_like_itemToitemInput>
+}
+
+export type itemUpsertWithoutItem_like_item_like_itemToitemInput = {
+  update: Prisma.XOR<Prisma.itemUpdateWithoutItem_like_item_like_itemToitemInput, Prisma.itemUncheckedUpdateWithoutItem_like_item_like_itemToitemInput>
+  create: Prisma.XOR<Prisma.itemCreateWithoutItem_like_item_like_itemToitemInput, Prisma.itemUncheckedCreateWithoutItem_like_item_like_itemToitemInput>
+  where?: Prisma.itemWhereInput
+}
+
+export type itemUpdateToOneWithWhereWithoutItem_like_item_like_itemToitemInput = {
+  where?: Prisma.itemWhereInput
+  data: Prisma.XOR<Prisma.itemUpdateWithoutItem_like_item_like_itemToitemInput, Prisma.itemUncheckedUpdateWithoutItem_like_item_like_itemToitemInput>
+}
+
+export type itemUpdateWithoutItem_like_item_like_itemToitemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  category_item_categoryTocategory?: Prisma.categoryUpdateOneWithoutItem_item_categoryTocategoryNestedInput
+  item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
+  user_item_userTouser?: Prisma.userUpdateOneWithoutItem_item_userTouserNestedInput
+  item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
+}
+
+export type itemUncheckedUpdateWithoutItem_like_item_like_itemToitemInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conditon?: Prisma.IntFieldUpdateOperationsInput | number
+  category?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  user?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
+}
+
+export type itemCreateWithoutItem_conditionInput = {
+  id: string
+  name: string
+  description?: string | null
+  createdAt?: Date | string | null
+  price?: number
+  category_item_categoryTocategory?: Prisma.categoryCreateNestedOneWithoutItem_item_categoryTocategoryInput
+  user_item_userTouser?: Prisma.userCreateNestedOneWithoutItem_item_userTouserInput
+  item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
+  item_like_item_like_itemToitem?: Prisma.item_likeCreateNestedManyWithoutItem_item_like_itemToitemInput
+}
+
+export type itemUncheckedCreateWithoutItem_conditionInput = {
+  id: string
+  name: string
+  description?: string | null
+  category?: number | null
+  user?: string | null
+  createdAt?: Date | string | null
+  price?: number
+  item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUncheckedCreateNestedManyWithoutItem_item_like_itemToitemInput
+}
+
+export type itemCreateOrConnectWithoutItem_conditionInput = {
+  where: Prisma.itemWhereUniqueInput
+  create: Prisma.XOR<Prisma.itemCreateWithoutItem_conditionInput, Prisma.itemUncheckedCreateWithoutItem_conditionInput>
+}
+
+export type itemCreateManyItem_conditionInputEnvelope = {
+  data: Prisma.itemCreateManyItem_conditionInput | Prisma.itemCreateManyItem_conditionInput[]
+  skipDuplicates?: boolean
+}
+
+export type itemUpsertWithWhereUniqueWithoutItem_conditionInput = {
+  where: Prisma.itemWhereUniqueInput
+  update: Prisma.XOR<Prisma.itemUpdateWithoutItem_conditionInput, Prisma.itemUncheckedUpdateWithoutItem_conditionInput>
+  create: Prisma.XOR<Prisma.itemCreateWithoutItem_conditionInput, Prisma.itemUncheckedCreateWithoutItem_conditionInput>
+}
+
+export type itemUpdateWithWhereUniqueWithoutItem_conditionInput = {
+  where: Prisma.itemWhereUniqueInput
+  data: Prisma.XOR<Prisma.itemUpdateWithoutItem_conditionInput, Prisma.itemUncheckedUpdateWithoutItem_conditionInput>
+}
+
+export type itemUpdateManyWithWhereWithoutItem_conditionInput = {
+  where: Prisma.itemScalarWhereInput
+  data: Prisma.XOR<Prisma.itemUpdateManyMutationInput, Prisma.itemUncheckedUpdateManyWithoutItem_conditionInput>
 }
 
 export type itemCreateManyCategory_item_categoryTocategoryInput = {
@@ -719,16 +943,19 @@ export type itemCreateManyCategory_item_categoryTocategoryInput = {
   conditon?: number
   user?: string | null
   createdAt?: Date | string | null
+  price?: number
 }
 
 export type itemUpdateWithoutCategory_item_categoryTocategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conditon?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   user_item_userTouser?: Prisma.userUpdateOneWithoutItem_item_userTouserNestedInput
   item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUpdateManyWithoutItem_item_like_itemToitemNestedInput
 }
 
 export type itemUncheckedUpdateWithoutCategory_item_categoryTocategoryInput = {
@@ -738,7 +965,9 @@ export type itemUncheckedUpdateWithoutCategory_item_categoryTocategoryInput = {
   conditon?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUncheckedUpdateManyWithoutItem_item_like_itemToitemNestedInput
 }
 
 export type itemUncheckedUpdateManyWithoutCategory_item_categoryTocategoryInput = {
@@ -748,6 +977,7 @@ export type itemUncheckedUpdateManyWithoutCategory_item_categoryTocategoryInput 
   conditon?: Prisma.IntFieldUpdateOperationsInput | number
   user?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type itemCreateManyUser_item_userTouserInput = {
@@ -757,16 +987,19 @@ export type itemCreateManyUser_item_userTouserInput = {
   conditon?: number
   category?: number | null
   createdAt?: Date | string | null
+  price?: number
 }
 
 export type itemUpdateWithoutUser_item_userTouserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  conditon?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
   category_item_categoryTocategory?: Prisma.categoryUpdateOneWithoutItem_item_categoryTocategoryNestedInput
+  item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUpdateManyWithoutItem_item_like_itemToitemNestedInput
 }
 
 export type itemUncheckedUpdateWithoutUser_item_userTouserInput = {
@@ -776,7 +1009,9 @@ export type itemUncheckedUpdateWithoutUser_item_userTouserInput = {
   conditon?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUncheckedUpdateManyWithoutItem_item_like_itemToitemNestedInput
 }
 
 export type itemUncheckedUpdateManyWithoutUser_item_userTouserInput = {
@@ -786,6 +1021,51 @@ export type itemUncheckedUpdateManyWithoutUser_item_userTouserInput = {
   conditon?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+}
+
+export type itemCreateManyItem_conditionInput = {
+  id: string
+  name: string
+  description?: string | null
+  category?: number | null
+  user?: string | null
+  createdAt?: Date | string | null
+  price?: number
+}
+
+export type itemUpdateWithoutItem_conditionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  category_item_categoryTocategory?: Prisma.categoryUpdateOneWithoutItem_item_categoryTocategoryNestedInput
+  user_item_userTouser?: Prisma.userUpdateOneWithoutItem_item_userTouserNestedInput
+  item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUpdateManyWithoutItem_item_like_itemToitemNestedInput
+}
+
+export type itemUncheckedUpdateWithoutItem_conditionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  user?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
+  item_like_item_like_itemToitem?: Prisma.item_likeUncheckedUpdateManyWithoutItem_item_like_itemToitemNestedInput
+}
+
+export type itemUncheckedUpdateManyWithoutItem_conditionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  user?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  price?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -795,10 +1075,12 @@ export type itemUncheckedUpdateManyWithoutUser_item_userTouserInput = {
 
 export type ItemCountOutputType = {
   item_img: number
+  item_like_item_like_itemToitem: number
 }
 
 export type ItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   item_img?: boolean | ItemCountOutputTypeCountItem_imgArgs
+  item_like_item_like_itemToitem?: boolean | ItemCountOutputTypeCountItem_like_item_like_itemToitemArgs
 }
 
 /**
@@ -818,6 +1100,13 @@ export type ItemCountOutputTypeCountItem_imgArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.item_imgWhereInput
 }
 
+/**
+ * ItemCountOutputType without action
+ */
+export type ItemCountOutputTypeCountItem_like_item_like_itemToitemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.item_likeWhereInput
+}
+
 
 export type itemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -827,9 +1116,12 @@ export type itemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   category?: boolean
   user?: boolean
   createdAt?: boolean
+  price?: boolean
   category_item_categoryTocategory?: boolean | Prisma.item$category_item_categoryTocategoryArgs<ExtArgs>
+  item_condition?: boolean | Prisma.item_conditionDefaultArgs<ExtArgs>
   user_item_userTouser?: boolean | Prisma.item$user_item_userTouserArgs<ExtArgs>
   item_img?: boolean | Prisma.item$item_imgArgs<ExtArgs>
+  item_like_item_like_itemToitem?: boolean | Prisma.item$item_like_item_like_itemToitemArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
@@ -841,7 +1133,9 @@ export type itemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   category?: boolean
   user?: boolean
   createdAt?: boolean
+  price?: boolean
   category_item_categoryTocategory?: boolean | Prisma.item$category_item_categoryTocategoryArgs<ExtArgs>
+  item_condition?: boolean | Prisma.item_conditionDefaultArgs<ExtArgs>
   user_item_userTouser?: boolean | Prisma.item$user_item_userTouserArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
@@ -853,7 +1147,9 @@ export type itemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   category?: boolean
   user?: boolean
   createdAt?: boolean
+  price?: boolean
   category_item_categoryTocategory?: boolean | Prisma.item$category_item_categoryTocategoryArgs<ExtArgs>
+  item_condition?: boolean | Prisma.item_conditionDefaultArgs<ExtArgs>
   user_item_userTouser?: boolean | Prisma.item$user_item_userTouserArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
@@ -865,21 +1161,26 @@ export type itemSelectScalar = {
   category?: boolean
   user?: boolean
   createdAt?: boolean
+  price?: boolean
 }
 
-export type itemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "conditon" | "category" | "user" | "createdAt", ExtArgs["result"]["item"]>
+export type itemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "conditon" | "category" | "user" | "createdAt" | "price", ExtArgs["result"]["item"]>
 export type itemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category_item_categoryTocategory?: boolean | Prisma.item$category_item_categoryTocategoryArgs<ExtArgs>
+  item_condition?: boolean | Prisma.item_conditionDefaultArgs<ExtArgs>
   user_item_userTouser?: boolean | Prisma.item$user_item_userTouserArgs<ExtArgs>
   item_img?: boolean | Prisma.item$item_imgArgs<ExtArgs>
+  item_like_item_like_itemToitem?: boolean | Prisma.item$item_like_item_like_itemToitemArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type itemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category_item_categoryTocategory?: boolean | Prisma.item$category_item_categoryTocategoryArgs<ExtArgs>
+  item_condition?: boolean | Prisma.item_conditionDefaultArgs<ExtArgs>
   user_item_userTouser?: boolean | Prisma.item$user_item_userTouserArgs<ExtArgs>
 }
 export type itemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category_item_categoryTocategory?: boolean | Prisma.item$category_item_categoryTocategoryArgs<ExtArgs>
+  item_condition?: boolean | Prisma.item_conditionDefaultArgs<ExtArgs>
   user_item_userTouser?: boolean | Prisma.item$user_item_userTouserArgs<ExtArgs>
 }
 
@@ -887,8 +1188,10 @@ export type $itemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "item"
   objects: {
     category_item_categoryTocategory: Prisma.$categoryPayload<ExtArgs> | null
+    item_condition: Prisma.$item_conditionPayload<ExtArgs>
     user_item_userTouser: Prisma.$userPayload<ExtArgs> | null
     item_img: Prisma.$item_imgPayload<ExtArgs>[]
+    item_like_item_like_itemToitem: Prisma.$item_likePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -898,6 +1201,7 @@ export type $itemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     category: number | null
     user: string | null
     createdAt: Date | null
+    price: number
   }, ExtArgs["result"]["item"]>
   composites: {}
 }
@@ -1293,8 +1597,10 @@ readonly fields: itemFieldRefs;
 export interface Prisma__itemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category_item_categoryTocategory<T extends Prisma.item$category_item_categoryTocategoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.item$category_item_categoryTocategoryArgs<ExtArgs>>): Prisma.Prisma__categoryClient<runtime.Types.Result.GetResult<Prisma.$categoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  item_condition<T extends Prisma.item_conditionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.item_conditionDefaultArgs<ExtArgs>>): Prisma.Prisma__item_conditionClient<runtime.Types.Result.GetResult<Prisma.$item_conditionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user_item_userTouser<T extends Prisma.item$user_item_userTouserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.item$user_item_userTouserArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   item_img<T extends Prisma.item$item_imgArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.item$item_imgArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$item_imgPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  item_like_item_like_itemToitem<T extends Prisma.item$item_like_item_like_itemToitemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.item$item_like_item_like_itemToitemArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$item_likePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1331,6 +1637,7 @@ export interface itemFieldRefs {
   readonly category: Prisma.FieldRef<"item", 'Int'>
   readonly user: Prisma.FieldRef<"item", 'String'>
   readonly createdAt: Prisma.FieldRef<"item", 'DateTime'>
+  readonly price: Prisma.FieldRef<"item", 'Int'>
 }
     
 
@@ -1791,6 +2098,30 @@ export type item$item_imgArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.Item_imgScalarFieldEnum | Prisma.Item_imgScalarFieldEnum[]
+}
+
+/**
+ * item.item_like_item_like_itemToitem
+ */
+export type item$item_like_item_like_itemToitemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the item_like
+   */
+  select?: Prisma.item_likeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the item_like
+   */
+  omit?: Prisma.item_likeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.item_likeInclude<ExtArgs> | null
+  where?: Prisma.item_likeWhereInput
+  orderBy?: Prisma.item_likeOrderByWithRelationInput | Prisma.item_likeOrderByWithRelationInput[]
+  cursor?: Prisma.item_likeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Item_likeScalarFieldEnum | Prisma.Item_likeScalarFieldEnum[]
 }
 
 /**

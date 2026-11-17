@@ -2,3 +2,7 @@ a {
   color: inherit;
   text-decoration: inherit; 
 }
+
+*{
+  overflow-wrap: break-word;
+}
