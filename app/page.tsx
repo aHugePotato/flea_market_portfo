@@ -21,6 +21,7 @@ export default async function Home({
   let items = await prisma.item.findMany({
     skip: (curPage - 1) * 24,
     take: 24,
+    orderBy: { createdAt: "desc" },
     select: {
       id: true,
       name: true,

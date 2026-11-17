@@ -10,6 +10,7 @@ import { dateToDateString } from "@/utils/helpers";
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Image from "next/image";
 import Divider from "@mui/material/Divider";
+import StarBorderIcon from '@mui/icons-material/StarBorder';
 import NLink from "@/components/NLink"
 
 export const instant = false
@@ -37,7 +38,9 @@ export default async function ({
             category_item_categoryTocategory: true,
             item_condition: true,
             _count: {
-                select: { item_like_item_like_itemToitem: true }
+                select: {
+                    item_like_item_like_itemToitem: true
+                },
             }
         }
     })
@@ -67,9 +70,15 @@ export default async function ({
                     overflow: "auto", pl: { xs: 0, md: "50px" }, pt: { xs: "50px", md: 0 }
                 }}>
                     <Typography variant="h5" component="h1" >{thisItem.name}</Typography>
-                    <Typography sx={{ mt: "10px", color: grey[800] }}>
-                        {dateToDateString(thisItem.createdAt!)}
-                    </Typography>
+                    <Box sx={{ mt: "10px",pr:"20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                        <Typography sx={{ color: grey[800] }}>
+                            {dateToDateString(thisItem.createdAt!)}
+                        </Typography>
+                        <Box sx={{ textAlign: "center", gap: 0 }}>
+                            <StarBorderIcon sx={{ fontSize: "2em", display: "block", color: "gold" }} />
+                            <Box sx={{fontSize:"0.8em",color:grey[600], lineHeight: "1em" }}>{thisItem._count.item_like_item_like_itemToitem}</Box>
+                        </Box>
+                    </Box>
                     <Typography variant="h4" component="p" sx={{ mt: "40px", color: red[600] }} >￥{thisItem.price}
                         <span style={{ color: "gray", fontSize: "0.5em" }}>&nbsp;税込</span>
                     </Typography>
