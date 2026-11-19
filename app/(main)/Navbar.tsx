@@ -1,5 +1,6 @@
 "use client"
 import NLink from "@/components/NLink"
+import signInAction from "./signInAction";
 import { CustomIconButton } from "@/components/CustomMuiComponents";
 import HomeIcon from '@mui/icons-material/Home';
 import Box from "@mui/material/Box";
@@ -50,10 +51,10 @@ export default function () {
         <CustomIconButton size="small" sx={{ borderRadius: "0.4em", display: { md: "none" } }} aria-label="検索ボタン"
           onClick={() => setMobileMenuOpen(true)}>
           <SearchIcon sx={{ color: "primary.dark" }} />
-        </CustomIconButton>
-        <Box>
-          <Button variant="contained" disableElevation sx={{ fontSize: "0.7em" }}>ログイン</Button>
-        </Box>
+        </CustomIconButton >
+        <form action={signInAction}>
+          <Button type="submit" variant="contained" disableElevation sx={{ fontSize: "0.7em" }}>ログイン</Button>
+        </form>
       </Box>
       {mobileMenu}
     </Box>
