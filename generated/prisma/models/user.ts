@@ -40,6 +40,8 @@ export type UserMinAggregateOutputType = {
   description: string | null
   prof_pic_oid: string | null
   balance: number | null
+  pwd_hash: string | null
+  email: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -48,6 +50,8 @@ export type UserMaxAggregateOutputType = {
   description: string | null
   prof_pic_oid: string | null
   balance: number | null
+  pwd_hash: string | null
+  email: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -56,6 +60,8 @@ export type UserCountAggregateOutputType = {
   description: number
   prof_pic_oid: number
   balance: number
+  pwd_hash: number
+  email: number
   _all: number
 }
 
@@ -74,6 +80,8 @@ export type UserMinAggregateInputType = {
   description?: true
   prof_pic_oid?: true
   balance?: true
+  pwd_hash?: true
+  email?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -82,6 +90,8 @@ export type UserMaxAggregateInputType = {
   description?: true
   prof_pic_oid?: true
   balance?: true
+  pwd_hash?: true
+  email?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -90,6 +100,8 @@ export type UserCountAggregateInputType = {
   description?: true
   prof_pic_oid?: true
   balance?: true
+  pwd_hash?: true
+  email?: true
   _all?: true
 }
 
@@ -185,6 +197,8 @@ export type UserGroupByOutputType = {
   description: string | null
   prof_pic_oid: string | null
   balance: number
+  pwd_hash: string
+  email: string
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
   _sum: UserSumAggregateOutputType | null
@@ -216,6 +230,8 @@ export type userWhereInput = {
   description?: Prisma.StringNullableFilter<"user"> | string | null
   prof_pic_oid?: Prisma.StringNullableFilter<"user"> | string | null
   balance?: Prisma.IntFilter<"user"> | number
+  pwd_hash?: Prisma.StringFilter<"user"> | string
+  email?: Prisma.StringFilter<"user"> | string
   item_item_userTouser?: Prisma.ItemListRelationFilter
   item_like_item_like_userTouser?: Prisma.Item_likeListRelationFilter
 }
@@ -226,12 +242,15 @@ export type userOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   prof_pic_oid?: Prisma.SortOrderInput | Prisma.SortOrder
   balance?: Prisma.SortOrder
+  pwd_hash?: Prisma.SortOrder
+  email?: Prisma.SortOrder
   item_item_userTouser?: Prisma.itemOrderByRelationAggregateInput
   item_like_item_like_userTouser?: Prisma.item_likeOrderByRelationAggregateInput
 }
 
 export type userWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  email?: string
   AND?: Prisma.userWhereInput | Prisma.userWhereInput[]
   OR?: Prisma.userWhereInput[]
   NOT?: Prisma.userWhereInput | Prisma.userWhereInput[]
@@ -239,9 +258,10 @@ export type userWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"user"> | string | null
   prof_pic_oid?: Prisma.StringNullableFilter<"user"> | string | null
   balance?: Prisma.IntFilter<"user"> | number
+  pwd_hash?: Prisma.StringFilter<"user"> | string
   item_item_userTouser?: Prisma.ItemListRelationFilter
   item_like_item_like_userTouser?: Prisma.Item_likeListRelationFilter
-}, "id">
+}, "id" | "email">
 
 export type userOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -249,6 +269,8 @@ export type userOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   prof_pic_oid?: Prisma.SortOrderInput | Prisma.SortOrder
   balance?: Prisma.SortOrder
+  pwd_hash?: Prisma.SortOrder
+  email?: Prisma.SortOrder
   _count?: Prisma.userCountOrderByAggregateInput
   _avg?: Prisma.userAvgOrderByAggregateInput
   _max?: Prisma.userMaxOrderByAggregateInput
@@ -265,6 +287,8 @@ export type userScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"user"> | string | null
   prof_pic_oid?: Prisma.StringNullableWithAggregatesFilter<"user"> | string | null
   balance?: Prisma.IntWithAggregatesFilter<"user"> | number
+  pwd_hash?: Prisma.StringWithAggregatesFilter<"user"> | string
+  email?: Prisma.StringWithAggregatesFilter<"user"> | string
 }
 
 export type userCreateInput = {
@@ -273,6 +297,8 @@ export type userCreateInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
+  pwd_hash: string
+  email?: string
   item_item_userTouser?: Prisma.itemCreateNestedManyWithoutUser_item_userTouserInput
   item_like_item_like_userTouser?: Prisma.item_likeCreateNestedManyWithoutUser_item_like_userTouserInput
 }
@@ -283,6 +309,8 @@ export type userUncheckedCreateInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
+  pwd_hash: string
+  email?: string
   item_item_userTouser?: Prisma.itemUncheckedCreateNestedManyWithoutUser_item_userTouserInput
   item_like_item_like_userTouser?: Prisma.item_likeUncheckedCreateNestedManyWithoutUser_item_like_userTouserInput
 }
@@ -293,6 +321,8 @@ export type userUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   item_item_userTouser?: Prisma.itemUpdateManyWithoutUser_item_userTouserNestedInput
   item_like_item_like_userTouser?: Prisma.item_likeUpdateManyWithoutUser_item_like_userTouserNestedInput
 }
@@ -303,6 +333,8 @@ export type userUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   item_item_userTouser?: Prisma.itemUncheckedUpdateManyWithoutUser_item_userTouserNestedInput
   item_like_item_like_userTouser?: Prisma.item_likeUncheckedUpdateManyWithoutUser_item_like_userTouserNestedInput
 }
@@ -313,6 +345,8 @@ export type userCreateManyInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
+  pwd_hash: string
+  email?: string
 }
 
 export type userUpdateManyMutationInput = {
@@ -321,6 +355,8 @@ export type userUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type userUncheckedUpdateManyInput = {
@@ -329,6 +365,8 @@ export type userUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type UserNullableScalarRelationFilter = {
@@ -342,6 +380,8 @@ export type userCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   prof_pic_oid?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  pwd_hash?: Prisma.SortOrder
+  email?: Prisma.SortOrder
 }
 
 export type userAvgOrderByAggregateInput = {
@@ -354,6 +394,8 @@ export type userMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   prof_pic_oid?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  pwd_hash?: Prisma.SortOrder
+  email?: Prisma.SortOrder
 }
 
 export type userMinOrderByAggregateInput = {
@@ -362,6 +404,8 @@ export type userMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   prof_pic_oid?: Prisma.SortOrder
   balance?: Prisma.SortOrder
+  pwd_hash?: Prisma.SortOrder
+  email?: Prisma.SortOrder
 }
 
 export type userSumOrderByAggregateInput = {
@@ -409,6 +453,8 @@ export type userCreateWithoutItem_item_userTouserInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
+  pwd_hash: string
+  email?: string
   item_like_item_like_userTouser?: Prisma.item_likeCreateNestedManyWithoutUser_item_like_userTouserInput
 }
 
@@ -418,6 +464,8 @@ export type userUncheckedCreateWithoutItem_item_userTouserInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
+  pwd_hash: string
+  email?: string
   item_like_item_like_userTouser?: Prisma.item_likeUncheckedCreateNestedManyWithoutUser_item_like_userTouserInput
 }
 
@@ -443,6 +491,8 @@ export type userUpdateWithoutItem_item_userTouserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   item_like_item_like_userTouser?: Prisma.item_likeUpdateManyWithoutUser_item_like_userTouserNestedInput
 }
 
@@ -452,6 +502,8 @@ export type userUncheckedUpdateWithoutItem_item_userTouserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   item_like_item_like_userTouser?: Prisma.item_likeUncheckedUpdateManyWithoutUser_item_like_userTouserNestedInput
 }
 
@@ -461,6 +513,8 @@ export type userCreateWithoutItem_like_item_like_userTouserInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
+  pwd_hash: string
+  email?: string
   item_item_userTouser?: Prisma.itemCreateNestedManyWithoutUser_item_userTouserInput
 }
 
@@ -470,6 +524,8 @@ export type userUncheckedCreateWithoutItem_like_item_like_userTouserInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
+  pwd_hash: string
+  email?: string
   item_item_userTouser?: Prisma.itemUncheckedCreateNestedManyWithoutUser_item_userTouserInput
 }
 
@@ -495,6 +551,8 @@ export type userUpdateWithoutItem_like_item_like_userTouserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   item_item_userTouser?: Prisma.itemUpdateManyWithoutUser_item_userTouserNestedInput
 }
 
@@ -504,6 +562,8 @@ export type userUncheckedUpdateWithoutItem_like_item_like_userTouserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
+  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
   item_item_userTouser?: Prisma.itemUncheckedUpdateManyWithoutUser_item_userTouserNestedInput
 }
 
@@ -553,6 +613,8 @@ export type userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   description?: boolean
   prof_pic_oid?: boolean
   balance?: boolean
+  pwd_hash?: boolean
+  email?: boolean
   item_item_userTouser?: boolean | Prisma.user$item_item_userTouserArgs<ExtArgs>
   item_like_item_like_userTouser?: boolean | Prisma.user$item_like_item_like_userTouserArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -564,6 +626,8 @@ export type userSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   description?: boolean
   prof_pic_oid?: boolean
   balance?: boolean
+  pwd_hash?: boolean
+  email?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type userSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -572,6 +636,8 @@ export type userSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   description?: boolean
   prof_pic_oid?: boolean
   balance?: boolean
+  pwd_hash?: boolean
+  email?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type userSelectScalar = {
@@ -580,9 +646,11 @@ export type userSelectScalar = {
   description?: boolean
   prof_pic_oid?: boolean
   balance?: boolean
+  pwd_hash?: boolean
+  email?: boolean
 }
 
-export type userOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "prof_pic_oid" | "balance", ExtArgs["result"]["user"]>
+export type userOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "prof_pic_oid" | "balance" | "pwd_hash" | "email", ExtArgs["result"]["user"]>
 export type userInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   item_item_userTouser?: boolean | Prisma.user$item_item_userTouserArgs<ExtArgs>
   item_like_item_like_userTouser?: boolean | Prisma.user$item_like_item_like_userTouserArgs<ExtArgs>
@@ -603,6 +671,8 @@ export type $userPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     description: string | null
     prof_pic_oid: string | null
     balance: number
+    pwd_hash: string
+    email: string
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1033,6 +1103,8 @@ export interface userFieldRefs {
   readonly description: Prisma.FieldRef<"user", 'String'>
   readonly prof_pic_oid: Prisma.FieldRef<"user", 'String'>
   readonly balance: Prisma.FieldRef<"user", 'Int'>
+  readonly pwd_hash: Prisma.FieldRef<"user", 'String'>
+  readonly email: Prisma.FieldRef<"user", 'String'>
 }
     
 

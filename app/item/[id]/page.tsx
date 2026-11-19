@@ -22,7 +22,7 @@ export default async function ({
 }) {
     const paramsSchema = z.object({ id: z.uuid() })
     let awaitedParams = await params
-    if (!z.validate(paramsSchema, awaitedParams))
+    if (!paramsSchema.validate(awaitedParams))
         notFound()
     let thisItem = await prisma.item.findUnique({
         where: { id: awaitedParams.id },
@@ -70,13 +70,13 @@ export default async function ({
                     overflow: "auto", pl: { xs: 0, md: "50px" }, pt: { xs: "50px", md: 0 }
                 }}>
                     <Typography variant="h5" component="h1" >{thisItem.name}</Typography>
-                    <Box sx={{ mt: "10px",pr:"20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <Box sx={{ mt: "10px", pr: "20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <Typography sx={{ color: grey[800] }}>
                             {dateToDateString(thisItem.createdAt!)}
                         </Typography>
                         <Box sx={{ textAlign: "center", gap: 0 }}>
                             <StarBorderIcon sx={{ fontSize: "2em", display: "block", color: "gold" }} />
-                            <Box sx={{fontSize:"0.8em",color:grey[600], lineHeight: "1em" }}>{thisItem._count.item_like_item_like_itemToitem}</Box>
+                            <Box sx={{ fontSize: "0.8em", color: grey[600], lineHeight: "1em" }}>{thisItem._count.item_like_item_like_itemToitem}</Box>
                         </Box>
                     </Box>
                     <Typography variant="h4" component="p" sx={{ mt: "40px", color: red[600] }} >￥{thisItem.price}

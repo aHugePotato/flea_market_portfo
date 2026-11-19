@@ -28,50 +28,60 @@ export type AggregateItem_condition = {
 
 export type Item_conditionAvgAggregateOutputType = {
   id: number | null
+  order: number | null
 }
 
 export type Item_conditionSumAggregateOutputType = {
   id: number | null
+  order: number | null
 }
 
 export type Item_conditionMinAggregateOutputType = {
   id: number | null
   name: string | null
+  order: number | null
 }
 
 export type Item_conditionMaxAggregateOutputType = {
   id: number | null
   name: string | null
+  order: number | null
 }
 
 export type Item_conditionCountAggregateOutputType = {
   id: number
   name: number
+  order: number
   _all: number
 }
 
 
 export type Item_conditionAvgAggregateInputType = {
   id?: true
+  order?: true
 }
 
 export type Item_conditionSumAggregateInputType = {
   id?: true
+  order?: true
 }
 
 export type Item_conditionMinAggregateInputType = {
   id?: true
   name?: true
+  order?: true
 }
 
 export type Item_conditionMaxAggregateInputType = {
   id?: true
   name?: true
+  order?: true
 }
 
 export type Item_conditionCountAggregateInputType = {
   id?: true
   name?: true
+  order?: true
   _all?: true
 }
 
@@ -164,6 +174,7 @@ export type item_conditionGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type Item_conditionGroupByOutputType = {
   id: number
   name: string
+  order: number
   _count: Item_conditionCountAggregateOutputType | null
   _avg: Item_conditionAvgAggregateOutputType | null
   _sum: Item_conditionSumAggregateOutputType | null
@@ -192,12 +203,14 @@ export type item_conditionWhereInput = {
   NOT?: Prisma.item_conditionWhereInput | Prisma.item_conditionWhereInput[]
   id?: Prisma.IntFilter<"item_condition"> | number
   name?: Prisma.StringFilter<"item_condition"> | string
+  order?: Prisma.IntFilter<"item_condition"> | number
   item?: Prisma.ItemListRelationFilter
 }
 
 export type item_conditionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  order?: Prisma.SortOrder
   item?: Prisma.itemOrderByRelationAggregateInput
 }
 
@@ -207,12 +220,14 @@ export type item_conditionWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.item_conditionWhereInput | Prisma.item_conditionWhereInput[]
   OR?: Prisma.item_conditionWhereInput[]
   NOT?: Prisma.item_conditionWhereInput | Prisma.item_conditionWhereInput[]
+  order?: Prisma.IntFilter<"item_condition"> | number
   item?: Prisma.ItemListRelationFilter
 }, "id" | "name">
 
 export type item_conditionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  order?: Prisma.SortOrder
   _count?: Prisma.item_conditionCountOrderByAggregateInput
   _avg?: Prisma.item_conditionAvgOrderByAggregateInput
   _max?: Prisma.item_conditionMaxOrderByAggregateInput
@@ -226,45 +241,53 @@ export type item_conditionScalarWhereWithAggregatesInput = {
   NOT?: Prisma.item_conditionScalarWhereWithAggregatesInput | Prisma.item_conditionScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"item_condition"> | number
   name?: Prisma.StringWithAggregatesFilter<"item_condition"> | string
+  order?: Prisma.IntWithAggregatesFilter<"item_condition"> | number
 }
 
 export type item_conditionCreateInput = {
   id: number
   name: string
+  order?: number
   item?: Prisma.itemCreateNestedManyWithoutItem_conditionInput
 }
 
 export type item_conditionUncheckedCreateInput = {
   id: number
   name: string
+  order?: number
   item?: Prisma.itemUncheckedCreateNestedManyWithoutItem_conditionInput
 }
 
 export type item_conditionUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   item?: Prisma.itemUpdateManyWithoutItem_conditionNestedInput
 }
 
 export type item_conditionUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
   item?: Prisma.itemUncheckedUpdateManyWithoutItem_conditionNestedInput
 }
 
 export type item_conditionCreateManyInput = {
   id: number
   name: string
+  order?: number
 }
 
 export type item_conditionUpdateManyMutationInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type item_conditionUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type Item_conditionScalarRelationFilter = {
@@ -275,24 +298,29 @@ export type Item_conditionScalarRelationFilter = {
 export type item_conditionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type item_conditionAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type item_conditionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type item_conditionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type item_conditionSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  order?: Prisma.SortOrder
 }
 
 export type item_conditionCreateNestedOneWithoutItemInput = {
@@ -312,11 +340,13 @@ export type item_conditionUpdateOneRequiredWithoutItemNestedInput = {
 export type item_conditionCreateWithoutItemInput = {
   id: number
   name: string
+  order?: number
 }
 
 export type item_conditionUncheckedCreateWithoutItemInput = {
   id: number
   name: string
+  order?: number
 }
 
 export type item_conditionCreateOrConnectWithoutItemInput = {
@@ -338,11 +368,13 @@ export type item_conditionUpdateToOneWithWhereWithoutItemInput = {
 export type item_conditionUpdateWithoutItemInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type item_conditionUncheckedUpdateWithoutItemInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -379,6 +411,7 @@ export type Item_conditionCountOutputTypeCountItemArgs<ExtArgs extends runtime.T
 export type item_conditionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  order?: boolean
   item?: boolean | Prisma.item_condition$itemArgs<ExtArgs>
   _count?: boolean | Prisma.Item_conditionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item_condition"]>
@@ -386,19 +419,22 @@ export type item_conditionSelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type item_conditionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  order?: boolean
 }, ExtArgs["result"]["item_condition"]>
 
 export type item_conditionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  order?: boolean
 }, ExtArgs["result"]["item_condition"]>
 
 export type item_conditionSelectScalar = {
   id?: boolean
   name?: boolean
+  order?: boolean
 }
 
-export type item_conditionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name", ExtArgs["result"]["item_condition"]>
+export type item_conditionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "order", ExtArgs["result"]["item_condition"]>
 export type item_conditionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   item?: boolean | Prisma.item_condition$itemArgs<ExtArgs>
   _count?: boolean | Prisma.Item_conditionCountOutputTypeDefaultArgs<ExtArgs>
@@ -414,6 +450,7 @@ export type $item_conditionPayload<ExtArgs extends runtime.Types.Extensions.Inte
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
+    order: number
   }, ExtArgs["result"]["item_condition"]>
   composites: {}
 }
@@ -840,6 +877,7 @@ export interface Prisma__item_conditionClient<T, Null = never, ExtArgs extends r
 export interface item_conditionFieldRefs {
   readonly id: Prisma.FieldRef<"item_condition", 'Int'>
   readonly name: Prisma.FieldRef<"item_condition", 'String'>
+  readonly order: Prisma.FieldRef<"item_condition", 'Int'>
 }
     
 

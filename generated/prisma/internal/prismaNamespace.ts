@@ -933,7 +933,9 @@ export const UserScalarFieldEnum = {
   name: 'name',
   description: 'description',
   prof_pic_oid: 'prof_pic_oid',
-  balance: 'balance'
+  balance: 'balance',
+  pwd_hash: 'pwd_hash',
+  email: 'email'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -959,7 +961,8 @@ export type Item_likeScalarFieldEnum = (typeof Item_likeScalarFieldEnum)[keyof t
 
 export const Item_conditionScalarFieldEnum = {
   id: 'id',
-  name: 'name'
+  name: 'name',
+  order: 'order'
 } as const
 
 export type Item_conditionScalarFieldEnum = (typeof Item_conditionScalarFieldEnum)[keyof typeof Item_conditionScalarFieldEnum]

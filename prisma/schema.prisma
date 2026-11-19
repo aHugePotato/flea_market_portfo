@@ -38,6 +38,8 @@ model user {
   description                    String?     @db.VarChar(256)
   prof_pic_oid                   String?     @db.VarChar(1024)
   balance                        Int         @default(0)
+  pwd_hash                       String      @db.Char(60)
+  email                          String      @unique(map: "uq_user_email") @default("t") @db.VarChar(512)
   item_item_userTouser           item[]      @relation("item_userTouser")
   item_like_item_like_userTouser item_like[] @relation("item_like_userTouser")
 }
@@ -58,7 +60,8 @@ model item_like {
 }
 
 model item_condition {
-  id   Int    @id
-  name String @unique(map: "uq_item_condition_name") @db.Char(64)
-  item item[]
+  id    Int    @id
+  name  String @unique(map: "uq_item_condition_name") @db.Char(64)
+  order Int    @default(0)
+  item  item[]
 }
