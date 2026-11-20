@@ -26,40 +26,40 @@ export type AggregateItem_like = {
 
 export type Item_likeMinAggregateOutputType = {
   id: string | null
-  item: string | null
-  user: string | null
+  item_id: string | null
+  user_id: string | null
 }
 
 export type Item_likeMaxAggregateOutputType = {
   id: string | null
-  item: string | null
-  user: string | null
+  item_id: string | null
+  user_id: string | null
 }
 
 export type Item_likeCountAggregateOutputType = {
   id: number
-  item: number
-  user: number
+  item_id: number
+  user_id: number
   _all: number
 }
 
 
 export type Item_likeMinAggregateInputType = {
   id?: true
-  item?: true
-  user?: true
+  item_id?: true
+  user_id?: true
 }
 
 export type Item_likeMaxAggregateInputType = {
   id?: true
-  item?: true
-  user?: true
+  item_id?: true
+  user_id?: true
 }
 
 export type Item_likeCountAggregateInputType = {
   id?: true
-  item?: true
-  user?: true
+  item_id?: true
+  user_id?: true
   _all?: true
 }
 
@@ -137,8 +137,8 @@ export type item_likeGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
 
 export type Item_likeGroupByOutputType = {
   id: string
-  item: string
-  user: string
+  item_id: string
+  user_id: string
   _count: Item_likeCountAggregateOutputType | null
   _min: Item_likeMinAggregateOutputType | null
   _max: Item_likeMaxAggregateOutputType | null
@@ -164,35 +164,36 @@ export type item_likeWhereInput = {
   OR?: Prisma.item_likeWhereInput[]
   NOT?: Prisma.item_likeWhereInput | Prisma.item_likeWhereInput[]
   id?: Prisma.UuidFilter<"item_like"> | string
-  item?: Prisma.UuidFilter<"item_like"> | string
-  user?: Prisma.UuidFilter<"item_like"> | string
-  item_item_like_itemToitem?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.itemWhereInput>
-  user_item_like_userTouser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
+  item_id?: Prisma.UuidFilter<"item_like"> | string
+  user_id?: Prisma.UuidFilter<"item_like"> | string
+  item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.itemWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }
 
 export type item_likeOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  item?: Prisma.SortOrder
-  user?: Prisma.SortOrder
-  item_item_like_itemToitem?: Prisma.itemOrderByWithRelationInput
-  user_item_like_userTouser?: Prisma.userOrderByWithRelationInput
+  item_id?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
+  item?: Prisma.itemOrderByWithRelationInput
+  user?: Prisma.userOrderByWithRelationInput
 }
 
 export type item_likeWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  item_id_user_id?: Prisma.item_likeItem_idUser_idCompoundUniqueInput
   AND?: Prisma.item_likeWhereInput | Prisma.item_likeWhereInput[]
   OR?: Prisma.item_likeWhereInput[]
   NOT?: Prisma.item_likeWhereInput | Prisma.item_likeWhereInput[]
-  item?: Prisma.UuidFilter<"item_like"> | string
-  user?: Prisma.UuidFilter<"item_like"> | string
-  item_item_like_itemToitem?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.itemWhereInput>
-  user_item_like_userTouser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
-}, "id">
+  item_id?: Prisma.UuidFilter<"item_like"> | string
+  user_id?: Prisma.UuidFilter<"item_like"> | string
+  item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.itemWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
+}, "id" | "item_id_user_id">
 
 export type item_likeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  item?: Prisma.SortOrder
-  user?: Prisma.SortOrder
+  item_id?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
   _count?: Prisma.item_likeCountOrderByAggregateInput
   _max?: Prisma.item_likeMaxOrderByAggregateInput
   _min?: Prisma.item_likeMinOrderByAggregateInput
@@ -203,38 +204,38 @@ export type item_likeScalarWhereWithAggregatesInput = {
   OR?: Prisma.item_likeScalarWhereWithAggregatesInput[]
   NOT?: Prisma.item_likeScalarWhereWithAggregatesInput | Prisma.item_likeScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"item_like"> | string
-  item?: Prisma.UuidWithAggregatesFilter<"item_like"> | string
-  user?: Prisma.UuidWithAggregatesFilter<"item_like"> | string
+  item_id?: Prisma.UuidWithAggregatesFilter<"item_like"> | string
+  user_id?: Prisma.UuidWithAggregatesFilter<"item_like"> | string
 }
 
 export type item_likeCreateInput = {
   id: string
-  item_item_like_itemToitem: Prisma.itemCreateNestedOneWithoutItem_like_item_like_itemToitemInput
-  user_item_like_userTouser: Prisma.userCreateNestedOneWithoutItem_like_item_like_userTouserInput
+  item: Prisma.itemCreateNestedOneWithoutItem_likeInput
+  user: Prisma.userCreateNestedOneWithoutItem_likeInput
 }
 
 export type item_likeUncheckedCreateInput = {
   id: string
-  item: string
-  user: string
+  item_id: string
+  user_id: string
 }
 
 export type item_likeUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  item_item_like_itemToitem?: Prisma.itemUpdateOneRequiredWithoutItem_like_item_like_itemToitemNestedInput
-  user_item_like_userTouser?: Prisma.userUpdateOneRequiredWithoutItem_like_item_like_userTouserNestedInput
+  item?: Prisma.itemUpdateOneRequiredWithoutItem_likeNestedInput
+  user?: Prisma.userUpdateOneRequiredWithoutItem_likeNestedInput
 }
 
 export type item_likeUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  item?: Prisma.StringFieldUpdateOperationsInput | string
-  user?: Prisma.StringFieldUpdateOperationsInput | string
+  item_id?: Prisma.StringFieldUpdateOperationsInput | string
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type item_likeCreateManyInput = {
   id: string
-  item: string
-  user: string
+  item_id: string
+  user_id: string
 }
 
 export type item_likeUpdateManyMutationInput = {
@@ -243,8 +244,8 @@ export type item_likeUpdateManyMutationInput = {
 
 export type item_likeUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  item?: Prisma.StringFieldUpdateOperationsInput | string
-  user?: Prisma.StringFieldUpdateOperationsInput | string
+  item_id?: Prisma.StringFieldUpdateOperationsInput | string
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type Item_likeListRelationFilter = {
@@ -257,142 +258,147 @@ export type item_likeOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type item_likeItem_idUser_idCompoundUniqueInput = {
+  item_id: string
+  user_id: string
+}
+
 export type item_likeCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  item?: Prisma.SortOrder
-  user?: Prisma.SortOrder
+  item_id?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
 }
 
 export type item_likeMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  item?: Prisma.SortOrder
-  user?: Prisma.SortOrder
+  item_id?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
 }
 
 export type item_likeMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  item?: Prisma.SortOrder
-  user?: Prisma.SortOrder
+  item_id?: Prisma.SortOrder
+  user_id?: Prisma.SortOrder
 }
 
-export type item_likeCreateNestedManyWithoutItem_item_like_itemToitemInput = {
-  create?: Prisma.XOR<Prisma.item_likeCreateWithoutItem_item_like_itemToitemInput, Prisma.item_likeUncheckedCreateWithoutItem_item_like_itemToitemInput> | Prisma.item_likeCreateWithoutItem_item_like_itemToitemInput[] | Prisma.item_likeUncheckedCreateWithoutItem_item_like_itemToitemInput[]
-  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutItem_item_like_itemToitemInput | Prisma.item_likeCreateOrConnectWithoutItem_item_like_itemToitemInput[]
-  createMany?: Prisma.item_likeCreateManyItem_item_like_itemToitemInputEnvelope
+export type item_likeCreateNestedManyWithoutItemInput = {
+  create?: Prisma.XOR<Prisma.item_likeCreateWithoutItemInput, Prisma.item_likeUncheckedCreateWithoutItemInput> | Prisma.item_likeCreateWithoutItemInput[] | Prisma.item_likeUncheckedCreateWithoutItemInput[]
+  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutItemInput | Prisma.item_likeCreateOrConnectWithoutItemInput[]
+  createMany?: Prisma.item_likeCreateManyItemInputEnvelope
   connect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
 }
 
-export type item_likeUncheckedCreateNestedManyWithoutItem_item_like_itemToitemInput = {
-  create?: Prisma.XOR<Prisma.item_likeCreateWithoutItem_item_like_itemToitemInput, Prisma.item_likeUncheckedCreateWithoutItem_item_like_itemToitemInput> | Prisma.item_likeCreateWithoutItem_item_like_itemToitemInput[] | Prisma.item_likeUncheckedCreateWithoutItem_item_like_itemToitemInput[]
-  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutItem_item_like_itemToitemInput | Prisma.item_likeCreateOrConnectWithoutItem_item_like_itemToitemInput[]
-  createMany?: Prisma.item_likeCreateManyItem_item_like_itemToitemInputEnvelope
+export type item_likeUncheckedCreateNestedManyWithoutItemInput = {
+  create?: Prisma.XOR<Prisma.item_likeCreateWithoutItemInput, Prisma.item_likeUncheckedCreateWithoutItemInput> | Prisma.item_likeCreateWithoutItemInput[] | Prisma.item_likeUncheckedCreateWithoutItemInput[]
+  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutItemInput | Prisma.item_likeCreateOrConnectWithoutItemInput[]
+  createMany?: Prisma.item_likeCreateManyItemInputEnvelope
   connect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
 }
 
-export type item_likeUpdateManyWithoutItem_item_like_itemToitemNestedInput = {
-  create?: Prisma.XOR<Prisma.item_likeCreateWithoutItem_item_like_itemToitemInput, Prisma.item_likeUncheckedCreateWithoutItem_item_like_itemToitemInput> | Prisma.item_likeCreateWithoutItem_item_like_itemToitemInput[] | Prisma.item_likeUncheckedCreateWithoutItem_item_like_itemToitemInput[]
-  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutItem_item_like_itemToitemInput | Prisma.item_likeCreateOrConnectWithoutItem_item_like_itemToitemInput[]
-  upsert?: Prisma.item_likeUpsertWithWhereUniqueWithoutItem_item_like_itemToitemInput | Prisma.item_likeUpsertWithWhereUniqueWithoutItem_item_like_itemToitemInput[]
-  createMany?: Prisma.item_likeCreateManyItem_item_like_itemToitemInputEnvelope
+export type item_likeUpdateManyWithoutItemNestedInput = {
+  create?: Prisma.XOR<Prisma.item_likeCreateWithoutItemInput, Prisma.item_likeUncheckedCreateWithoutItemInput> | Prisma.item_likeCreateWithoutItemInput[] | Prisma.item_likeUncheckedCreateWithoutItemInput[]
+  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutItemInput | Prisma.item_likeCreateOrConnectWithoutItemInput[]
+  upsert?: Prisma.item_likeUpsertWithWhereUniqueWithoutItemInput | Prisma.item_likeUpsertWithWhereUniqueWithoutItemInput[]
+  createMany?: Prisma.item_likeCreateManyItemInputEnvelope
   set?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   disconnect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   delete?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   connect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
-  update?: Prisma.item_likeUpdateWithWhereUniqueWithoutItem_item_like_itemToitemInput | Prisma.item_likeUpdateWithWhereUniqueWithoutItem_item_like_itemToitemInput[]
-  updateMany?: Prisma.item_likeUpdateManyWithWhereWithoutItem_item_like_itemToitemInput | Prisma.item_likeUpdateManyWithWhereWithoutItem_item_like_itemToitemInput[]
+  update?: Prisma.item_likeUpdateWithWhereUniqueWithoutItemInput | Prisma.item_likeUpdateWithWhereUniqueWithoutItemInput[]
+  updateMany?: Prisma.item_likeUpdateManyWithWhereWithoutItemInput | Prisma.item_likeUpdateManyWithWhereWithoutItemInput[]
   deleteMany?: Prisma.item_likeScalarWhereInput | Prisma.item_likeScalarWhereInput[]
 }
 
-export type item_likeUncheckedUpdateManyWithoutItem_item_like_itemToitemNestedInput = {
-  create?: Prisma.XOR<Prisma.item_likeCreateWithoutItem_item_like_itemToitemInput, Prisma.item_likeUncheckedCreateWithoutItem_item_like_itemToitemInput> | Prisma.item_likeCreateWithoutItem_item_like_itemToitemInput[] | Prisma.item_likeUncheckedCreateWithoutItem_item_like_itemToitemInput[]
-  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutItem_item_like_itemToitemInput | Prisma.item_likeCreateOrConnectWithoutItem_item_like_itemToitemInput[]
-  upsert?: Prisma.item_likeUpsertWithWhereUniqueWithoutItem_item_like_itemToitemInput | Prisma.item_likeUpsertWithWhereUniqueWithoutItem_item_like_itemToitemInput[]
-  createMany?: Prisma.item_likeCreateManyItem_item_like_itemToitemInputEnvelope
+export type item_likeUncheckedUpdateManyWithoutItemNestedInput = {
+  create?: Prisma.XOR<Prisma.item_likeCreateWithoutItemInput, Prisma.item_likeUncheckedCreateWithoutItemInput> | Prisma.item_likeCreateWithoutItemInput[] | Prisma.item_likeUncheckedCreateWithoutItemInput[]
+  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutItemInput | Prisma.item_likeCreateOrConnectWithoutItemInput[]
+  upsert?: Prisma.item_likeUpsertWithWhereUniqueWithoutItemInput | Prisma.item_likeUpsertWithWhereUniqueWithoutItemInput[]
+  createMany?: Prisma.item_likeCreateManyItemInputEnvelope
   set?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   disconnect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   delete?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   connect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
-  update?: Prisma.item_likeUpdateWithWhereUniqueWithoutItem_item_like_itemToitemInput | Prisma.item_likeUpdateWithWhereUniqueWithoutItem_item_like_itemToitemInput[]
-  updateMany?: Prisma.item_likeUpdateManyWithWhereWithoutItem_item_like_itemToitemInput | Prisma.item_likeUpdateManyWithWhereWithoutItem_item_like_itemToitemInput[]
+  update?: Prisma.item_likeUpdateWithWhereUniqueWithoutItemInput | Prisma.item_likeUpdateWithWhereUniqueWithoutItemInput[]
+  updateMany?: Prisma.item_likeUpdateManyWithWhereWithoutItemInput | Prisma.item_likeUpdateManyWithWhereWithoutItemInput[]
   deleteMany?: Prisma.item_likeScalarWhereInput | Prisma.item_likeScalarWhereInput[]
 }
 
-export type item_likeCreateNestedManyWithoutUser_item_like_userTouserInput = {
-  create?: Prisma.XOR<Prisma.item_likeCreateWithoutUser_item_like_userTouserInput, Prisma.item_likeUncheckedCreateWithoutUser_item_like_userTouserInput> | Prisma.item_likeCreateWithoutUser_item_like_userTouserInput[] | Prisma.item_likeUncheckedCreateWithoutUser_item_like_userTouserInput[]
-  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutUser_item_like_userTouserInput | Prisma.item_likeCreateOrConnectWithoutUser_item_like_userTouserInput[]
-  createMany?: Prisma.item_likeCreateManyUser_item_like_userTouserInputEnvelope
+export type item_likeCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.item_likeCreateWithoutUserInput, Prisma.item_likeUncheckedCreateWithoutUserInput> | Prisma.item_likeCreateWithoutUserInput[] | Prisma.item_likeUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutUserInput | Prisma.item_likeCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.item_likeCreateManyUserInputEnvelope
   connect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
 }
 
-export type item_likeUncheckedCreateNestedManyWithoutUser_item_like_userTouserInput = {
-  create?: Prisma.XOR<Prisma.item_likeCreateWithoutUser_item_like_userTouserInput, Prisma.item_likeUncheckedCreateWithoutUser_item_like_userTouserInput> | Prisma.item_likeCreateWithoutUser_item_like_userTouserInput[] | Prisma.item_likeUncheckedCreateWithoutUser_item_like_userTouserInput[]
-  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutUser_item_like_userTouserInput | Prisma.item_likeCreateOrConnectWithoutUser_item_like_userTouserInput[]
-  createMany?: Prisma.item_likeCreateManyUser_item_like_userTouserInputEnvelope
+export type item_likeUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.item_likeCreateWithoutUserInput, Prisma.item_likeUncheckedCreateWithoutUserInput> | Prisma.item_likeCreateWithoutUserInput[] | Prisma.item_likeUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutUserInput | Prisma.item_likeCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.item_likeCreateManyUserInputEnvelope
   connect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
 }
 
-export type item_likeUpdateManyWithoutUser_item_like_userTouserNestedInput = {
-  create?: Prisma.XOR<Prisma.item_likeCreateWithoutUser_item_like_userTouserInput, Prisma.item_likeUncheckedCreateWithoutUser_item_like_userTouserInput> | Prisma.item_likeCreateWithoutUser_item_like_userTouserInput[] | Prisma.item_likeUncheckedCreateWithoutUser_item_like_userTouserInput[]
-  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutUser_item_like_userTouserInput | Prisma.item_likeCreateOrConnectWithoutUser_item_like_userTouserInput[]
-  upsert?: Prisma.item_likeUpsertWithWhereUniqueWithoutUser_item_like_userTouserInput | Prisma.item_likeUpsertWithWhereUniqueWithoutUser_item_like_userTouserInput[]
-  createMany?: Prisma.item_likeCreateManyUser_item_like_userTouserInputEnvelope
+export type item_likeUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.item_likeCreateWithoutUserInput, Prisma.item_likeUncheckedCreateWithoutUserInput> | Prisma.item_likeCreateWithoutUserInput[] | Prisma.item_likeUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutUserInput | Prisma.item_likeCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.item_likeUpsertWithWhereUniqueWithoutUserInput | Prisma.item_likeUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.item_likeCreateManyUserInputEnvelope
   set?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   disconnect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   delete?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   connect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
-  update?: Prisma.item_likeUpdateWithWhereUniqueWithoutUser_item_like_userTouserInput | Prisma.item_likeUpdateWithWhereUniqueWithoutUser_item_like_userTouserInput[]
-  updateMany?: Prisma.item_likeUpdateManyWithWhereWithoutUser_item_like_userTouserInput | Prisma.item_likeUpdateManyWithWhereWithoutUser_item_like_userTouserInput[]
+  update?: Prisma.item_likeUpdateWithWhereUniqueWithoutUserInput | Prisma.item_likeUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.item_likeUpdateManyWithWhereWithoutUserInput | Prisma.item_likeUpdateManyWithWhereWithoutUserInput[]
   deleteMany?: Prisma.item_likeScalarWhereInput | Prisma.item_likeScalarWhereInput[]
 }
 
-export type item_likeUncheckedUpdateManyWithoutUser_item_like_userTouserNestedInput = {
-  create?: Prisma.XOR<Prisma.item_likeCreateWithoutUser_item_like_userTouserInput, Prisma.item_likeUncheckedCreateWithoutUser_item_like_userTouserInput> | Prisma.item_likeCreateWithoutUser_item_like_userTouserInput[] | Prisma.item_likeUncheckedCreateWithoutUser_item_like_userTouserInput[]
-  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutUser_item_like_userTouserInput | Prisma.item_likeCreateOrConnectWithoutUser_item_like_userTouserInput[]
-  upsert?: Prisma.item_likeUpsertWithWhereUniqueWithoutUser_item_like_userTouserInput | Prisma.item_likeUpsertWithWhereUniqueWithoutUser_item_like_userTouserInput[]
-  createMany?: Prisma.item_likeCreateManyUser_item_like_userTouserInputEnvelope
+export type item_likeUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.item_likeCreateWithoutUserInput, Prisma.item_likeUncheckedCreateWithoutUserInput> | Prisma.item_likeCreateWithoutUserInput[] | Prisma.item_likeUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.item_likeCreateOrConnectWithoutUserInput | Prisma.item_likeCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.item_likeUpsertWithWhereUniqueWithoutUserInput | Prisma.item_likeUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.item_likeCreateManyUserInputEnvelope
   set?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   disconnect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   delete?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
   connect?: Prisma.item_likeWhereUniqueInput | Prisma.item_likeWhereUniqueInput[]
-  update?: Prisma.item_likeUpdateWithWhereUniqueWithoutUser_item_like_userTouserInput | Prisma.item_likeUpdateWithWhereUniqueWithoutUser_item_like_userTouserInput[]
-  updateMany?: Prisma.item_likeUpdateManyWithWhereWithoutUser_item_like_userTouserInput | Prisma.item_likeUpdateManyWithWhereWithoutUser_item_like_userTouserInput[]
+  update?: Prisma.item_likeUpdateWithWhereUniqueWithoutUserInput | Prisma.item_likeUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.item_likeUpdateManyWithWhereWithoutUserInput | Prisma.item_likeUpdateManyWithWhereWithoutUserInput[]
   deleteMany?: Prisma.item_likeScalarWhereInput | Prisma.item_likeScalarWhereInput[]
 }
 
-export type item_likeCreateWithoutItem_item_like_itemToitemInput = {
+export type item_likeCreateWithoutItemInput = {
   id: string
-  user_item_like_userTouser: Prisma.userCreateNestedOneWithoutItem_like_item_like_userTouserInput
+  user: Prisma.userCreateNestedOneWithoutItem_likeInput
 }
 
-export type item_likeUncheckedCreateWithoutItem_item_like_itemToitemInput = {
+export type item_likeUncheckedCreateWithoutItemInput = {
   id: string
-  user: string
+  user_id: string
 }
 
-export type item_likeCreateOrConnectWithoutItem_item_like_itemToitemInput = {
+export type item_likeCreateOrConnectWithoutItemInput = {
   where: Prisma.item_likeWhereUniqueInput
-  create: Prisma.XOR<Prisma.item_likeCreateWithoutItem_item_like_itemToitemInput, Prisma.item_likeUncheckedCreateWithoutItem_item_like_itemToitemInput>
+  create: Prisma.XOR<Prisma.item_likeCreateWithoutItemInput, Prisma.item_likeUncheckedCreateWithoutItemInput>
 }
 
-export type item_likeCreateManyItem_item_like_itemToitemInputEnvelope = {
-  data: Prisma.item_likeCreateManyItem_item_like_itemToitemInput | Prisma.item_likeCreateManyItem_item_like_itemToitemInput[]
+export type item_likeCreateManyItemInputEnvelope = {
+  data: Prisma.item_likeCreateManyItemInput | Prisma.item_likeCreateManyItemInput[]
   skipDuplicates?: boolean
 }
 
-export type item_likeUpsertWithWhereUniqueWithoutItem_item_like_itemToitemInput = {
+export type item_likeUpsertWithWhereUniqueWithoutItemInput = {
   where: Prisma.item_likeWhereUniqueInput
-  update: Prisma.XOR<Prisma.item_likeUpdateWithoutItem_item_like_itemToitemInput, Prisma.item_likeUncheckedUpdateWithoutItem_item_like_itemToitemInput>
-  create: Prisma.XOR<Prisma.item_likeCreateWithoutItem_item_like_itemToitemInput, Prisma.item_likeUncheckedCreateWithoutItem_item_like_itemToitemInput>
+  update: Prisma.XOR<Prisma.item_likeUpdateWithoutItemInput, Prisma.item_likeUncheckedUpdateWithoutItemInput>
+  create: Prisma.XOR<Prisma.item_likeCreateWithoutItemInput, Prisma.item_likeUncheckedCreateWithoutItemInput>
 }
 
-export type item_likeUpdateWithWhereUniqueWithoutItem_item_like_itemToitemInput = {
+export type item_likeUpdateWithWhereUniqueWithoutItemInput = {
   where: Prisma.item_likeWhereUniqueInput
-  data: Prisma.XOR<Prisma.item_likeUpdateWithoutItem_item_like_itemToitemInput, Prisma.item_likeUncheckedUpdateWithoutItem_item_like_itemToitemInput>
+  data: Prisma.XOR<Prisma.item_likeUpdateWithoutItemInput, Prisma.item_likeUncheckedUpdateWithoutItemInput>
 }
 
-export type item_likeUpdateManyWithWhereWithoutItem_item_like_itemToitemInput = {
+export type item_likeUpdateManyWithWhereWithoutItemInput = {
   where: Prisma.item_likeScalarWhereInput
-  data: Prisma.XOR<Prisma.item_likeUpdateManyMutationInput, Prisma.item_likeUncheckedUpdateManyWithoutItem_item_like_itemToitemInput>
+  data: Prisma.XOR<Prisma.item_likeUpdateManyMutationInput, Prisma.item_likeUncheckedUpdateManyWithoutItemInput>
 }
 
 export type item_likeScalarWhereInput = {
@@ -400,142 +406,142 @@ export type item_likeScalarWhereInput = {
   OR?: Prisma.item_likeScalarWhereInput[]
   NOT?: Prisma.item_likeScalarWhereInput | Prisma.item_likeScalarWhereInput[]
   id?: Prisma.UuidFilter<"item_like"> | string
-  item?: Prisma.UuidFilter<"item_like"> | string
-  user?: Prisma.UuidFilter<"item_like"> | string
+  item_id?: Prisma.UuidFilter<"item_like"> | string
+  user_id?: Prisma.UuidFilter<"item_like"> | string
 }
 
-export type item_likeCreateWithoutUser_item_like_userTouserInput = {
+export type item_likeCreateWithoutUserInput = {
   id: string
-  item_item_like_itemToitem: Prisma.itemCreateNestedOneWithoutItem_like_item_like_itemToitemInput
+  item: Prisma.itemCreateNestedOneWithoutItem_likeInput
 }
 
-export type item_likeUncheckedCreateWithoutUser_item_like_userTouserInput = {
+export type item_likeUncheckedCreateWithoutUserInput = {
   id: string
-  item: string
+  item_id: string
 }
 
-export type item_likeCreateOrConnectWithoutUser_item_like_userTouserInput = {
+export type item_likeCreateOrConnectWithoutUserInput = {
   where: Prisma.item_likeWhereUniqueInput
-  create: Prisma.XOR<Prisma.item_likeCreateWithoutUser_item_like_userTouserInput, Prisma.item_likeUncheckedCreateWithoutUser_item_like_userTouserInput>
+  create: Prisma.XOR<Prisma.item_likeCreateWithoutUserInput, Prisma.item_likeUncheckedCreateWithoutUserInput>
 }
 
-export type item_likeCreateManyUser_item_like_userTouserInputEnvelope = {
-  data: Prisma.item_likeCreateManyUser_item_like_userTouserInput | Prisma.item_likeCreateManyUser_item_like_userTouserInput[]
+export type item_likeCreateManyUserInputEnvelope = {
+  data: Prisma.item_likeCreateManyUserInput | Prisma.item_likeCreateManyUserInput[]
   skipDuplicates?: boolean
 }
 
-export type item_likeUpsertWithWhereUniqueWithoutUser_item_like_userTouserInput = {
+export type item_likeUpsertWithWhereUniqueWithoutUserInput = {
   where: Prisma.item_likeWhereUniqueInput
-  update: Prisma.XOR<Prisma.item_likeUpdateWithoutUser_item_like_userTouserInput, Prisma.item_likeUncheckedUpdateWithoutUser_item_like_userTouserInput>
-  create: Prisma.XOR<Prisma.item_likeCreateWithoutUser_item_like_userTouserInput, Prisma.item_likeUncheckedCreateWithoutUser_item_like_userTouserInput>
+  update: Prisma.XOR<Prisma.item_likeUpdateWithoutUserInput, Prisma.item_likeUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.item_likeCreateWithoutUserInput, Prisma.item_likeUncheckedCreateWithoutUserInput>
 }
 
-export type item_likeUpdateWithWhereUniqueWithoutUser_item_like_userTouserInput = {
+export type item_likeUpdateWithWhereUniqueWithoutUserInput = {
   where: Prisma.item_likeWhereUniqueInput
-  data: Prisma.XOR<Prisma.item_likeUpdateWithoutUser_item_like_userTouserInput, Prisma.item_likeUncheckedUpdateWithoutUser_item_like_userTouserInput>
+  data: Prisma.XOR<Prisma.item_likeUpdateWithoutUserInput, Prisma.item_likeUncheckedUpdateWithoutUserInput>
 }
 
-export type item_likeUpdateManyWithWhereWithoutUser_item_like_userTouserInput = {
+export type item_likeUpdateManyWithWhereWithoutUserInput = {
   where: Prisma.item_likeScalarWhereInput
-  data: Prisma.XOR<Prisma.item_likeUpdateManyMutationInput, Prisma.item_likeUncheckedUpdateManyWithoutUser_item_like_userTouserInput>
+  data: Prisma.XOR<Prisma.item_likeUpdateManyMutationInput, Prisma.item_likeUncheckedUpdateManyWithoutUserInput>
 }
 
-export type item_likeCreateManyItem_item_like_itemToitemInput = {
+export type item_likeCreateManyItemInput = {
   id: string
-  user: string
+  user_id: string
 }
 
-export type item_likeUpdateWithoutItem_item_like_itemToitemInput = {
+export type item_likeUpdateWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  user_item_like_userTouser?: Prisma.userUpdateOneRequiredWithoutItem_like_item_like_userTouserNestedInput
+  user?: Prisma.userUpdateOneRequiredWithoutItem_likeNestedInput
 }
 
-export type item_likeUncheckedUpdateWithoutItem_item_like_itemToitemInput = {
+export type item_likeUncheckedUpdateWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  user?: Prisma.StringFieldUpdateOperationsInput | string
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type item_likeUncheckedUpdateManyWithoutItem_item_like_itemToitemInput = {
+export type item_likeUncheckedUpdateManyWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  user?: Prisma.StringFieldUpdateOperationsInput | string
+  user_id?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type item_likeCreateManyUser_item_like_userTouserInput = {
+export type item_likeCreateManyUserInput = {
   id: string
-  item: string
+  item_id: string
 }
 
-export type item_likeUpdateWithoutUser_item_like_userTouserInput = {
+export type item_likeUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  item_item_like_itemToitem?: Prisma.itemUpdateOneRequiredWithoutItem_like_item_like_itemToitemNestedInput
+  item?: Prisma.itemUpdateOneRequiredWithoutItem_likeNestedInput
 }
 
-export type item_likeUncheckedUpdateWithoutUser_item_like_userTouserInput = {
+export type item_likeUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  item?: Prisma.StringFieldUpdateOperationsInput | string
+  item_id?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type item_likeUncheckedUpdateManyWithoutUser_item_like_userTouserInput = {
+export type item_likeUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  item?: Prisma.StringFieldUpdateOperationsInput | string
+  item_id?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
 
 export type item_likeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  item?: boolean
-  user?: boolean
-  item_item_like_itemToitem?: boolean | Prisma.itemDefaultArgs<ExtArgs>
-  user_item_like_userTouser?: boolean | Prisma.userDefaultArgs<ExtArgs>
+  item_id?: boolean
+  user_id?: boolean
+  item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item_like"]>
 
 export type item_likeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  item?: boolean
-  user?: boolean
-  item_item_like_itemToitem?: boolean | Prisma.itemDefaultArgs<ExtArgs>
-  user_item_like_userTouser?: boolean | Prisma.userDefaultArgs<ExtArgs>
+  item_id?: boolean
+  user_id?: boolean
+  item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item_like"]>
 
 export type item_likeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  item?: boolean
-  user?: boolean
-  item_item_like_itemToitem?: boolean | Prisma.itemDefaultArgs<ExtArgs>
-  user_item_like_userTouser?: boolean | Prisma.userDefaultArgs<ExtArgs>
+  item_id?: boolean
+  user_id?: boolean
+  item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item_like"]>
 
 export type item_likeSelectScalar = {
   id?: boolean
-  item?: boolean
-  user?: boolean
+  item_id?: boolean
+  user_id?: boolean
 }
 
-export type item_likeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "item" | "user", ExtArgs["result"]["item_like"]>
+export type item_likeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "item_id" | "user_id", ExtArgs["result"]["item_like"]>
 export type item_likeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  item_item_like_itemToitem?: boolean | Prisma.itemDefaultArgs<ExtArgs>
-  user_item_like_userTouser?: boolean | Prisma.userDefaultArgs<ExtArgs>
+  item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }
 export type item_likeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  item_item_like_itemToitem?: boolean | Prisma.itemDefaultArgs<ExtArgs>
-  user_item_like_userTouser?: boolean | Prisma.userDefaultArgs<ExtArgs>
+  item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }
 export type item_likeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  item_item_like_itemToitem?: boolean | Prisma.itemDefaultArgs<ExtArgs>
-  user_item_like_userTouser?: boolean | Prisma.userDefaultArgs<ExtArgs>
+  item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }
 
 export type $item_likePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "item_like"
   objects: {
-    item_item_like_itemToitem: Prisma.$itemPayload<ExtArgs>
-    user_item_like_userTouser: Prisma.$userPayload<ExtArgs>
+    item: Prisma.$itemPayload<ExtArgs>
+    user: Prisma.$userPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    item: string
-    user: string
+    item_id: string
+    user_id: string
   }, ExtArgs["result"]["item_like"]>
   composites: {}
 }
@@ -930,8 +936,8 @@ readonly fields: item_likeFieldRefs;
  */
 export interface Prisma__item_likeClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  item_item_like_itemToitem<T extends Prisma.itemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.itemDefaultArgs<ExtArgs>>): Prisma.Prisma__itemClient<runtime.Types.Result.GetResult<Prisma.$itemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  user_item_like_userTouser<T extends Prisma.userDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.userDefaultArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  item<T extends Prisma.itemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.itemDefaultArgs<ExtArgs>>): Prisma.Prisma__itemClient<runtime.Types.Result.GetResult<Prisma.$itemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.userDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.userDefaultArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -962,8 +968,8 @@ export interface Prisma__item_likeClient<T, Null = never, ExtArgs extends runtim
  */
 export interface item_likeFieldRefs {
   readonly id: Prisma.FieldRef<"item_like", 'String'>
-  readonly item: Prisma.FieldRef<"item_like", 'String'>
-  readonly user: Prisma.FieldRef<"item_like", 'String'>
+  readonly item_id: Prisma.FieldRef<"item_like", 'String'>
+  readonly user_id: Prisma.FieldRef<"item_like", 'String'>
 }
     
 

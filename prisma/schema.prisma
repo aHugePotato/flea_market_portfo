@@ -20,7 +20,7 @@ model item {
   item_condition                   item_condition @relation(fields: [conditon], references: [id], map: "fk_item_item_condition")
   user_item_userTouser             user?          @relation("item_userTouser", fields: [user], references: [id], onDelete: Cascade, map: "fk_item_user")
   item_img                         item_img[]
-  item_like_item_like_itemToitem   item_like[]    @relation("item_like_itemToitem")
+  item_like                        item_like[]
 }
 
 model category {
@@ -33,15 +33,15 @@ model category {
 }
 
 model user {
-  id                             String      @id @db.Uuid
-  name                           String      @db.Char(64)
-  description                    String?     @db.VarChar(256)
-  prof_pic_oid                   String?     @db.VarChar(1024)
-  balance                        Int         @default(0)
-  pwd_hash                       String      @db.Char(60)
-  email                          String      @unique(map: "uq_user_email") @default("t") @db.VarChar(512)
-  item_item_userTouser           item[]      @relation("item_userTouser")
-  item_like_item_like_userTouser item_like[] @relation("item_like_userTouser")
+  id                   String      @id @db.Uuid
+  name                 String      @db.Char(64)
+  description          String?     @db.VarChar(256)
+  prof_pic_oid         String?     @db.VarChar(1024)
+  balance              Int         @default(0)
+  pwd_hash             String      @db.Char(60)
+  email                String      @unique(map: "uq_user_email") @default("t") @db.VarChar(512)
+  item_item_userTouser item[]      @relation("item_userTouser")
+  item_like            item_like[]
 }
 
 model item_img {
@@ -52,11 +52,13 @@ model item_img {
 }
 
 model item_like {
-  id                        String @id @db.Uuid
-  item                      String @db.Uuid
-  user                      String @db.Uuid
-  item_item_like_itemToitem item   @relation("item_like_itemToitem", fields: [item], references: [id], onDelete: Cascade, map: "fk_item_like_item")
-  user_item_like_userTouser user   @relation("item_like_userTouser", fields: [user], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_item_like_user")
+  id      String @id @db.Uuid
+  item_id String @db.Uuid
+  user_id String @db.Uuid
+  item    item   @relation(fields: [item_id], references: [id], onDelete: Cascade, map: "fk_item_like_item")
+  user    user   @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_item_like_user")
+
+  @@unique([item_id, user_id], map: "uq_item_like_item_user")
 }
 
 model item_condition {

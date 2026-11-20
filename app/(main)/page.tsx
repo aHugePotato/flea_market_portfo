@@ -14,7 +14,7 @@ export default async function Home({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
   const awaitedSearchParams = await searchParams
-  let curPage: number = Number(awaitedSearchParams.page || 1)
+  const curPage: number = Number(awaitedSearchParams.page || 1)
   let pageCount = await prisma.item.count()
   pageCount = pageCount % 24 ? pageCount / 24 + 1 : pageCount / 24
 

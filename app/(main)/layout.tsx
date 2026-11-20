@@ -1,20 +1,25 @@
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter'
-import { ThemeProvider } from '@mui/material/styles'
-import CssBaseline from '@mui/material/CssBaseline'
-import theme from '@/theme'
 import Navbar from "./Navbar";
 import Box from "@mui/material/Box";
+import { auth } from "@/auth";
+import { connection } from "next/server";
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const instant = false
+
+export default async function ({ children }: LayoutProps<"/">) {
+ 
+  await connection()
+  const session = await auth()
+  const thisUser = session?.user ?? null
+
   return (
     <Box sx={{
       margin: 0,
-      minHeight:"100vh",
+      minHeight: "100vh",
       display: "grid",
       gridTemplateRows: "auto 1fr auto",
     }}>
-      <Navbar />
-      {children}
+        <Navbar user={thisUser}/>
+        {children}
       <Box component="footer" sx={{ backgroundColor: "#F4F4F4", minHeight: "100px" }}></Box>
     </Box>
   );

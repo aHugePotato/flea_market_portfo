@@ -8,17 +8,19 @@ import InputBase from "@mui/material/InputBase";
 import SearchIcon from '@mui/icons-material/Search';
 import Button from "@mui/material/Button";
 import Popover from '@mui/material/Popover'
-import { useState, MouseEvent } from "react";
+import { useState, MouseEvent, useContext } from "react";
 import Paper from "@mui/material/Paper";
+import Image from "next/image";
+import { User } from "next-auth";
 
-export default function () {
+export default function ({ user }: { user: User | null }) {
   const [MobileMenuOpen, setMobileMenuOpen] = useState(false)
   const mobileMenu = (
     <Box sx={{
       display: { xs: (MobileMenuOpen ? "block" : "none"), md: "none" },
       position: "fixed", top: 0, left: 0,
-      width: "100%",
-      height: "100%"
+      width: "100%", height: "100%",
+      backgroundColor: "rgb(0 0 0 / 0.3)"
     }}
       onClick={e => { if (e.target === e.currentTarget) setMobileMenuOpen(false) }
       }
@@ -27,7 +29,7 @@ export default function () {
         {
           width: "100%",
           borderRadius: 0,
-          boxShadow: "0px 0px 30px rgb(0 0 0 / 0.5)"
+          boxShadow: "none"
         }}>
         <Box sx={{ px: "2em", py: "0.5em" }}>
           <SearchBar sx={{ width: "100%", borderRadius: "100em" }} />
@@ -52,9 +54,27 @@ export default function () {
           onClick={() => setMobileMenuOpen(true)}>
           <SearchIcon sx={{ color: "primary.dark" }} />
         </CustomIconButton >
-        <form action={signInAction}>
-          <Button type="submit" variant="contained" disableElevation sx={{ fontSize: "0.7em" }}>ログイン</Button>
-        </form>
+        {!user ?
+          <form action={signInAction}>
+            <Button type="submit" variant="contained" disableElevation sx={{ fontSize: "0.7em" }}>ログイン</Button>
+          </form>
+          :
+          <NLink href={`/mypage`}
+            aria-label={`マイページ`}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+              <Box sx={{ position: "relative", borderRadius: "50%", overflow: "hidden", width: "2.25em", height: "2.25em" }}>
+                <Image
+                  src={user.image || "/img/no_avatar.jpg"} alt="プロフィール写真" fill loading="eager"
+                  style={{ objectFit: 'cover' }}
+                  sizes="50px">
+                </Image>
+              </Box>
+              <Box>
+                {user.name}
+              </Box>
+            </Box>
+          </NLink>
+        }
       </Box>
       {mobileMenu}
     </Box>

@@ -7,10 +7,22 @@ import FormGroup from "@mui/material/FormGroup";
 import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
+import { red } from "@mui/material/colors";
 
 const SIGNIN_ERROR_URL = "."
+export const instant = false
 
-export default function () {
+export default async function ({
+    searchParams,
+}: {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
+    let awaitedSearchParams = await searchParams
+    console.log(awaitedSearchParams.error)
+    let errMsg: string | null = null
+    if (awaitedSearchParams.error == "CredentialsSignin")
+        errMsg = "メールアドレスかパスワードが正しくありません。"
+
     return (
         <Box sx={{
             minHeight: "100vh",
@@ -19,13 +31,19 @@ export default function () {
             display: "flex", justifyContent: "center", alignItems: "center",
         }}>
             <Box sx={{
-                p: "50px", width: { xs: "max(100%, 500px)", md: "450px" }, minHeight: "600px",
+                p: "50px", px: { xs: "25px", md: "50px" }, width: { xs: "min(100%, 400px)", md: "450px" }, minHeight: "600px",
                 textAlign: "center"
             }}>
                 <Typography variant="h5" component="h1" sx={{
                     fontWeight: "bold"
                 }}>ログイン</Typography>
-                <form action={async (formData) => {
+                {errMsg ?
+                    <Paper variant="outlined" sx={{ mt: "50px", p: "5px", fontSize: "0.8em", color: red[900], backgroundColor: "#ffdbdb" }}>
+                        {errMsg}
+                    </Paper>
+                    : null
+                }
+                <form style={{ marginTop: errMsg ? "20px" : "80px" }} action={async (formData) => {
                     "use server"
                     try {
                         await signIn("credentials", {
@@ -43,7 +61,7 @@ export default function () {
                 }}>
                     <TextField label="メール" variant="filled" name="email" type="email" required
                         sx={{
-                            mt: "80px", width: "100%",
+                            width: "100%",
                             "& label.Mui-focused": {
                                 color: 'grey',
                             },

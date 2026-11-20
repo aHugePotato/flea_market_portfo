@@ -12,6 +12,11 @@ import Image from "next/image";
 import Divider from "@mui/material/Divider";
 import StarBorderIcon from '@mui/icons-material/StarBorder';
 import NLink from "@/components/NLink"
+import IconButton from "@mui/material/IconButton";
+import { connection } from "next/server";
+import { auth } from "@/auth";
+import itemLikeAction from "@/lib/itemLikeAction";
+import StarIcon from '@mui/icons-material/Star';
 
 export const instant = false
 
@@ -39,13 +44,29 @@ export default async function ({
             item_condition: true,
             _count: {
                 select: {
-                    item_like_item_like_itemToitem: true
+                    item_like: true
                 },
             }
         }
     })
     if (!thisItem)
         notFound()
+    await connection()
+    const session = await auth()
+    const thisUser = session?.user ?? null
+    let userLikeId: string | undefined
+    if (thisUser?.id) {
+        let userLike = await prisma.item_like.findUnique({
+            select: { id: true },
+            where: {
+                item_id_user_id: {
+                    item_id: awaitedParams.id,
+                    user_id: thisUser.id
+                }
+            }
+        })
+        userLikeId = userLike?.id
+    }
 
     let imgPaths = thisItem.item_img.map(a => process.env.R2_URL + a.object_id)
     if (!imgPaths.length)
@@ -70,13 +91,21 @@ export default async function ({
                     overflow: "auto", pl: { xs: 0, md: "50px" }, pt: { xs: "50px", md: 0 }
                 }}>
                     <Typography variant="h5" component="h1" >{thisItem.name}</Typography>
-                    <Box sx={{ mt: "10px", pr: "20px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <Box sx={{ mt: "10px", pr: "15px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <Typography sx={{ color: grey[800] }}>
                             {dateToDateString(thisItem.createdAt!)}
                         </Typography>
                         <Box sx={{ textAlign: "center", gap: 0 }}>
-                            <StarBorderIcon sx={{ fontSize: "2em", display: "block", color: "gold" }} />
-                            <Box sx={{ fontSize: "0.8em", color: grey[600], lineHeight: "1em" }}>{thisItem._count.item_like_item_like_itemToitem}</Box>
+                            <form action={itemLikeAction}>
+                                <IconButton type="submit" sx={{ size: "small", color: "gold" }} >
+                                    {userLikeId ? <StarIcon /> : <StarBorderIcon />}
+                                </IconButton>
+                                <input type="hidden" name="item_id" value={thisItem.id ?? ""} />
+                                <input type="hidden" name="item_like_id" value={userLikeId ?? ""} />
+                            </form>
+                            <Box sx={{ fontSize: "0.8em", color: grey[600], lineHeight: "1em" }}>
+                                {thisItem._count.item_like}
+                            </Box>
                         </Box>
                     </Box>
                     <Typography variant="h4" component="p" sx={{ mt: "40px", color: red[600] }} >￥{thisItem.price}

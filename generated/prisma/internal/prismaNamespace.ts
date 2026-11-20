@@ -952,8 +952,8 @@ export type Item_imgScalarFieldEnum = (typeof Item_imgScalarFieldEnum)[keyof typ
 
 export const Item_likeScalarFieldEnum = {
   id: 'id',
-  item: 'item',
-  user: 'user'
+  item_id: 'item_id',
+  user_id: 'user_id'
 } as const
 
 export type Item_likeScalarFieldEnum = (typeof Item_likeScalarFieldEnum)[keyof typeof Item_likeScalarFieldEnum]
