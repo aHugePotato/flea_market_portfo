@@ -3,15 +3,15 @@ import Image from "next/image"
 import NLink from "./NLink"
 import Typography from "@mui/material/Typography"
 import IconButton from "@mui/material/IconButton"
-import StarBorderIcon from '@mui/icons-material/StarBorder';
-import StarIcon from '@mui/icons-material/Star';
+import StarBorderRoundedIcon from '@mui/icons-material/StarBorderRounded';
+import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import itemLikeAction from "@/lib/itemLikeAction"
 
 export default function ({ title, imgUrl, itemId, userLikeId, linkUrlPath, sx, imageSizes }: {
     title: string,
     imgUrl: string,
     itemId: string,
-    userLikeId: string,
+    userLikeId?: string | null,
     linkUrlPath: string,
     sx?: object,
     imageSizes: string
@@ -27,9 +27,11 @@ export default function ({ title, imgUrl, itemId, userLikeId, linkUrlPath, sx, i
             }}>
                 <NLink href={linkUrlPath} aria-label={title}
                     style={{ display: "block", width: "100%", height: "100%" }} />
-                <Box component="form" action={itemLikeAction} sx={{ position: "absolute", top: 0, right: 0 }}>
-                    <IconButton type="submit" sx={{ size: "small", color: "gold" }} >
-                        {userLikeId ? <StarIcon /> : <StarBorderIcon />}
+                <Box component="form" action={itemLikeAction} sx={{ position: "absolute", top: 0, right: 0, p: "3px" }}>
+                    <IconButton type="submit" size="small" sx={{ color: "gold", }} aria-label="いいねする">
+                        {userLikeId ?
+                            <StarRoundedIcon sx={{ filter: "drop-shadow(0 0 1px rgb(0 0 0 / 0.5))" }} /> :
+                            <StarBorderRoundedIcon sx={{ filter: "drop-shadow(0 0 1px rgb(0 0 0 / 0.5))" }} />}
                     </IconButton>
                     <input type="hidden" name="item_id" value={itemId ?? ""} />
                     <input type="hidden" name="item_like_id" value={userLikeId ?? ""} />
@@ -44,7 +46,11 @@ export default function ({ title, imgUrl, itemId, userLikeId, linkUrlPath, sx, i
                     style={{ objectFit: 'cover' }}
                     sizes={imageSizes}></Image>
             </Box>
-            <Typography style={{ marginLeft: "0.5em", marginRight: "0.5em", }}>{title}</Typography>
+            <Typography sx={{
+                pl: "0.5em", pr: "0.5em",
+                display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClam: "2", overflow: "hidden",
+                overflowWrap: "break-word", textOverflow: "ellipsis"
+            }}>{title}</Typography>
         </Box>
     )
 }

@@ -12,7 +12,10 @@ const themeFont = localFont({
 })
 
 export const metadata: Metadata = {
-  title: "フリマ",
+  title: {
+    template: "%s | フリマ",
+    default: "フリマ"
+  },
   description: "フリマサイト",
 };
 

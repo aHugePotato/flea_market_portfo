@@ -28,18 +28,21 @@ export type Item_likeMinAggregateOutputType = {
   id: string | null
   item_id: string | null
   user_id: string | null
+  createdAt: Date | null
 }
 
 export type Item_likeMaxAggregateOutputType = {
   id: string | null
   item_id: string | null
   user_id: string | null
+  createdAt: Date | null
 }
 
 export type Item_likeCountAggregateOutputType = {
   id: number
   item_id: number
   user_id: number
+  createdAt: number
   _all: number
 }
 
@@ -48,18 +51,21 @@ export type Item_likeMinAggregateInputType = {
   id?: true
   item_id?: true
   user_id?: true
+  createdAt?: true
 }
 
 export type Item_likeMaxAggregateInputType = {
   id?: true
   item_id?: true
   user_id?: true
+  createdAt?: true
 }
 
 export type Item_likeCountAggregateInputType = {
   id?: true
   item_id?: true
   user_id?: true
+  createdAt?: true
   _all?: true
 }
 
@@ -139,6 +145,7 @@ export type Item_likeGroupByOutputType = {
   id: string
   item_id: string
   user_id: string
+  createdAt: Date
   _count: Item_likeCountAggregateOutputType | null
   _min: Item_likeMinAggregateOutputType | null
   _max: Item_likeMaxAggregateOutputType | null
@@ -166,6 +173,7 @@ export type item_likeWhereInput = {
   id?: Prisma.UuidFilter<"item_like"> | string
   item_id?: Prisma.UuidFilter<"item_like"> | string
   user_id?: Prisma.UuidFilter<"item_like"> | string
+  createdAt?: Prisma.DateTimeFilter<"item_like"> | Date | string
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.itemWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }
@@ -174,6 +182,7 @@ export type item_likeOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   item_id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   item?: Prisma.itemOrderByWithRelationInput
   user?: Prisma.userOrderByWithRelationInput
 }
@@ -186,6 +195,7 @@ export type item_likeWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.item_likeWhereInput | Prisma.item_likeWhereInput[]
   item_id?: Prisma.UuidFilter<"item_like"> | string
   user_id?: Prisma.UuidFilter<"item_like"> | string
+  createdAt?: Prisma.DateTimeFilter<"item_like"> | Date | string
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.itemWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }, "id" | "item_id_user_id">
@@ -194,6 +204,7 @@ export type item_likeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   item_id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   _count?: Prisma.item_likeCountOrderByAggregateInput
   _max?: Prisma.item_likeMaxOrderByAggregateInput
   _min?: Prisma.item_likeMinOrderByAggregateInput
@@ -206,10 +217,12 @@ export type item_likeScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"item_like"> | string
   item_id?: Prisma.UuidWithAggregatesFilter<"item_like"> | string
   user_id?: Prisma.UuidWithAggregatesFilter<"item_like"> | string
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"item_like"> | Date | string
 }
 
 export type item_likeCreateInput = {
   id: string
+  createdAt?: Date | string
   item: Prisma.itemCreateNestedOneWithoutItem_likeInput
   user: Prisma.userCreateNestedOneWithoutItem_likeInput
 }
@@ -218,10 +231,12 @@ export type item_likeUncheckedCreateInput = {
   id: string
   item_id: string
   user_id: string
+  createdAt?: Date | string
 }
 
 export type item_likeUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   item?: Prisma.itemUpdateOneRequiredWithoutItem_likeNestedInput
   user?: Prisma.userUpdateOneRequiredWithoutItem_likeNestedInput
 }
@@ -230,22 +245,26 @@ export type item_likeUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   item_id?: Prisma.StringFieldUpdateOperationsInput | string
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type item_likeCreateManyInput = {
   id: string
   item_id: string
   user_id: string
+  createdAt?: Date | string
 }
 
 export type item_likeUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type item_likeUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   item_id?: Prisma.StringFieldUpdateOperationsInput | string
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type Item_likeListRelationFilter = {
@@ -267,18 +286,21 @@ export type item_likeCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   item_id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
 }
 
 export type item_likeMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   item_id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
 }
 
 export type item_likeMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   item_id?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
 }
 
 export type item_likeCreateNestedManyWithoutItemInput = {
@@ -365,14 +387,20 @@ export type item_likeUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.item_likeScalarWhereInput | Prisma.item_likeScalarWhereInput[]
 }
 
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
+}
+
 export type item_likeCreateWithoutItemInput = {
   id: string
+  createdAt?: Date | string
   user: Prisma.userCreateNestedOneWithoutItem_likeInput
 }
 
 export type item_likeUncheckedCreateWithoutItemInput = {
   id: string
   user_id: string
+  createdAt?: Date | string
 }
 
 export type item_likeCreateOrConnectWithoutItemInput = {
@@ -408,16 +436,19 @@ export type item_likeScalarWhereInput = {
   id?: Prisma.UuidFilter<"item_like"> | string
   item_id?: Prisma.UuidFilter<"item_like"> | string
   user_id?: Prisma.UuidFilter<"item_like"> | string
+  createdAt?: Prisma.DateTimeFilter<"item_like"> | Date | string
 }
 
 export type item_likeCreateWithoutUserInput = {
   id: string
+  createdAt?: Date | string
   item: Prisma.itemCreateNestedOneWithoutItem_likeInput
 }
 
 export type item_likeUncheckedCreateWithoutUserInput = {
   id: string
   item_id: string
+  createdAt?: Date | string
 }
 
 export type item_likeCreateOrConnectWithoutUserInput = {
@@ -449,41 +480,49 @@ export type item_likeUpdateManyWithWhereWithoutUserInput = {
 export type item_likeCreateManyItemInput = {
   id: string
   user_id: string
+  createdAt?: Date | string
 }
 
 export type item_likeUpdateWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.userUpdateOneRequiredWithoutItem_likeNestedInput
 }
 
 export type item_likeUncheckedUpdateWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type item_likeUncheckedUpdateManyWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type item_likeCreateManyUserInput = {
   id: string
   item_id: string
+  createdAt?: Date | string
 }
 
 export type item_likeUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   item?: Prisma.itemUpdateOneRequiredWithoutItem_likeNestedInput
 }
 
 export type item_likeUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   item_id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type item_likeUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   item_id?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -492,6 +531,7 @@ export type item_likeSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   id?: boolean
   item_id?: boolean
   user_id?: boolean
+  createdAt?: boolean
   item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item_like"]>
@@ -500,6 +540,7 @@ export type item_likeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   id?: boolean
   item_id?: boolean
   user_id?: boolean
+  createdAt?: boolean
   item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item_like"]>
@@ -508,6 +549,7 @@ export type item_likeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   id?: boolean
   item_id?: boolean
   user_id?: boolean
+  createdAt?: boolean
   item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item_like"]>
@@ -516,9 +558,10 @@ export type item_likeSelectScalar = {
   id?: boolean
   item_id?: boolean
   user_id?: boolean
+  createdAt?: boolean
 }
 
-export type item_likeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "item_id" | "user_id", ExtArgs["result"]["item_like"]>
+export type item_likeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "item_id" | "user_id" | "createdAt", ExtArgs["result"]["item_like"]>
 export type item_likeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
@@ -542,6 +585,7 @@ export type $item_likePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     id: string
     item_id: string
     user_id: string
+    createdAt: Date
   }, ExtArgs["result"]["item_like"]>
   composites: {}
 }
@@ -970,6 +1014,7 @@ export interface item_likeFieldRefs {
   readonly id: Prisma.FieldRef<"item_like", 'String'>
   readonly item_id: Prisma.FieldRef<"item_like", 'String'>
   readonly user_id: Prisma.FieldRef<"item_like", 'String'>
+  readonly createdAt: Prisma.FieldRef<"item_like", 'DateTime'>
 }
     
 

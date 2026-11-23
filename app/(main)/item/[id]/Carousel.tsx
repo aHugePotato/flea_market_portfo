@@ -15,7 +15,6 @@ type Props = {
 }
 
 export default function (props: Props) {
-
     return (
         <CarouselProvider
             naturalSlideWidth={100}

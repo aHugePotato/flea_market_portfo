@@ -18,7 +18,7 @@ export default async function ({ children }: LayoutProps<"/">) {
       display: "grid",
       gridTemplateRows: "auto 1fr auto",
     }}>
-        <Navbar user={thisUser}/>
+        <Navbar user={thisUser} objectBaseUrl={process.env.R2_URL}/>
         {children}
       <Box component="footer" sx={{ backgroundColor: "#F4F4F4", minHeight: "100px" }}></Box>
     </Box>

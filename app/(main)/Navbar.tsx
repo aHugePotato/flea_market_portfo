@@ -1,6 +1,6 @@
 "use client"
 import NLink from "@/components/NLink"
-import signInAction from "./signInAction";
+import loginAction from "./loginAction";
 import { CustomIconButton } from "@/components/CustomMuiComponents";
 import HomeIcon from '@mui/icons-material/Home';
 import Box from "@mui/material/Box";
@@ -13,7 +13,10 @@ import Paper from "@mui/material/Paper";
 import Image from "next/image";
 import { User } from "next-auth";
 
-export default function ({ user }: { user: User | null }) {
+export default function ({ user, objectBaseUrl }: {
+  user?: User | null | undefined,
+  objectBaseUrl?: string | null | undefined
+}) {
   const [MobileMenuOpen, setMobileMenuOpen] = useState(false)
   const mobileMenu = (
     <Box sx={{
@@ -55,7 +58,7 @@ export default function ({ user }: { user: User | null }) {
           <SearchIcon sx={{ color: "primary.dark" }} />
         </CustomIconButton >
         {!user ?
-          <form action={signInAction}>
+          <form action={loginAction}>
             <Button type="submit" variant="contained" disableElevation sx={{ fontSize: "0.7em" }}>ログイン</Button>
           </form>
           :
@@ -64,12 +67,12 @@ export default function ({ user }: { user: User | null }) {
             <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
               <Box sx={{ position: "relative", borderRadius: "50%", overflow: "hidden", width: "2.25em", height: "2.25em" }}>
                 <Image
-                  src={user.image || "/img/no_avatar.jpg"} alt="プロフィール写真" fill loading="eager"
+                  src={objectBaseUrl as string + user.image || "/img/no_avatar.jpg"} alt="プロフィール写真" fill loading="eager"
                   style={{ objectFit: 'cover' }}
                   sizes="50px">
                 </Image>
               </Box>
-              <Box>
+              <Box sx={{ maxWidth: "150px", maxHeight: "1lh", overflow: "hidden", wordBreak: "break-all" }}>
                 {user.name}
               </Box>
             </Box>

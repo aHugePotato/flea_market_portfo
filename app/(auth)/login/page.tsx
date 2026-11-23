@@ -8,7 +8,12 @@ import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { red } from "@mui/material/colors";
+import type { Metadata } from "next";
 
+export const metadata: Metadata = {
+    title: "ログイン",
+    description: "ログインページ",
+}
 const SIGNIN_ERROR_URL = "."
 export const instant = false
 
@@ -18,7 +23,6 @@ export default async function ({
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
     let awaitedSearchParams = await searchParams
-    console.log(awaitedSearchParams.error)
     let errMsg: string | null = null
     if (awaitedSearchParams.error == "CredentialsSignin")
         errMsg = "メールアドレスかパスワードが正しくありません。"
@@ -35,7 +39,7 @@ export default async function ({
                 textAlign: "center"
             }}>
                 <Typography variant="h5" component="h1" sx={{
-                    fontWeight: "bold"
+                    fontWeight: "500"
                 }}>ログイン</Typography>
                 {errMsg ?
                     <Paper variant="outlined" sx={{ mt: "50px", p: "5px", fontSize: "0.8em", color: red[900], backgroundColor: "#ffdbdb" }}>
@@ -65,14 +69,19 @@ export default async function ({
                             "& label.Mui-focused": {
                                 color: 'grey',
                             },
+                            "&:has(:user-invalid) .MuiInputBase-root::after": {
+                                borderBottomColor: red[300]
+                            }
                         }} />
                     <TextField label="パスワード" variant="filled" name="password" type="password" required
                         sx={{
                             mt: "20px", width: "100%",
-                            '& .MuiInputLabel-root.Mui-focused': {
+                            '& label.Mui-focused': {
                                 color: 'grey',
                             },
-
+                            "&:has(:user-invalid) .MuiInputBase-root::after": {
+                                borderBottomColor: red[300]
+                            }
                         }} />
                     <FormGroup sx={{ mt: "50px" }}>
                         <Button type="submit" variant="contained" disableElevation>ログイン</Button>

@@ -34,7 +34,7 @@ model category {
 
 model user {
   id                   String      @id @db.Uuid
-  name                 String      @db.Char(64)
+  name                 String      @db.VarChar(64)
   description          String?     @db.VarChar(256)
   prof_pic_oid         String?     @db.VarChar(1024)
   balance              Int         @default(0)
@@ -52,18 +52,19 @@ model item_img {
 }
 
 model item_like {
-  id      String @id @db.Uuid
-  item_id String @db.Uuid
-  user_id String @db.Uuid
-  item    item   @relation(fields: [item_id], references: [id], onDelete: Cascade, map: "fk_item_like_item")
-  user    user   @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_item_like_user")
+  id        String   @id @db.Uuid
+  item_id   String   @db.Uuid
+  user_id   String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamp(6)
+  item      item     @relation(fields: [item_id], references: [id], onDelete: Cascade, map: "fk_item_like_item")
+  user      user     @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_item_like_user")
 
   @@unique([item_id, user_id], map: "uq_item_like_item_user")
 }
 
 model item_condition {
   id    Int    @id
-  name  String @unique(map: "uq_item_condition_name") @db.Char(64)
+  name  String @unique(map: "uq_item_condition_name") @db.VarChar(64)
   order Int    @default(0)
   item  item[]
 }

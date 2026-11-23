@@ -10,15 +10,21 @@ import { dateToDateString } from "@/utils/helpers";
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Image from "next/image";
 import Divider from "@mui/material/Divider";
-import StarBorderIcon from '@mui/icons-material/StarBorder';
 import NLink from "@/components/NLink"
 import IconButton from "@mui/material/IconButton";
 import { connection } from "next/server";
 import { auth } from "@/auth";
 import itemLikeAction from "@/lib/itemLikeAction";
-import StarIcon from '@mui/icons-material/Star';
+import StarRoundedIcon from '@mui/icons-material/StarRounded';
+import StarBorderRoundedIcon from '@mui/icons-material/StarBorderRounded';
+import type { Metadata } from "next";
+import { areaHoverGray } from "@/theme";
 
 export const instant = false
+export const metadata: Metadata = {
+    title: "商品",
+    description: "商品ページ",
+}
 
 export default async function ({
     params,
@@ -97,8 +103,8 @@ export default async function ({
                         </Typography>
                         <Box sx={{ textAlign: "center", gap: 0 }}>
                             <form action={itemLikeAction}>
-                                <IconButton type="submit" sx={{ size: "small", color: "gold" }} >
-                                    {userLikeId ? <StarIcon /> : <StarBorderIcon />}
+                                <IconButton type="submit" size="small" sx={{ color: "gold" }} >
+                                    {userLikeId ? <StarRoundedIcon fontSize="large" /> : <StarBorderRoundedIcon fontSize="large" />}
                                 </IconButton>
                                 <input type="hidden" name="item_id" value={thisItem.id ?? ""} />
                                 <input type="hidden" name="item_like_id" value={userLikeId ?? ""} />
@@ -108,7 +114,7 @@ export default async function ({
                             </Box>
                         </Box>
                     </Box>
-                    <Typography variant="h4" component="p" sx={{ mt: "40px", color: red[600] }} >￥{thisItem.price}
+                    <Typography variant="h4" component="p" sx={{ mt: "40px", color: "priceRed.main" }} >￥{thisItem.price}
                         <span style={{ color: "gray", fontSize: "0.5em" }}>&nbsp;税込</span>
                     </Typography>
                     <Button variant="contained" disableElevation sx={{ mt: "20px", width: "100%" }}>購入する</Button>
@@ -117,7 +123,7 @@ export default async function ({
                         <Box sx={{
                             height: "80px", mt: "50px", borderRadius: "8px", border: "1px solid",
                             borderColor: "borderGray.main", p: "8px",
-                            backgroundColor: "white", "&:hover": { filter: "brightness(0.98)" },
+                            backgroundColor: "white", "&:hover": { filter: areaHoverGray },
                             display: "flex", justifyContent: "space-between", alignItems: "center",
                         }}>
                             <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -128,9 +134,9 @@ export default async function ({
                                         sizes="50px">
                                     </Image>
                                 </Box>
-                                <Box>
+                                <Typography sx={{ maxWidth: "150px", maxHeight: "1lh", overflow: "hidden", wordBreak: "break-all" }}>
                                     {thisItem.user_item_userTouser!.name}
-                                </Box>
+                                </Typography>
                             </Box>
                             <ChevronRightIcon />
                         </Box>

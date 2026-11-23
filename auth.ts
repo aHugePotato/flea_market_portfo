@@ -37,7 +37,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           id: thisUser.id,
           name: thisUser.name,
           email: thisUser.email,
-          image: thisUser.prof_pic_oid ? process.env.R2_URL as string + thisUser.prof_pic_oid : null
+          image: thisUser.prof_pic_oid 
         }
         return truncatedUser
       }
@@ -53,9 +53,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       }
       return token
     },
-    session({ session, token }:any) {
+    session({ session, token }: any) {
       session.user.id = token.id
       return session
     },
   },
+  trustHost: true,
 })

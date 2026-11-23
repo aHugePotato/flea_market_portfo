@@ -3,12 +3,12 @@ import Image from "next/image"
 import NLink from "./NLink"
 import Typography from "@mui/material/Typography"
 
-export default function ({ title, imgUrl, linkUrlPath, sx , imageSizes}: {
+export default function ({ title, imgUrl, linkUrlPath, sx, imageSizes }: {
     title: string,
     imgUrl: string,
     linkUrlPath: string
     sx?: object
-    imageSizes:string
+    imageSizes: string
 }) {
     return (
         <Box
@@ -30,7 +30,11 @@ export default function ({ title, imgUrl, linkUrlPath, sx , imageSizes}: {
                     style={{ objectFit: 'cover' }}
                     sizes={imageSizes}></Image>
             </Box>
-            <Typography style={{ marginLeft: "0.5em", marginRight: "0.5em", }}>{title}</Typography>
+            <Typography sx={{
+                marginLeft: "0.5em", marginRight: "0.5em",
+                display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: "2", overflow: "hidden",
+                overflowWrap: "break-word", textOverflow: "ellipsis"
+            }}>{title}</Typography>
         </Box>
     )
 }
