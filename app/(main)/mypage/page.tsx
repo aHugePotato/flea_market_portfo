@@ -46,7 +46,7 @@ export default async function () {
                             {thisUser.name}
                         </Typography>
                         <NLink href={`/user/${thisUser.id}`} style={{
-                            color: blue[700], textDecoration: "underline",
+                            color: "linkBlue.main", textDecoration: "underline",
                             textAlign: "center", marginTop: "20px",
                             display: "flex", justifyContent: "center", alignItems: "center", gap: "2px"
                         }}>
@@ -56,7 +56,7 @@ export default async function () {
                     </Box>
                 </Box>
                 <Box component="ul" sx={{
-                    listStyle: "none", p: 0, m: 0, mt: "30px",pb:"75px",
+                    listStyle: "none", p: 0, m: 0, mt: "30px", pb: "75px",
                     "& li": {
                         borderTop: "1px solid", borderColor: "borderGray.main", height: "60px",
                         "&:last-child": { borderBottom: "1px solid", borderColor: "borderGray.main" },

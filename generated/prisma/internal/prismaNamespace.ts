@@ -402,7 +402,8 @@ export const ModelName = {
   user: 'user',
   item_img: 'item_img',
   item_like: 'item_like',
-  item_condition: 'item_condition'
+  item_condition: 'item_condition',
+  balance_transac: 'balance_transac'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "item" | "category" | "user" | "item_img" | "item_like" | "item_condition"
+    modelProps: "item" | "category" | "user" | "item_img" | "item_like" | "item_condition" | "balance_transac"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -866,6 +867,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    balance_transac: {
+      payload: Prisma.$balance_transacPayload<ExtArgs>
+      fields: Prisma.balance_transacFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.balance_transacFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$balance_transacPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.balance_transacFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$balance_transacPayload>
+        }
+        findFirst: {
+          args: Prisma.balance_transacFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$balance_transacPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.balance_transacFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$balance_transacPayload>
+        }
+        findMany: {
+          args: Prisma.balance_transacFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$balance_transacPayload>[]
+        }
+        create: {
+          args: Prisma.balance_transacCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$balance_transacPayload>
+        }
+        createMany: {
+          args: Prisma.balance_transacCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.balance_transacCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$balance_transacPayload>[]
+        }
+        delete: {
+          args: Prisma.balance_transacDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$balance_transacPayload>
+        }
+        update: {
+          args: Prisma.balance_transacUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$balance_transacPayload>
+        }
+        deleteMany: {
+          args: Prisma.balance_transacDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.balance_transacUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.balance_transacUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$balance_transacPayload>[]
+        }
+        upsert: {
+          args: Prisma.balance_transacUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$balance_transacPayload>
+        }
+        aggregate: {
+          args: Prisma.Balance_transacAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBalance_transac>
+        }
+        groupBy: {
+          args: Prisma.balance_transacGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Balance_transacGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.balance_transacCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Balance_transacCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -969,6 +1044,18 @@ export const Item_conditionScalarFieldEnum = {
 export type Item_conditionScalarFieldEnum = (typeof Item_conditionScalarFieldEnum)[keyof typeof Item_conditionScalarFieldEnum]
 
 
+export const Balance_transacScalarFieldEnum = {
+  id: 'id',
+  amount: 'amount',
+  payment_id: 'payment_id',
+  type: 'type',
+  user_id: 'user_id',
+  createdAt: 'createdAt'
+} as const
+
+export type Balance_transacScalarFieldEnum = (typeof Balance_transacScalarFieldEnum)[keyof typeof Balance_transacScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1038,6 +1125,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'balance_transac_type'
+ */
+export type Enumbalance_transac_typeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'balance_transac_type'>
+    
+
+
+/**
+ * Reference to a field of type 'balance_transac_type[]'
+ */
+export type ListEnumbalance_transac_typeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'balance_transac_type[]'>
     
 
 
@@ -1211,6 +1312,7 @@ export type GlobalOmitConfig = {
   item_img?: Prisma.item_imgOmit
   item_like?: Prisma.item_likeOmit
   item_condition?: Prisma.item_conditionOmit
+  balance_transac?: Prisma.balance_transacOmit
 }
 
 /* Types for Logging */

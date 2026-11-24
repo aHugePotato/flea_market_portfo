@@ -87,7 +87,7 @@ export default async function Home({
             }
           </Box>
 
-          <Box sx={{ mt: "20ppx", display: "flex", justifyContent: "center" }}>
+          <Box sx={{ mt: "20px", display: "flex", justifyContent: "center" }}>
             <Pagination color="primary" count={pageCount} page={curPage} basePath={"/"} />
           </Box>
         </Box>

@@ -232,6 +232,7 @@ export type userWhereInput = {
   balance?: Prisma.IntFilter<"user"> | number
   pwd_hash?: Prisma.StringFilter<"user"> | string
   email?: Prisma.StringFilter<"user"> | string
+  balance_transac?: Prisma.Balance_transacListRelationFilter
   item_item_userTouser?: Prisma.ItemListRelationFilter
   item_like?: Prisma.Item_likeListRelationFilter
 }
@@ -244,6 +245,7 @@ export type userOrderByWithRelationInput = {
   balance?: Prisma.SortOrder
   pwd_hash?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  balance_transac?: Prisma.balance_transacOrderByRelationAggregateInput
   item_item_userTouser?: Prisma.itemOrderByRelationAggregateInput
   item_like?: Prisma.item_likeOrderByRelationAggregateInput
 }
@@ -259,6 +261,7 @@ export type userWhereUniqueInput = Prisma.AtLeast<{
   prof_pic_oid?: Prisma.StringNullableFilter<"user"> | string | null
   balance?: Prisma.IntFilter<"user"> | number
   pwd_hash?: Prisma.StringFilter<"user"> | string
+  balance_transac?: Prisma.Balance_transacListRelationFilter
   item_item_userTouser?: Prisma.ItemListRelationFilter
   item_like?: Prisma.Item_likeListRelationFilter
 }, "id" | "email">
@@ -299,6 +302,7 @@ export type userCreateInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  balance_transac?: Prisma.balance_transacCreateNestedManyWithoutUserInput
   item_item_userTouser?: Prisma.itemCreateNestedManyWithoutUser_item_userTouserInput
   item_like?: Prisma.item_likeCreateNestedManyWithoutUserInput
 }
@@ -311,6 +315,7 @@ export type userUncheckedCreateInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  balance_transac?: Prisma.balance_transacUncheckedCreateNestedManyWithoutUserInput
   item_item_userTouser?: Prisma.itemUncheckedCreateNestedManyWithoutUser_item_userTouserInput
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutUserInput
 }
@@ -323,6 +328,7 @@ export type userUpdateInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  balance_transac?: Prisma.balance_transacUpdateManyWithoutUserNestedInput
   item_item_userTouser?: Prisma.itemUpdateManyWithoutUser_item_userTouserNestedInput
   item_like?: Prisma.item_likeUpdateManyWithoutUserNestedInput
 }
@@ -335,6 +341,7 @@ export type userUncheckedUpdateInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  balance_transac?: Prisma.balance_transacUncheckedUpdateManyWithoutUserNestedInput
   item_item_userTouser?: Prisma.itemUncheckedUpdateManyWithoutUser_item_userTouserNestedInput
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -447,6 +454,20 @@ export type userUpdateOneRequiredWithoutItem_likeNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutItem_likeInput, Prisma.userUpdateWithoutItem_likeInput>, Prisma.userUncheckedUpdateWithoutItem_likeInput>
 }
 
+export type userCreateNestedOneWithoutBalance_transacInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutBalance_transacInput, Prisma.userUncheckedCreateWithoutBalance_transacInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutBalance_transacInput
+  connect?: Prisma.userWhereUniqueInput
+}
+
+export type userUpdateOneRequiredWithoutBalance_transacNestedInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutBalance_transacInput, Prisma.userUncheckedCreateWithoutBalance_transacInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutBalance_transacInput
+  upsert?: Prisma.userUpsertWithoutBalance_transacInput
+  connect?: Prisma.userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutBalance_transacInput, Prisma.userUpdateWithoutBalance_transacInput>, Prisma.userUncheckedUpdateWithoutBalance_transacInput>
+}
+
 export type userCreateWithoutItem_item_userTouserInput = {
   id: string
   name: string
@@ -455,6 +476,7 @@ export type userCreateWithoutItem_item_userTouserInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  balance_transac?: Prisma.balance_transacCreateNestedManyWithoutUserInput
   item_like?: Prisma.item_likeCreateNestedManyWithoutUserInput
 }
 
@@ -466,6 +488,7 @@ export type userUncheckedCreateWithoutItem_item_userTouserInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  balance_transac?: Prisma.balance_transacUncheckedCreateNestedManyWithoutUserInput
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -493,6 +516,7 @@ export type userUpdateWithoutItem_item_userTouserInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  balance_transac?: Prisma.balance_transacUpdateManyWithoutUserNestedInput
   item_like?: Prisma.item_likeUpdateManyWithoutUserNestedInput
 }
 
@@ -504,6 +528,7 @@ export type userUncheckedUpdateWithoutItem_item_userTouserInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  balance_transac?: Prisma.balance_transacUncheckedUpdateManyWithoutUserNestedInput
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -515,6 +540,7 @@ export type userCreateWithoutItem_likeInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  balance_transac?: Prisma.balance_transacCreateNestedManyWithoutUserInput
   item_item_userTouser?: Prisma.itemCreateNestedManyWithoutUser_item_userTouserInput
 }
 
@@ -526,6 +552,7 @@ export type userUncheckedCreateWithoutItem_likeInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  balance_transac?: Prisma.balance_transacUncheckedCreateNestedManyWithoutUserInput
   item_item_userTouser?: Prisma.itemUncheckedCreateNestedManyWithoutUser_item_userTouserInput
 }
 
@@ -553,6 +580,7 @@ export type userUpdateWithoutItem_likeInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  balance_transac?: Prisma.balance_transacUpdateManyWithoutUserNestedInput
   item_item_userTouser?: Prisma.itemUpdateManyWithoutUser_item_userTouserNestedInput
 }
 
@@ -564,7 +592,72 @@ export type userUncheckedUpdateWithoutItem_likeInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  balance_transac?: Prisma.balance_transacUncheckedUpdateManyWithoutUserNestedInput
   item_item_userTouser?: Prisma.itemUncheckedUpdateManyWithoutUser_item_userTouserNestedInput
+}
+
+export type userCreateWithoutBalance_transacInput = {
+  id: string
+  name: string
+  description?: string | null
+  prof_pic_oid?: string | null
+  balance?: number
+  pwd_hash: string
+  email?: string
+  item_item_userTouser?: Prisma.itemCreateNestedManyWithoutUser_item_userTouserInput
+  item_like?: Prisma.item_likeCreateNestedManyWithoutUserInput
+}
+
+export type userUncheckedCreateWithoutBalance_transacInput = {
+  id: string
+  name: string
+  description?: string | null
+  prof_pic_oid?: string | null
+  balance?: number
+  pwd_hash: string
+  email?: string
+  item_item_userTouser?: Prisma.itemUncheckedCreateNestedManyWithoutUser_item_userTouserInput
+  item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type userCreateOrConnectWithoutBalance_transacInput = {
+  where: Prisma.userWhereUniqueInput
+  create: Prisma.XOR<Prisma.userCreateWithoutBalance_transacInput, Prisma.userUncheckedCreateWithoutBalance_transacInput>
+}
+
+export type userUpsertWithoutBalance_transacInput = {
+  update: Prisma.XOR<Prisma.userUpdateWithoutBalance_transacInput, Prisma.userUncheckedUpdateWithoutBalance_transacInput>
+  create: Prisma.XOR<Prisma.userCreateWithoutBalance_transacInput, Prisma.userUncheckedCreateWithoutBalance_transacInput>
+  where?: Prisma.userWhereInput
+}
+
+export type userUpdateToOneWithWhereWithoutBalance_transacInput = {
+  where?: Prisma.userWhereInput
+  data: Prisma.XOR<Prisma.userUpdateWithoutBalance_transacInput, Prisma.userUncheckedUpdateWithoutBalance_transacInput>
+}
+
+export type userUpdateWithoutBalance_transacInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  item_item_userTouser?: Prisma.itemUpdateManyWithoutUser_item_userTouserNestedInput
+  item_like?: Prisma.item_likeUpdateManyWithoutUserNestedInput
+}
+
+export type userUncheckedUpdateWithoutBalance_transacInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  balance?: Prisma.IntFieldUpdateOperationsInput | number
+  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  item_item_userTouser?: Prisma.itemUncheckedUpdateManyWithoutUser_item_userTouserNestedInput
+  item_like?: Prisma.item_likeUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -573,11 +666,13 @@ export type userUncheckedUpdateWithoutItem_likeInput = {
  */
 
 export type UserCountOutputType = {
+  balance_transac: number
   item_item_userTouser: number
   item_like: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  balance_transac?: boolean | UserCountOutputTypeCountBalance_transacArgs
   item_item_userTouser?: boolean | UserCountOutputTypeCountItem_item_userTouserArgs
   item_like?: boolean | UserCountOutputTypeCountItem_likeArgs
 }
@@ -590,6 +685,13 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBalance_transacArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.balance_transacWhereInput
 }
 
 /**
@@ -615,6 +717,7 @@ export type userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   balance?: boolean
   pwd_hash?: boolean
   email?: boolean
+  balance_transac?: boolean | Prisma.user$balance_transacArgs<ExtArgs>
   item_item_userTouser?: boolean | Prisma.user$item_item_userTouserArgs<ExtArgs>
   item_like?: boolean | Prisma.user$item_likeArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -652,6 +755,7 @@ export type userSelectScalar = {
 
 export type userOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "prof_pic_oid" | "balance" | "pwd_hash" | "email", ExtArgs["result"]["user"]>
 export type userInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  balance_transac?: boolean | Prisma.user$balance_transacArgs<ExtArgs>
   item_item_userTouser?: boolean | Prisma.user$item_item_userTouserArgs<ExtArgs>
   item_like?: boolean | Prisma.user$item_likeArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -662,6 +766,7 @@ export type userIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $userPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "user"
   objects: {
+    balance_transac: Prisma.$balance_transacPayload<ExtArgs>[]
     item_item_userTouser: Prisma.$itemPayload<ExtArgs>[]
     item_like: Prisma.$item_likePayload<ExtArgs>[]
   }
@@ -1067,6 +1172,7 @@ readonly fields: userFieldRefs;
  */
 export interface Prisma__userClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  balance_transac<T extends Prisma.user$balance_transacArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$balance_transacArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$balance_transacPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   item_item_userTouser<T extends Prisma.user$item_item_userTouserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$item_item_userTouserArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$itemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   item_like<T extends Prisma.user$item_likeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$item_likeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$item_likePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1495,6 +1601,30 @@ export type userDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many users to delete.
    */
   limit?: number
+}
+
+/**
+ * user.balance_transac
+ */
+export type user$balance_transacArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the balance_transac
+   */
+  select?: Prisma.balance_transacSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the balance_transac
+   */
+  omit?: Prisma.balance_transacOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.balance_transacInclude<ExtArgs> | null
+  where?: Prisma.balance_transacWhereInput
+  orderBy?: Prisma.balance_transacOrderByWithRelationInput | Prisma.balance_transacOrderByWithRelationInput[]
+  cursor?: Prisma.balance_transacWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Balance_transacScalarFieldEnum | Prisma.Balance_transacScalarFieldEnum[]
 }
 
 /**

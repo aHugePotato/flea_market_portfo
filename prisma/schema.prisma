@@ -33,14 +33,15 @@ model category {
 }
 
 model user {
-  id                   String      @id @db.Uuid
-  name                 String      @db.VarChar(64)
-  description          String?     @db.VarChar(256)
-  prof_pic_oid         String?     @db.VarChar(1024)
-  balance              Int         @default(0)
-  pwd_hash             String      @db.Char(60)
-  email                String      @unique(map: "uq_user_email") @default("t") @db.VarChar(512)
-  item_item_userTouser item[]      @relation("item_userTouser")
+  id                   String            @id @db.Uuid
+  name                 String            @db.VarChar(64)
+  description          String?           @db.VarChar(256)
+  prof_pic_oid         String?           @db.VarChar(1024)
+  balance              Int               @default(0)
+  pwd_hash             String            @db.Char(60)
+  email                String            @unique(map: "uq_user_email") @default("t") @db.VarChar(512)
+  balance_transac      balance_transac[]
+  item_item_userTouser item[]            @relation("item_userTouser")
   item_like            item_like[]
 }
 
@@ -67,4 +68,20 @@ model item_condition {
   name  String @unique(map: "uq_item_condition_name") @db.VarChar(64)
   order Int    @default(0)
   item  item[]
+}
+
+model balance_transac {
+  id         String               @id @db.Uuid
+  amount     Int
+  payment_id String?              @db.Uuid
+  type       balance_transac_type @default(buy)
+  user_id    String               @db.Uuid
+  createdAt  DateTime             @default(now()) @db.Timestamp(6)
+  user       user                 @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_balance_transc_user")
+}
+
+enum balance_transac_type {
+  buy
+  topup
+  sell
 }

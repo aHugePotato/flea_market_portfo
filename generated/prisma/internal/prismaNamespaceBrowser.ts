@@ -56,7 +56,8 @@ export const ModelName = {
   user: 'user',
   item_img: 'item_img',
   item_like: 'item_like',
-  item_condition: 'item_condition'
+  item_condition: 'item_condition',
+  balance_transac: 'balance_transac'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -137,6 +138,18 @@ export const Item_conditionScalarFieldEnum = {
 } as const
 
 export type Item_conditionScalarFieldEnum = (typeof Item_conditionScalarFieldEnum)[keyof typeof Item_conditionScalarFieldEnum]
+
+
+export const Balance_transacScalarFieldEnum = {
+  id: 'id',
+  amount: 'amount',
+  payment_id: 'payment_id',
+  type: 'type',
+  user_id: 'user_id',
+  createdAt: 'createdAt'
+} as const
+
+export type Balance_transacScalarFieldEnum = (typeof Balance_transacScalarFieldEnum)[keyof typeof Balance_transacScalarFieldEnum]
 
 
 export const SortOrder = {

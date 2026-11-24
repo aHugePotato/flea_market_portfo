@@ -243,6 +243,23 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
+export type Enumbalance_transac_typeFilter<$PrismaModel = never> = {
+  equals?: $Enums.balance_transac_type | Prisma.Enumbalance_transac_typeFieldRefInput<$PrismaModel>
+  in?: $Enums.balance_transac_type[] | Prisma.ListEnumbalance_transac_typeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.balance_transac_type[] | Prisma.ListEnumbalance_transac_typeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumbalance_transac_typeFilter<$PrismaModel> | $Enums.balance_transac_type
+}
+
+export type Enumbalance_transac_typeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.balance_transac_type | Prisma.Enumbalance_transac_typeFieldRefInput<$PrismaModel>
+  in?: $Enums.balance_transac_type[] | Prisma.ListEnumbalance_transac_typeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.balance_transac_type[] | Prisma.ListEnumbalance_transac_typeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumbalance_transac_typeWithAggregatesFilter<$PrismaModel> | $Enums.balance_transac_type
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumbalance_transac_typeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumbalance_transac_typeFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -479,6 +496,23 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
+}
+
+export type NestedEnumbalance_transac_typeFilter<$PrismaModel = never> = {
+  equals?: $Enums.balance_transac_type | Prisma.Enumbalance_transac_typeFieldRefInput<$PrismaModel>
+  in?: $Enums.balance_transac_type[] | Prisma.ListEnumbalance_transac_typeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.balance_transac_type[] | Prisma.ListEnumbalance_transac_typeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumbalance_transac_typeFilter<$PrismaModel> | $Enums.balance_transac_type
+}
+
+export type NestedEnumbalance_transac_typeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.balance_transac_type | Prisma.Enumbalance_transac_typeFieldRefInput<$PrismaModel>
+  in?: $Enums.balance_transac_type[] | Prisma.ListEnumbalance_transac_typeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.balance_transac_type[] | Prisma.ListEnumbalance_transac_typeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumbalance_transac_typeWithAggregatesFilter<$PrismaModel> | $Enums.balance_transac_type
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumbalance_transac_typeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumbalance_transac_typeFilter<$PrismaModel>
 }
 
 

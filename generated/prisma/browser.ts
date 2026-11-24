@@ -47,3 +47,8 @@ export type item_like = Prisma.item_likeModel
  * 
  */
 export type item_condition = Prisma.item_conditionModel
+/**
+ * Model balance_transac
+ * 
+ */
+export type balance_transac = Prisma.balance_transacModel

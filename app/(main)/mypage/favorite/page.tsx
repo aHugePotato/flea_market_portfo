@@ -56,14 +56,14 @@ export default async function ({
     return (
         <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, py: "50px", px: { xs: 0, md: "50px" } }}>
             <Box sx={{
-                display: "flex", gridTemplateColumns: { xs: "1fr", md: "auto 1fr" }, gridTemplateRows: "1fr",
+                display: "grid", gridTemplateColumns: { xs: "1fr", md: "auto 1fr" }, gridTemplateRows: "1fr",
                 minWidth: 0, width: "1080px"
             }}>
                 <NavPanel currentPage="favorite" sx={{ display: { xs: "none", md: "grid" } }} />
                 <Box sx={{
                     px: { xs: "10px", md: "25px" },
                     minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto", "--item-size": "200px",
-                    width: { xs: "100%", md: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1) + 25px * 2)" },
+                    maxWidth: { xs: "100%", md: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1) + 25px * 2)" },
                 }}>
                     <Box sx={{
                         display: "grid", height: "fit-content",
@@ -87,8 +87,8 @@ export default async function ({
                             </Box>
                         }
                     </Box>
-                    <Box sx={{ mt: "20ppx", display: "flex", justifyContent: "center" }}>
-                        <Pagination color="primary" count={pageCount} page={curPage} basePath={"/"} />
+                    <Box sx={{ mt: "30px", display: "flex", justifyContent: "center" }}>
+                        <Pagination color="primary" count={pageCount} page={curPage} basePath={"/mypage/favorite"} />
                     </Box>
                 </Box>
             </Box>

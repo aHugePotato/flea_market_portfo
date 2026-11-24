@@ -11,7 +11,6 @@ export default async function (formData: FormData) {
     const session = await auth()
     const thisUserId = session?.user?.id
     if (!thisUserId) {
-        revalidatePath("/", "layout")
         redirect("/login")
     }
     if (item_like_id)
@@ -39,6 +38,8 @@ export default async function (formData: FormData) {
                 throw e
         }
     }
-    revalidatePath("/")
+    revalidatePath("/","page")
     revalidatePath("/item/[id]", "page")
+    revalidatePath("/search", "page")
+    revalidatePath("/mypage/favorite", "page")
 }

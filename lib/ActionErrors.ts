@@ -5,3 +5,9 @@ export class ActionAuthError extends Error {
         super(message ?? "error")
     }
 }
+
+export class ActionFormDataError extends Error {
+    constructor(message?: string) {
+        super(message ?? "error")
+    }
+}
