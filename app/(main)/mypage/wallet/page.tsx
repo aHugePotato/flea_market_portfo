@@ -10,6 +10,7 @@ import Divider from "@mui/material/Divider";
 import NLink from "@/components/NLink"
 import { balance_transac_type } from "@/generated/prisma/enums"
 import { green, red } from "@mui/material/colors";
+import redirectToLogin from "@/lib/redirectToLogin";
 
 export const instant = false
 export default async function () {
@@ -17,9 +18,9 @@ export default async function () {
     const session = await auth()
     const sessionUser = session?.user ?? null
     if (!sessionUser)
-        redirect("/login")
+        await redirectToLogin()
     let thisUser = await prisma.user.findUnique({
-        where: { id: sessionUser.id! },
+        where: { id: sessionUser!.id! },
         include: {
             balance_transac: true
         }

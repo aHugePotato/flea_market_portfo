@@ -9,6 +9,7 @@ import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { red } from "@mui/material/colors";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 
 export const metadata: Metadata = {
     title: "ログイン",
@@ -61,7 +62,9 @@ export default async function ({
                         }
                         throw error
                     }
-                    redirect("/")
+                    const referer = (await headers()).get("referer")
+                    const targetUrl = referer ? (new URLSearchParams((new URL(referer).searchParams))).get("callback") : null
+                    redirect(targetUrl || "/")
                 }}>
                     <TextField label="メール" variant="filled" name="email" type="email" required
                         sx={{

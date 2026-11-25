@@ -32,21 +32,21 @@ export default async function ({
     params: Promise<{ id: string }>
 }) {
     const paramsSchema = z.object({ id: z.uuid() })
-    let awaitedParams = await params
+    const awaitedParams = await params
     if (!paramsSchema.validate(awaitedParams))
         notFound()
-    let thisItem = await prisma.item.findUnique({
+    const thisItem = await prisma.item.findUnique({
         where: { id: awaitedParams.id },
         include: {
             item_img: { orderBy: { order: "asc" } },
-            user_item_userTouser: {
+            user: {
                 select: {
                     name: true,
                     id: true,
                     prof_pic_oid: true
                 }
             },
-            category_item_categoryTocategory: true,
+            category: true,
             item_condition: true,
             _count: {
                 select: {
@@ -77,7 +77,7 @@ export default async function ({
     let imgPaths = thisItem.item_img.map(a => process.env.R2_URL + a.object_id)
     if (!imgPaths.length)
         imgPaths.push("/img/no_image.jpg")
-    let profPicPath = thisItem.user_item_userTouser!.prof_pic_oid
+    let profPicPath = thisItem.user!.prof_pic_oid
     profPicPath = profPicPath ? process.env.R2_URL + profPicPath : "/img/no_profile_pic.jpg"
 
     return (
@@ -86,7 +86,7 @@ export default async function ({
             py: "50px", px: { xs: "10px", sm: "50px" }
         }}>
             <Box sx={{
-                width: "1000px", display: "grid", height: "fit-content",
+                width: "950px", display: "grid", height: "fit-content",
                 gridTemplateAreas: { xs: '"a" "b" "c"', md: '"a b" "c b"', },
                 gridTemplateColumns: { xs: null, md: "1fr 400px" },
             }}>
@@ -118,8 +118,8 @@ export default async function ({
                         <span style={{ color: "gray", fontSize: "0.5em" }}>&nbsp;税込</span>
                     </Typography>
                     <Button variant="contained" disableElevation sx={{ mt: "20px", width: "100%" }}>購入する</Button>
-                    <NLink href={`/user/${thisItem.user_item_userTouser!.id}`}
-                        aria-label={`${thisItem.user_item_userTouser!.name}のプロフィール`}>
+                    <NLink href={`/user/${thisItem.user!.id}`}
+                        aria-label={`${thisItem.user!.name}のプロフィール`}>
                         <Box sx={{
                             height: "80px", mt: "50px", borderRadius: "8px", border: "1px solid",
                             borderColor: "borderGray.main", p: "8px",
@@ -135,7 +135,7 @@ export default async function ({
                                     </Image>
                                 </Box>
                                 <Typography sx={{ maxWidth: "150px", maxHeight: "1lh", overflow: "hidden", wordBreak: "break-all" }}>
-                                    {thisItem.user_item_userTouser!.name}
+                                    {thisItem.user!.name}
                                 </Typography>
                             </Box>
                             <ChevronRightIcon />
@@ -143,12 +143,12 @@ export default async function ({
                     </NLink>
                     <Divider sx={{ mt: "40px" }} />
                     <Typography variant="h6" component="h3" sx={{ mt: "10px" }}>商品の情報</Typography>
-                    <Box sx={{ mt: "20px", display: "grid", gridTemplateColumns: "auto auto", columnGap: "35px" }}>
+                    <Box sx={{ mt: "20px", px: "10px", display: "grid", gridTemplateColumns: "auto auto", columnGap: "35px" }}>
                         <Typography>商品の状態</Typography><Typography sx={{ color: grey[600] }}>
                             {thisItem.item_condition.name}
                         </Typography>
                         <Typography>カテゴリー</Typography><Typography sx={{ color: grey[600] }}>
-                            {thisItem.category_item_categoryTocategory!.name}
+                            {thisItem.category!.name}
                         </Typography>
                     </Box>
                 </Box>

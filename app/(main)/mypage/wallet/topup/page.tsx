@@ -4,6 +4,7 @@ import Form from "./Form";
 import { connection } from "next/server";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
+import redirectToLogin from "@/lib/redirectToLogin";
 
 export const instant = false
 export default async function () {
@@ -11,7 +12,7 @@ export default async function () {
     const session = await auth()
     const sessionUser = session?.user ?? null
     if (!sessionUser)
-        redirect("/login")
+        await redirectToLogin()
 
     return (
         <Box sx={{ display: "flex", justifyContent: "center", alignContent: "center", p: "50px", px: { xs: "25px", md: "50px" } }}>

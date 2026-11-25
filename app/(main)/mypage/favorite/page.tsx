@@ -8,6 +8,7 @@ import { redirect } from "next/navigation";
 import Typography from "@mui/material/Typography";
 import ItemCard from "@/components/ItemCard";
 import Pagination from "@/components/Pagination";
+import redirectToLogin from "@/lib/redirectToLogin";
 
 export const instant = false
 
@@ -17,14 +18,15 @@ export default async function ({
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
     const awaitedSearchParams = await searchParams
-    const curPage: number = Number(awaitedSearchParams.page || 1)
-    let pageCount = await prisma.item.count()
-    pageCount = pageCount % 24 ? pageCount / 24 + 1 : pageCount / 24
     await connection()
     const session = await auth()
     const thisUser = session?.user ?? null
     if (!thisUser)
-        redirect("/login")
+        await redirectToLogin()
+    const curPage: number = Number(awaitedSearchParams.page || 1)
+    const likeCount = await prisma.item_like.count({ where: { user_id: thisUser!.id } })
+    const pageCount = Math.ceil(likeCount / 24)
+
 
 
     const likes = await prisma.item_like.findMany({
@@ -48,7 +50,7 @@ export default async function ({
             },
         },
         where: {
-            user_id: thisUser.id
+            user_id: thisUser!.id
         }
     })
     const likeItems = likes.map(a => a.item)
@@ -83,12 +85,13 @@ export default async function ({
                             })
                             :
                             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
-                                <Typography sx={{ color: "grey", py:"50px"}}>商品がありません。</Typography>
+                                <Typography sx={{ color: "grey", py: "50px" }}>商品がありません。</Typography>
                             </Box>
                         }
                     </Box>
                     <Box sx={{ mt: "30px", display: "flex", justifyContent: "center" }}>
-                        <Pagination color="primary" count={pageCount} page={curPage} basePath={"/mypage/favorite"} />
+                        <Pagination sx={{ display: likes.length ? null : "none" }}
+                            color="primary" count={pageCount} page={curPage} basePath={"/mypage/favorite"} />
                     </Box>
                 </Box>
             </Box>

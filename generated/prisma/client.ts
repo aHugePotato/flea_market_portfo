@@ -76,3 +76,8 @@ export type item_condition = Prisma.item_conditionModel
  * 
  */
 export type balance_transac = Prisma.balance_transacModel
+/**
+ * Model follow
+ * 
+ */
+export type follow = Prisma.followModel

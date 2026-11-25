@@ -206,7 +206,7 @@ export type categoryWhereInput = {
   parent?: Prisma.IntNullableFilter<"category"> | number | null
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.categoryWhereInput> | null
   other_category?: Prisma.CategoryListRelationFilter
-  item_item_categoryTocategory?: Prisma.ItemListRelationFilter
+  item?: Prisma.ItemListRelationFilter
 }
 
 export type categoryOrderByWithRelationInput = {
@@ -215,7 +215,7 @@ export type categoryOrderByWithRelationInput = {
   parent?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.categoryOrderByWithRelationInput
   other_category?: Prisma.categoryOrderByRelationAggregateInput
-  item_item_categoryTocategory?: Prisma.itemOrderByRelationAggregateInput
+  item?: Prisma.itemOrderByRelationAggregateInput
 }
 
 export type categoryWhereUniqueInput = Prisma.AtLeast<{
@@ -227,7 +227,7 @@ export type categoryWhereUniqueInput = Prisma.AtLeast<{
   parent?: Prisma.IntNullableFilter<"category"> | number | null
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.categoryWhereInput> | null
   other_category?: Prisma.CategoryListRelationFilter
-  item_item_categoryTocategory?: Prisma.ItemListRelationFilter
+  item?: Prisma.ItemListRelationFilter
 }, "id">
 
 export type categoryOrderByWithAggregationInput = {
@@ -254,7 +254,7 @@ export type categoryCreateInput = {
   name: string
   category?: Prisma.categoryCreateNestedOneWithoutOther_categoryInput
   other_category?: Prisma.categoryCreateNestedManyWithoutCategoryInput
-  item_item_categoryTocategory?: Prisma.itemCreateNestedManyWithoutCategory_item_categoryTocategoryInput
+  item?: Prisma.itemCreateNestedManyWithoutCategoryInput
 }
 
 export type categoryUncheckedCreateInput = {
@@ -262,14 +262,14 @@ export type categoryUncheckedCreateInput = {
   name: string
   parent?: number | null
   other_category?: Prisma.categoryUncheckedCreateNestedManyWithoutCategoryInput
-  item_item_categoryTocategory?: Prisma.itemUncheckedCreateNestedManyWithoutCategory_item_categoryTocategoryInput
+  item?: Prisma.itemUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type categoryUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.categoryUpdateOneWithoutOther_categoryNestedInput
   other_category?: Prisma.categoryUpdateManyWithoutCategoryNestedInput
-  item_item_categoryTocategory?: Prisma.itemUpdateManyWithoutCategory_item_categoryTocategoryNestedInput
+  item?: Prisma.itemUpdateManyWithoutCategoryNestedInput
 }
 
 export type categoryUncheckedUpdateInput = {
@@ -277,7 +277,7 @@ export type categoryUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   parent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   other_category?: Prisma.categoryUncheckedUpdateManyWithoutCategoryNestedInput
-  item_item_categoryTocategory?: Prisma.itemUncheckedUpdateManyWithoutCategory_item_categoryTocategoryNestedInput
+  item?: Prisma.itemUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type categoryCreateManyInput = {
@@ -339,20 +339,20 @@ export type categorySumOrderByAggregateInput = {
   parent?: Prisma.SortOrder
 }
 
-export type categoryCreateNestedOneWithoutItem_item_categoryTocategoryInput = {
-  create?: Prisma.XOR<Prisma.categoryCreateWithoutItem_item_categoryTocategoryInput, Prisma.categoryUncheckedCreateWithoutItem_item_categoryTocategoryInput>
-  connectOrCreate?: Prisma.categoryCreateOrConnectWithoutItem_item_categoryTocategoryInput
+export type categoryCreateNestedOneWithoutItemInput = {
+  create?: Prisma.XOR<Prisma.categoryCreateWithoutItemInput, Prisma.categoryUncheckedCreateWithoutItemInput>
+  connectOrCreate?: Prisma.categoryCreateOrConnectWithoutItemInput
   connect?: Prisma.categoryWhereUniqueInput
 }
 
-export type categoryUpdateOneWithoutItem_item_categoryTocategoryNestedInput = {
-  create?: Prisma.XOR<Prisma.categoryCreateWithoutItem_item_categoryTocategoryInput, Prisma.categoryUncheckedCreateWithoutItem_item_categoryTocategoryInput>
-  connectOrCreate?: Prisma.categoryCreateOrConnectWithoutItem_item_categoryTocategoryInput
-  upsert?: Prisma.categoryUpsertWithoutItem_item_categoryTocategoryInput
+export type categoryUpdateOneWithoutItemNestedInput = {
+  create?: Prisma.XOR<Prisma.categoryCreateWithoutItemInput, Prisma.categoryUncheckedCreateWithoutItemInput>
+  connectOrCreate?: Prisma.categoryCreateOrConnectWithoutItemInput
+  upsert?: Prisma.categoryUpsertWithoutItemInput
   disconnect?: Prisma.categoryWhereInput | boolean
   delete?: Prisma.categoryWhereInput | boolean
   connect?: Prisma.categoryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.categoryUpdateToOneWithWhereWithoutItem_item_categoryTocategoryInput, Prisma.categoryUpdateWithoutItem_item_categoryTocategoryInput>, Prisma.categoryUncheckedUpdateWithoutItem_item_categoryTocategoryInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.categoryUpdateToOneWithWhereWithoutItemInput, Prisma.categoryUpdateWithoutItemInput>, Prisma.categoryUncheckedUpdateWithoutItemInput>
 }
 
 export type categoryCreateNestedOneWithoutOther_categoryInput = {
@@ -413,42 +413,42 @@ export type categoryUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.categoryScalarWhereInput | Prisma.categoryScalarWhereInput[]
 }
 
-export type categoryCreateWithoutItem_item_categoryTocategoryInput = {
+export type categoryCreateWithoutItemInput = {
   name: string
   category?: Prisma.categoryCreateNestedOneWithoutOther_categoryInput
   other_category?: Prisma.categoryCreateNestedManyWithoutCategoryInput
 }
 
-export type categoryUncheckedCreateWithoutItem_item_categoryTocategoryInput = {
+export type categoryUncheckedCreateWithoutItemInput = {
   id?: number
   name: string
   parent?: number | null
   other_category?: Prisma.categoryUncheckedCreateNestedManyWithoutCategoryInput
 }
 
-export type categoryCreateOrConnectWithoutItem_item_categoryTocategoryInput = {
+export type categoryCreateOrConnectWithoutItemInput = {
   where: Prisma.categoryWhereUniqueInput
-  create: Prisma.XOR<Prisma.categoryCreateWithoutItem_item_categoryTocategoryInput, Prisma.categoryUncheckedCreateWithoutItem_item_categoryTocategoryInput>
+  create: Prisma.XOR<Prisma.categoryCreateWithoutItemInput, Prisma.categoryUncheckedCreateWithoutItemInput>
 }
 
-export type categoryUpsertWithoutItem_item_categoryTocategoryInput = {
-  update: Prisma.XOR<Prisma.categoryUpdateWithoutItem_item_categoryTocategoryInput, Prisma.categoryUncheckedUpdateWithoutItem_item_categoryTocategoryInput>
-  create: Prisma.XOR<Prisma.categoryCreateWithoutItem_item_categoryTocategoryInput, Prisma.categoryUncheckedCreateWithoutItem_item_categoryTocategoryInput>
+export type categoryUpsertWithoutItemInput = {
+  update: Prisma.XOR<Prisma.categoryUpdateWithoutItemInput, Prisma.categoryUncheckedUpdateWithoutItemInput>
+  create: Prisma.XOR<Prisma.categoryCreateWithoutItemInput, Prisma.categoryUncheckedCreateWithoutItemInput>
   where?: Prisma.categoryWhereInput
 }
 
-export type categoryUpdateToOneWithWhereWithoutItem_item_categoryTocategoryInput = {
+export type categoryUpdateToOneWithWhereWithoutItemInput = {
   where?: Prisma.categoryWhereInput
-  data: Prisma.XOR<Prisma.categoryUpdateWithoutItem_item_categoryTocategoryInput, Prisma.categoryUncheckedUpdateWithoutItem_item_categoryTocategoryInput>
+  data: Prisma.XOR<Prisma.categoryUpdateWithoutItemInput, Prisma.categoryUncheckedUpdateWithoutItemInput>
 }
 
-export type categoryUpdateWithoutItem_item_categoryTocategoryInput = {
+export type categoryUpdateWithoutItemInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.categoryUpdateOneWithoutOther_categoryNestedInput
   other_category?: Prisma.categoryUpdateManyWithoutCategoryNestedInput
 }
 
-export type categoryUncheckedUpdateWithoutItem_item_categoryTocategoryInput = {
+export type categoryUncheckedUpdateWithoutItemInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   parent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -458,14 +458,14 @@ export type categoryUncheckedUpdateWithoutItem_item_categoryTocategoryInput = {
 export type categoryCreateWithoutOther_categoryInput = {
   name: string
   category?: Prisma.categoryCreateNestedOneWithoutOther_categoryInput
-  item_item_categoryTocategory?: Prisma.itemCreateNestedManyWithoutCategory_item_categoryTocategoryInput
+  item?: Prisma.itemCreateNestedManyWithoutCategoryInput
 }
 
 export type categoryUncheckedCreateWithoutOther_categoryInput = {
   id?: number
   name: string
   parent?: number | null
-  item_item_categoryTocategory?: Prisma.itemUncheckedCreateNestedManyWithoutCategory_item_categoryTocategoryInput
+  item?: Prisma.itemUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type categoryCreateOrConnectWithoutOther_categoryInput = {
@@ -476,14 +476,14 @@ export type categoryCreateOrConnectWithoutOther_categoryInput = {
 export type categoryCreateWithoutCategoryInput = {
   name: string
   other_category?: Prisma.categoryCreateNestedManyWithoutCategoryInput
-  item_item_categoryTocategory?: Prisma.itemCreateNestedManyWithoutCategory_item_categoryTocategoryInput
+  item?: Prisma.itemCreateNestedManyWithoutCategoryInput
 }
 
 export type categoryUncheckedCreateWithoutCategoryInput = {
   id?: number
   name: string
   other_category?: Prisma.categoryUncheckedCreateNestedManyWithoutCategoryInput
-  item_item_categoryTocategory?: Prisma.itemUncheckedCreateNestedManyWithoutCategory_item_categoryTocategoryInput
+  item?: Prisma.itemUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type categoryCreateOrConnectWithoutCategoryInput = {
@@ -510,14 +510,14 @@ export type categoryUpdateToOneWithWhereWithoutOther_categoryInput = {
 export type categoryUpdateWithoutOther_categoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.categoryUpdateOneWithoutOther_categoryNestedInput
-  item_item_categoryTocategory?: Prisma.itemUpdateManyWithoutCategory_item_categoryTocategoryNestedInput
+  item?: Prisma.itemUpdateManyWithoutCategoryNestedInput
 }
 
 export type categoryUncheckedUpdateWithoutOther_categoryInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   parent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  item_item_categoryTocategory?: Prisma.itemUncheckedUpdateManyWithoutCategory_item_categoryTocategoryNestedInput
+  item?: Prisma.itemUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type categoryUpsertWithWhereUniqueWithoutCategoryInput = {
@@ -553,14 +553,14 @@ export type categoryCreateManyCategoryInput = {
 export type categoryUpdateWithoutCategoryInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   other_category?: Prisma.categoryUpdateManyWithoutCategoryNestedInput
-  item_item_categoryTocategory?: Prisma.itemUpdateManyWithoutCategory_item_categoryTocategoryNestedInput
+  item?: Prisma.itemUpdateManyWithoutCategoryNestedInput
 }
 
 export type categoryUncheckedUpdateWithoutCategoryInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   other_category?: Prisma.categoryUncheckedUpdateManyWithoutCategoryNestedInput
-  item_item_categoryTocategory?: Prisma.itemUncheckedUpdateManyWithoutCategory_item_categoryTocategoryNestedInput
+  item?: Prisma.itemUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type categoryUncheckedUpdateManyWithoutCategoryInput = {
@@ -575,12 +575,12 @@ export type categoryUncheckedUpdateManyWithoutCategoryInput = {
 
 export type CategoryCountOutputType = {
   other_category: number
-  item_item_categoryTocategory: number
+  item: number
 }
 
 export type CategoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   other_category?: boolean | CategoryCountOutputTypeCountOther_categoryArgs
-  item_item_categoryTocategory?: boolean | CategoryCountOutputTypeCountItem_item_categoryTocategoryArgs
+  item?: boolean | CategoryCountOutputTypeCountItemArgs
 }
 
 /**
@@ -603,7 +603,7 @@ export type CategoryCountOutputTypeCountOther_categoryArgs<ExtArgs extends runti
 /**
  * CategoryCountOutputType without action
  */
-export type CategoryCountOutputTypeCountItem_item_categoryTocategoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type CategoryCountOutputTypeCountItemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.itemWhereInput
 }
 
@@ -614,7 +614,7 @@ export type categorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   parent?: boolean
   category?: boolean | Prisma.category$categoryArgs<ExtArgs>
   other_category?: boolean | Prisma.category$other_categoryArgs<ExtArgs>
-  item_item_categoryTocategory?: boolean | Prisma.category$item_item_categoryTocategoryArgs<ExtArgs>
+  item?: boolean | Prisma.category$itemArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["category"]>
 
@@ -642,7 +642,7 @@ export type categoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type categoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.category$categoryArgs<ExtArgs>
   other_category?: boolean | Prisma.category$other_categoryArgs<ExtArgs>
-  item_item_categoryTocategory?: boolean | Prisma.category$item_item_categoryTocategoryArgs<ExtArgs>
+  item?: boolean | Prisma.category$itemArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type categoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -657,7 +657,7 @@ export type $categoryPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     category: Prisma.$categoryPayload<ExtArgs> | null
     other_category: Prisma.$categoryPayload<ExtArgs>[]
-    item_item_categoryTocategory: Prisma.$itemPayload<ExtArgs>[]
+    item: Prisma.$itemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1059,7 +1059,7 @@ export interface Prisma__categoryClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category<T extends Prisma.category$categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.category$categoryArgs<ExtArgs>>): Prisma.Prisma__categoryClient<runtime.Types.Result.GetResult<Prisma.$categoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   other_category<T extends Prisma.category$other_categoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.category$other_categoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$categoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  item_item_categoryTocategory<T extends Prisma.category$item_item_categoryTocategoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.category$item_item_categoryTocategoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$itemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  item<T extends Prisma.category$itemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.category$itemArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$itemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1536,9 +1536,9 @@ export type category$other_categoryArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * category.item_item_categoryTocategory
+ * category.item
  */
-export type category$item_item_categoryTocategoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type category$itemArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the item
    */

@@ -11,3 +11,9 @@ export class ActionFormDataError extends Error {
         super(message ?? "error")
     }
 }
+
+export class ActionUnprocessableError extends Error {
+    constructor(message?: string) {
+        super(message ?? "error")
+    }
+}

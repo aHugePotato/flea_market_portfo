@@ -18,7 +18,7 @@ export default async function Home({
   const awaitedSearchParams = await searchParams
   const curPage: number = Number(awaitedSearchParams.page || 1)
   let pageCount = await prisma.item.count()
-  pageCount = pageCount % 24 ? pageCount / 24 + 1 : pageCount / 24
+  pageCount = Math.ceil( pageCount / 24 )
   await connection()
   const session = await auth()
   const thisUser = session?.user ?? null
@@ -61,7 +61,7 @@ export default async function Home({
         display: "flex", justifyContent: "center", minWidth: 0,
       }}>
         <Box sx={{
-          minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto", "--item-size": "225px",
+          minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto", "--item-size": "210px",
           width: { xs: "100%", md: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1))" },
         }}>
           <Box sx={{

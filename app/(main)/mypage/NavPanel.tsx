@@ -4,6 +4,7 @@ import NLink from "@/components/NLink"
 import { styled } from "@mui/material/styles";
 import theme, { areaHoverGray } from "@/theme";
 import { grey } from "@mui/material/colors";
+import pathToNameObj from "./pathToNameObj"
 
 const NavPBox = styled(Box)<BoxProps>(({ theme }) => ({
     height: "50px", borderRight: "2px solid", borderColor: "#E8E8E8", backgroundColor: "white",
@@ -15,16 +16,6 @@ const NavPBox = styled(Box)<BoxProps>(({ theme }) => ({
     }
 }))
 
-const pagesObj = {
-    "wallet": "財布",
-    "favorite": "いいねした商品",
-    "buy-order": "購入履歴",
-    "published": "出品した商品",
-    "sell-order": "売れた商品の注文",
-    "basic-info": "基本情報",
-    "address": "住所",
-
-}
 
 export default function ({ currentPage, sx }: { currentPage: string, sx?: object }) {
 
@@ -39,7 +30,7 @@ export default function ({ currentPage, sx }: { currentPage: string, sx?: object
             <Box component="ul" sx={{
                 listStyle: "none", p: 0, m: 0, minWidth: "180px",
             }}>
-                {Object.entries(pagesObj).map(
+                {Object.entries(pathToNameObj).map(
                     ([k, v]) =>
                         <NavPBox component="li" key={k} sx={currentPage == k ?
                             { borderRightColor: "primary.main", backgroundColor: grey[100] } : null}>

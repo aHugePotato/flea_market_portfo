@@ -9,6 +9,8 @@ import { blue, lightBlue } from "@mui/material/colors";
 import LinkIcon from '@mui/icons-material/Link';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import type { Metadata } from "next";
+import redirectToLogin from "@/lib/redirectToLogin";
+import pathToNameObj from "./pathToNameObj";
 
 export const instant = false
 export const metadata: Metadata = {
@@ -21,7 +23,7 @@ export default async function () {
     const session = await auth()
     const thisUser = session?.user ?? null
     if (!thisUser)
-        redirect("/login")
+        await redirectToLogin()
 
     return (
         <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, py: "50px", px: { xs: "25px", md: "50px" } }}>
@@ -33,7 +35,7 @@ export default async function () {
                             width: "120px", height: "120px", border: "1px solid", borderColor: "borderGray.main"
                         }}>
                             <Image
-                                src={thisUser.image ? process.env.R2_URL + thisUser.image : "/img/no_profile_pic.jpg"}
+                                src={thisUser!.image ? process.env.R2_URL + thisUser!.image : "/img/no_profile_pic.jpg"}
                                 alt="プロフィール写真" fill loading="eager"
                                 style={{ objectFit: 'cover' }}
                                 sizes="200px">
@@ -43,15 +45,16 @@ export default async function () {
                             mt: "15px", maxWidth: "225px", overflow: "hidden", overflowWrap: "anywhere",
                             textAlign: "center", wordBreak: "break-all",
                         }}>
-                            {thisUser.name}
+                            {thisUser!.name}
                         </Typography>
-                        <NLink href={`/user/${thisUser.id}`} style={{
-                            color: "linkBlue.main", textDecoration: "underline",
-                            textAlign: "center", marginTop: "20px",
-                            display: "flex", justifyContent: "center", alignItems: "center", gap: "2px"
+                        <NLink href={`/user/${thisUser!.id}`} style={{
+                            marginTop: "20px", display: "block"
                         }}>
-                            <LinkIcon />
-                            出品者ページ
+                            <Box sx={{
+                                display: "flex", justifyContent: "center", alignItems: "center", gap: "2px",
+                                color: "linkBlue.main", textDecoration: "underline", textAlign: "center",
+                            }
+                            }><LinkIcon />出品者ページ</Box>
                         </NLink>
                     </Box>
                 </Box>
@@ -68,27 +71,11 @@ export default async function () {
                         }
                     }
                 }}>
-                    <Box component="li">
-                        <NLink href={"/mypage/wallet"}>財布<ChevronRightIcon /></NLink>
-                    </Box>
-                    <Box component="li">
-                        <NLink href={"./mypage/favorite"}>いいねした商品<ChevronRightIcon /></NLink>
-                    </Box>
-                    <Box component="li">
-                        <NLink href={"./mypage/favorite"}>購入履歴<ChevronRightIcon /></NLink>
-                    </Box>
-                    <Box component="li">
-                        <NLink href={"./mypage/favorite"}>出品した商品<ChevronRightIcon /></NLink>
-                    </Box>
-                    <Box component="li">
-                        <NLink href={"./mypage/favorite"}>出品の注文<ChevronRightIcon /></NLink>
-                    </Box>
-                    <Box component="li">
-                        <NLink href={"./mypage/basic-info"}>基本情報<ChevronRightIcon /></NLink>
-                    </Box>
-                    <Box component="li">
-                        <NLink href={"./mypage/address"}>住所<ChevronRightIcon /></NLink>
-                    </Box>
+                    {Object.entries(pathToNameObj).map(
+                        ([k, v]) => <Box key={k} component="li">
+                            <NLink href={`/mypage/${k}`}>{v}<ChevronRightIcon /></NLink>
+                        </Box>
+                    )}
                 </Box>
             </Box>
         </Box>

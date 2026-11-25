@@ -67,7 +67,7 @@ export default function ({ user, objectBaseUrl }: {
             <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
               <Box sx={{ position: "relative", borderRadius: "50%", overflow: "hidden", width: "2.25em", height: "2.25em" }}>
                 <Image
-                  src={objectBaseUrl as string + user.image || "/img/no_avatar.jpg"} alt="プロフィール写真" fill loading="eager"
+                  src={user.image ? objectBaseUrl as string + user.image : "/img/no_profile_pic.jpg"} alt="プロフィール写真" fill loading="eager"
                   style={{ objectFit: 'cover' }}
                   sizes="50px">
                 </Image>

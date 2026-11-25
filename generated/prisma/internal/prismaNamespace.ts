@@ -403,7 +403,8 @@ export const ModelName = {
   item_img: 'item_img',
   item_like: 'item_like',
   item_condition: 'item_condition',
-  balance_transac: 'balance_transac'
+  balance_transac: 'balance_transac',
+  follow: 'follow'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -419,7 +420,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "item" | "category" | "user" | "item_img" | "item_like" | "item_condition" | "balance_transac"
+    modelProps: "item" | "category" | "user" | "item_img" | "item_like" | "item_condition" | "balance_transac" | "follow"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -941,6 +942,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    follow: {
+      payload: Prisma.$followPayload<ExtArgs>
+      fields: Prisma.followFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.followFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$followPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.followFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$followPayload>
+        }
+        findFirst: {
+          args: Prisma.followFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$followPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.followFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$followPayload>
+        }
+        findMany: {
+          args: Prisma.followFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$followPayload>[]
+        }
+        create: {
+          args: Prisma.followCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$followPayload>
+        }
+        createMany: {
+          args: Prisma.followCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.followCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$followPayload>[]
+        }
+        delete: {
+          args: Prisma.followDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$followPayload>
+        }
+        update: {
+          args: Prisma.followUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$followPayload>
+        }
+        deleteMany: {
+          args: Prisma.followDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.followUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.followUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$followPayload>[]
+        }
+        upsert: {
+          args: Prisma.followUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$followPayload>
+        }
+        aggregate: {
+          args: Prisma.FollowAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFollow>
+        }
+        groupBy: {
+          args: Prisma.followGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FollowGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.followCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FollowCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -984,9 +1059,9 @@ export const ItemScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
-  conditon: 'conditon',
-  category: 'category',
-  user: 'user',
+  conditon_id: 'conditon_id',
+  category_id: 'category_id',
+  user_id: 'user_id',
   createdAt: 'createdAt',
   price: 'price'
 } as const
@@ -1054,6 +1129,15 @@ export const Balance_transacScalarFieldEnum = {
 } as const
 
 export type Balance_transacScalarFieldEnum = (typeof Balance_transacScalarFieldEnum)[keyof typeof Balance_transacScalarFieldEnum]
+
+
+export const FollowScalarFieldEnum = {
+  id: 'id',
+  following: 'following',
+  follower: 'follower'
+} as const
+
+export type FollowScalarFieldEnum = (typeof FollowScalarFieldEnum)[keyof typeof FollowScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1313,6 +1397,7 @@ export type GlobalOmitConfig = {
   item_like?: Prisma.item_likeOmit
   item_condition?: Prisma.item_conditionOmit
   balance_transac?: Prisma.balance_transacOmit
+  follow?: Prisma.followOmit
 }
 
 /* Types for Logging */
