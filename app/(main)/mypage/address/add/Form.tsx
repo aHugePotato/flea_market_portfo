@@ -5,7 +5,7 @@ import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
-import { red } from "@mui/material/colors";
+import { grey, red } from "@mui/material/colors";
 import FormControl from "@mui/material/FormControl";
 import FormLabel from "@mui/material/FormLabel";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -19,6 +19,7 @@ import MenuItem from "@mui/material/MenuItem";
 import prefectures from "@/lib/prefectures";
 import InputLabel from "@mui/material/InputLabel";
 import { useState } from "react";
+import Checkbox from "@mui/material/Checkbox";
 
 export default function () {
     const [postalCode, setPostalCode] = useState("")
@@ -32,6 +33,17 @@ export default function () {
             mt: "50px",
             "&>*:not(:first-child)": { mt: "30px" }
         }}>
+            <Box>
+                <Typography component="label" htmlFor="mypage/address/add-address_name">住所名</Typography>
+                <TextField name="address_name" variant="standard" required
+                    placeholder="住所1"
+                    slotProps={{ htmlInput: { minLength: 1, maxLength: 64, } }}
+                    id="mypage/address/add-address_name" sx={{
+                        mt: "10px", width: "100%", "&:has(:user-invalid) .MuiInputBase-root::after": {
+                            borderBottomColor: "error.light"
+                        }
+                    }} />
+            </Box>
             <Box sx={{ display: "flex", gap: "20px" }}>
                 <Box>
                     <Typography component="label" htmlFor="mypage/address/add-fname">姓</Typography>
@@ -74,8 +86,8 @@ export default function () {
                         width: "100px", "&:has(:user-invalid) .MuiInputBase-root::after": {
                             borderBottomColor: "error.light",
                         }
-                    }} 
-                    value={postalCode} onChange={e=>setPostalCode(e.target.value)}/>
+                    }}
+                    value={postalCode} onChange={e => setPostalCode(e.target.value)} />
                 <OutlinedGrayButton disabled={isLoading} onClick={async () => {
                     setIsLoading(true)
                     try {
@@ -131,6 +143,12 @@ export default function () {
                         }
                     }}
                     value={address3} onChange={e => setAddress3(e.target.value)} />
+            </Box>
+            <Box>
+                <FormControlLabel control={<Checkbox defaultChecked name="default"
+                    sx={{ color:"gray","&.Mui-checked": { color: grey[700] } }} />}
+                    sx={{ mx: 0, justifyContent: "space-between" }}
+                    label="デフォルトにする" labelPlacement="start" />
             </Box>
             <Button type="submit" variant="contained" disableElevation sx={{
                 "&.MuiButtonBase-root": { display: "flex", width: "100%", mt: "50px", mb: "80px" }
