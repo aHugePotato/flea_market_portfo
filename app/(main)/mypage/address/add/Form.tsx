@@ -12,14 +12,15 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import Typography from "@mui/material/Typography";
 import RadioGroup from "@mui/material/RadioGroup";
-import Action from "./Action";
+import action from "./action";
 import { OutlinedGrayButton } from "@/components/CustomMuiComponents";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import prefectures from "@/lib/prefectures";
 import InputLabel from "@mui/material/InputLabel";
-import { useState } from "react";
+import { useActionState, useState } from "react";
 import Checkbox from "@mui/material/Checkbox";
+import Paper from "@mui/material/Paper";
 
 export default function () {
     const [postalCode, setPostalCode] = useState("")
@@ -27,12 +28,16 @@ export default function () {
     const [address2, setAddress2] = useState("")
     const [address3, setAddress3] = useState("")
     const [isLoading, setIsLoading] = useState(false)
+    const [errState, dispatchAction, pending] = useActionState(action, null)
 
     return (
-        <Box component="form" action={Action} sx={{
+        <Box component="form" action={dispatchAction} sx={{
             mt: "50px",
             "&>*:not(:first-child)": { mt: "30px" }
         }}>
+            {errState && <Paper variant="outlined" sx={{ mt: "50px", p: "5px", fontSize: "0.8em", color: red[900], backgroundColor: "#ffdbdb" }}>
+                {`不明なエラーが発生しました。入力をチェックしてください。`}
+            </Paper>}
             <Box>
                 <Typography component="label" htmlFor="mypage/address/add-address_name">住所名</Typography>
                 <TextField name="address_name" variant="standard" required
@@ -49,6 +54,7 @@ export default function () {
                     <Typography component="label" htmlFor="mypage/address/add-fname">姓</Typography>
                     <TextField name="last_name" variant="standard" required
                         placeholder="山田"
+                        slotProps={{ htmlInput: { minLength: 1, maxLength: 32, } }}
                         id="mypage/address/add-fname" sx={{
                             mt: "10px", width: "100%", "&:has(:user-invalid) .MuiInputBase-root::after": {
                                 borderBottomColor: "error.light"
@@ -59,6 +65,7 @@ export default function () {
                     <Typography component="label" htmlFor="mypage/address/add-lname">名</Typography>
                     <TextField name="first_name" variant="standard" required
                         placeholder="太郎"
+                        slotProps={{ htmlInput: { minLength: 1, maxLength: 32, } }}
                         id="mypage/address/add-lname" sx={{
                             mt: "10px", width: "100%", "&:has(:user-invalid) .MuiInputBase-root::after": {
                                 borderBottomColor: "error.light"
@@ -145,12 +152,12 @@ export default function () {
                     value={address3} onChange={e => setAddress3(e.target.value)} />
             </Box>
             <Box>
-                <FormControlLabel control={<Checkbox defaultChecked name="default"
-                    sx={{ color:"gray","&.Mui-checked": { color: grey[700] } }} />}
+                <FormControlLabel control={<Checkbox defaultChecked name="default" value="true"
+                    sx={{ color: "gray", "&.Mui-checked": { color: grey[700] } }} />}
                     sx={{ mx: 0, justifyContent: "space-between" }}
                     label="デフォルトにする" labelPlacement="start" />
             </Box>
-            <Button type="submit" variant="contained" disableElevation sx={{
+            <Button type="submit" variant="contained" disableElevation disabled={pending} sx={{
                 "&.MuiButtonBase-root": { display: "flex", width: "100%", mt: "50px", mb: "80px" }
             }}>
                 登録する</Button>

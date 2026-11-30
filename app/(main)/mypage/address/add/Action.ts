@@ -8,42 +8,61 @@ import { redirect } from "next/navigation"
 import z from "zod"
 
 const addressSchema = z.object({
-    last_name: z.string().trim().min(1, "Last name is required").max(32),
-    first_name: z.string().trim().min(1, "First name is required").max(32),
-    phone: z.string().regex(/^\d{5,11}$/, "Phone number must contain 10 or 11 digits"),
-    postal_code: z.string().regex(/^\d{7}$/, "Postal code must contain 7 digits").transform(Number),
+    last_name: z.string().trim().min(1).max(32),
+    first_name: z.string().trim().min(1).max(32),
+    phone: z.string().regex(/^\d{5,11}$/),
+    postal_code: z.string().regex(/^\d{7}$/).transform(Number),
     address1: z.string().trim().min(1).max(64),
     address2: z.string().trim().min(1).max(64),
     address3: z.string().trim().min(1).max(64),
+    address_name: z.string().trim().min(1).max(64),
+    default: z.literal("true").optional()
 })
 
-export default async function (formData: FormData) {
+export default async function (previousState: any, formData: FormData) {
     const session = await auth()
     const thisUserId = session?.user?.id
     if (!thisUserId)
         redirect("/login")
+    let error: object | null = null
 
-    const parsed = addressSchema.safeParse(Object.fromEntries(formData))
+    try {
+        const parsed = addressSchema.safeParse(Object.fromEntries(formData))
+        if (!parsed.success)
+            throw new ActionFormDataError(parsed.error.issues[0]?.message)
 
-    if (!parsed.success)
-        throw new ActionFormDataError(parsed.error.issues[0]?.message)
-
-    const address = parsed.data
-    await prisma.address.create({
-        data: {
-            id: crypto.randomUUID(),
-            postal_code: address.postal_code,
-            address1: address.address1,
-            address2: address.address2,
-            address3: address.address3,
-            user_id: thisUserId,
-            last_name: address.last_name,
-            first_name: address.first_name,
-            phone: address.phone,
-            address_name: `${address.address1}${address.address2}`.slice(0, 64),
-        },
-    })
+        const address = parsed.data
+        await prisma.$transaction(
+            async (tx) => {
+                if (address.default)
+                    await prisma.address.updateMany({
+                        data: { default: false },
+                        where: {
+                            user_id: thisUserId
+                        }
+                    })
+                await prisma.address.create({
+                    data: {
+                        id: crypto.randomUUID(),
+                        postal_code: address.postal_code,
+                        address1: address.address1,
+                        address2: address.address2,
+                        address3: address.address3,
+                        user_id: thisUserId,
+                        last_name: address.last_name,
+                        first_name: address.first_name,
+                        phone: address.phone,
+                        address_name: address.address_name,
+                        default: address.default ? true : false
+                    },
+                })
+            }
+        )
+    } catch (e) { error = { message: "" } }
     revalidatePath("/mypage/address", "page")
     revalidatePath("/item/[id]/buy", "page")
-    redirect("/mypage/address")
+    if (error)
+        return error
+    else
+        redirect("/mypage/address")
 }

@@ -42,11 +42,9 @@ export default async function ({
                 <Typography variant="h5" component="h1" sx={{
                     fontWeight: "500"
                 }}>ログイン</Typography>
-                {errMsg ?
-                    <Paper variant="outlined" sx={{ mt: "50px", p: "5px", fontSize: "0.8em", color: red[900], backgroundColor: "#ffdbdb" }}>
-                        {errMsg}
-                    </Paper>
-                    : null
+                {errMsg && <Paper variant="outlined" sx={{ mt: "50px", p: "5px", fontSize: "0.8em", color: red[900], backgroundColor: "#ffdbdb" }}>
+                    {errMsg}
+                </Paper>
                 }
                 <form style={{ marginTop: errMsg ? "20px" : "80px" }} action={async (formData) => {
                     "use server"
