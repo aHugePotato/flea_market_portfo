@@ -58,7 +58,8 @@ export const ModelName = {
   item_like: 'item_like',
   item_condition: 'item_condition',
   balance_transac: 'balance_transac',
-  follow: 'follow'
+  follow: 'follow',
+  address: 'address'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -160,6 +161,24 @@ export const FollowScalarFieldEnum = {
 } as const
 
 export type FollowScalarFieldEnum = (typeof FollowScalarFieldEnum)[keyof typeof FollowScalarFieldEnum]
+
+
+export const AddressScalarFieldEnum = {
+  id: 'id',
+  postal_code: 'postal_code',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3',
+  user_id: 'user_id',
+  last_name: 'last_name',
+  first_name: 'first_name',
+  phone: 'phone',
+  address_name: 'address_name',
+  default: 'default',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AddressScalarFieldEnum = (typeof AddressScalarFieldEnum)[keyof typeof AddressScalarFieldEnum]
 
 
 export const SortOrder = {

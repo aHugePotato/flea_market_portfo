@@ -16,11 +16,16 @@ export default function ({ color, sx, count, page, basePath }: {
             page={page}
             color={color}
             sx={sx}
-            renderItem={(item) => (
-                <NLink href={`${basePath}${item.page === 1 ? '' : `?page=${item.page}`}`}>
-                    <PaginationItem {...item} />
-                </NLink>
-            )}
+            renderItem={(item) => {
+                const paginationItem = <PaginationItem {...item} />
+                if (item.disabled)
+                    return paginationItem
+                return (
+                    <NLink href={`${basePath}${item.page === 1 ? '' : `?page=${item.page}`}`}>
+                        {paginationItem}
+                    </NLink>
+                )
+            }}
         />
     )
 }

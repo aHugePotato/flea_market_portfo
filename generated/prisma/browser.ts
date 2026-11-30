@@ -57,3 +57,8 @@ export type balance_transac = Prisma.balance_transacModel
  * 
  */
 export type follow = Prisma.followModel
+/**
+ * Model address
+ * 
+ */
+export type address = Prisma.addressModel

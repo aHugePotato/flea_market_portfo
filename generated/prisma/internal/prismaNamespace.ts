@@ -404,7 +404,8 @@ export const ModelName = {
   item_like: 'item_like',
   item_condition: 'item_condition',
   balance_transac: 'balance_transac',
-  follow: 'follow'
+  follow: 'follow',
+  address: 'address'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -420,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "item" | "category" | "user" | "item_img" | "item_like" | "item_condition" | "balance_transac" | "follow"
+    modelProps: "item" | "category" | "user" | "item_img" | "item_like" | "item_condition" | "balance_transac" | "follow" | "address"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1016,6 +1017,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    address: {
+      payload: Prisma.$addressPayload<ExtArgs>
+      fields: Prisma.addressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.addressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$addressPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.addressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$addressPayload>
+        }
+        findFirst: {
+          args: Prisma.addressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$addressPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.addressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$addressPayload>
+        }
+        findMany: {
+          args: Prisma.addressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$addressPayload>[]
+        }
+        create: {
+          args: Prisma.addressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$addressPayload>
+        }
+        createMany: {
+          args: Prisma.addressCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.addressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$addressPayload>[]
+        }
+        delete: {
+          args: Prisma.addressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$addressPayload>
+        }
+        update: {
+          args: Prisma.addressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$addressPayload>
+        }
+        deleteMany: {
+          args: Prisma.addressDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.addressUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.addressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$addressPayload>[]
+        }
+        upsert: {
+          args: Prisma.addressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$addressPayload>
+        }
+        aggregate: {
+          args: Prisma.AddressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAddress>
+        }
+        groupBy: {
+          args: Prisma.addressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AddressGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.addressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AddressCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1140,6 +1215,24 @@ export const FollowScalarFieldEnum = {
 export type FollowScalarFieldEnum = (typeof FollowScalarFieldEnum)[keyof typeof FollowScalarFieldEnum]
 
 
+export const AddressScalarFieldEnum = {
+  id: 'id',
+  postal_code: 'postal_code',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3',
+  user_id: 'user_id',
+  last_name: 'last_name',
+  first_name: 'first_name',
+  phone: 'phone',
+  address_name: 'address_name',
+  default: 'default',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AddressScalarFieldEnum = (typeof AddressScalarFieldEnum)[keyof typeof AddressScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1223,6 +1316,13 @@ export type Enumbalance_transac_typeFieldRefInput<$PrismaModel> = FieldRefInputT
  * Reference to a field of type 'balance_transac_type[]'
  */
 export type ListEnumbalance_transac_typeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'balance_transac_type[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -1398,6 +1498,7 @@ export type GlobalOmitConfig = {
   item_condition?: Prisma.item_conditionOmit
   balance_transac?: Prisma.balance_transacOmit
   follow?: Prisma.followOmit
+  address?: Prisma.addressOmit
 }
 
 /* Types for Logging */

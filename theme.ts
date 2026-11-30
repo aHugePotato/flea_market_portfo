@@ -4,14 +4,16 @@ import { createTheme } from '@mui/material/styles'
 
 declare module "@mui/material/styles" {
     interface Palette {
-        borderGray: { main: string, light: string };
+        borderGray: { main: string, light: string, dark: string };
         priceRed: { main: string };
         linkBlue: { main: string };
+        dangerRed: { main: string };
     }
     interface PaletteOptions {
-        borderGray: { main: string, light: string };
+        borderGray: { main: string, light: string, dark: string };
         priceRed: { main: string };
         linkBlue: { main: string };
+        dangerRed: { main: string };
     }
 }
 
@@ -20,6 +22,7 @@ declare module "@mui/material/Button" {
         borderGray: true;
         priceRed: true;
         linkBlue: true;
+        dangerRed: true;
     }
 }
 
@@ -31,13 +34,17 @@ const theme = createTheme({
         },
         borderGray: {
             main: "#D0D0D0",
-            light: "#E0E0E0"
+            light: "#E0E0E0",
+            dark: "#B0B0B0"
         },
         priceRed: {
             main: red[600]
         },
         linkBlue: {
             main: blue[700]
+        },
+        dangerRed: {
+            main: red[400]
         }
     },
     typography: {

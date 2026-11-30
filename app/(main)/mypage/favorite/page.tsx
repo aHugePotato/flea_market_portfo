@@ -89,7 +89,7 @@ export default async function ({
                             </Box>
                         }
                     </Box>
-                    <Box sx={{ mt: "30px", display: "flex", justifyContent: "center" }}>
+                    <Box sx={{ pt: "30px", display: "flex", justifyContent: "center" }}>
                         <Pagination sx={{ display: likes.length ? null : "none" }}
                             color="primary" count={pageCount} page={curPage} basePath={"/mypage/favorite"} />
                     </Box>

@@ -13,6 +13,7 @@ import Divider from "@mui/material/Divider";
 import Button from "@mui/material/Button";
 import { grey, red } from "@mui/material/colors";
 import userFollowAction from "@/lib/userFollowAction";
+import FolUnfolButton from "./FolUnfolButton";
 
 export const instant = false
 
@@ -103,7 +104,7 @@ export default async function ({
       <Box sx={{
         display: "grid", justifyContent: "space-between", maxWidth: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1))",
         alignItems: "center",
-        gridTemplateAreas: { xs: "'a' 'b'", md: "'a b'" }, rowGap: "25px", pb: "50px", px: { xs: "10px", }
+        gridTemplateAreas: { xs: "'a' 'b'", md: "'a b'" }, rowGap: "25px", pb: "50px", pr: { md: "50px" }
       }}>
         <Box>
           <Box sx={{ gridArea: "a", display: "flex", alignItems: "center", gap: "10px" }}>
@@ -129,12 +130,7 @@ export default async function ({
           </Box>
         </Box>
         <Box component="form" sx={{ gridArea: "b", }} action={userFollowAction}>
-          <Button type="submit" variant={userFollowId ? "outlined" : "contained"} disableElevation sx={{
-            height: "2.5em", display: pageUserId === thisUser?.id ? "none" : null,
-            color: userFollowId ? red[500] : null,
-            borderColor: userFollowId ? red[500] : null,
-            "&:hover": { backgroundColor: userFollowId ? red[500] + "10" : null }
-          }}>{userFollowId ? "アンフォロワー" : "+ フォロワー"}</Button>
+          <FolUnfolButton following={!!userFollowId} IsUserSelf={pageUserId === thisUser?.id} />
           <input type="hidden" name="target_user_id" value={pageUserId ?? ""} />
           <input type="hidden" name="follow_id" value={userFollowId ?? ""} />
         </Box>
@@ -149,7 +145,7 @@ export default async function ({
           height: "fit-content", gap: "10px",
         }}>
           <Typography component="h1"
-            sx={{ mt: "10px", fontWeight: "500", mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
+            sx={{ mt: "10px", mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
             {pageUser!.name}さんの商品
           </Typography>
           {items.length ?
@@ -168,8 +164,8 @@ export default async function ({
         </Box>
 
         <Box sx={{ mt: "20px", display: "flex", justifyContent: "center" }}>
-          <Pagination sx={{ display: items.length ? null : "none" }}
-           color="primary" count={pageCount} page={curPage} basePath={`/user/${pageUserId}`} />
+          <Pagination sx={{ display: pageCount ? null : "none" }}
+            color="primary" count={pageCount} page={curPage} basePath={`/user/${pageUserId}`} />
         </Box>
       </Box>
     </Box>

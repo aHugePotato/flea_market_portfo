@@ -40,6 +40,7 @@ model user {
   balance                       Int               @default(0)
   pwd_hash                      String            @db.Char(60)
   email                         String            @unique(map: "uq_user_email") @default("t") @db.VarChar(512)
+  address                       address[]
   balance_transac               balance_transac[]
   follow_follow_followerTouser  follow[]          @relation("follow_followerTouser")
   follow_follow_followingTouser follow[]          @relation("follow_followingTouser")
@@ -90,6 +91,22 @@ model follow {
   user_follow_followingTouser user   @relation("follow_followingTouser", fields: [following], references: [id], onDelete: Cascade, map: "fk_following_user")
 
   @@unique([following, follower], map: "uq_follow")
+}
+
+model address {
+  id           String   @id @db.Uuid
+  postal_code  Int
+  address1     String   @db.VarChar(64)
+  address2     String   @db.VarChar(64)
+  address3     String   @db.VarChar(64)
+  user_id      String   @db.Uuid
+  last_name    String   @db.VarChar(32)
+  first_name   String   @db.VarChar(32)
+  phone        String   @db.VarChar(11)
+  address_name String   @db.VarChar(64)
+  default      Boolean  @default(false)
+  updatedAt    DateTime @default(now()) @db.Timestamp(6)
+  user         user     @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_address_user")
 }
 
 enum balance_transac_type {

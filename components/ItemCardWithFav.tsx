@@ -47,7 +47,7 @@ export default function ({ title, imgUrl, itemId, userLikeId, linkUrlPath, sx, i
                     sizes={imageSizes}></Image>
             </Box>
             <Typography sx={{
-                pl: "0.5em", pr: "0.5em",
+                pl: "0.5em", pr: "0.5em",height:"2lh",
                 display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: "2", overflow: "hidden",
                 overflowWrap: "break-word", textOverflow: "ellipsis"
             }}>{title}</Typography>

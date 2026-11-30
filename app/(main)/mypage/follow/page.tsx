@@ -2,17 +2,13 @@ import Box from "@mui/material/Box";
 import NavPanel from "../NavPanel";
 import { connection } from "next/server";
 import { auth } from "@/auth";
-import { redirect } from "next/navigation";
 import Typography from "@mui/material/Typography";
 import prisma from "@/lib/prisma";
-import Button from "@mui/material/Button";
-import Divider from "@mui/material/Divider";
 import NLink from "@/components/NLink"
-import { balance_transac_type } from "@/generated/prisma/enums"
-import { green, red } from "@mui/material/colors";
 import redirectToLogin from "@/lib/redirectToLogin";
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Pagination from "@/components/Pagination";
+import Image from "next/image";
 
 export const instant = false
 export default async function ({
@@ -47,11 +43,11 @@ export default async function ({
                 display: "grid", gridTemplateColumns: { xs: "1fr", md: "auto 1fr" }, gridTemplateRows: "1fr"
             }}>
                 <NavPanel currentPage="follow" sx={{ display: { xs: "none", md: "grid" } }} />
-                <Box>
+                <Box sx={{ px: { md: "50px" },}}>
                     <Box component="ul" sx={{
-                        listStyle: "none", p: 0, m: 0, px: { md: "50px" }, pb: "75px",
+                        listStyle: "none", p: 0, m: 0, pb: "75px",
                         "& li": {
-                            borderTop: "1px solid", borderColor: "borderGray.main", height: "60px",
+                            borderTop: "1px solid", borderColor: "borderGray.main", height: "70px",
                             "&:last-child": { borderBottom: "1px solid", borderColor: "borderGray.main" },
                             "&:hover": { backgroundColor: "rgb(0 0 0 / 0.02)" },
                             "&>a": {
@@ -61,16 +57,35 @@ export default async function ({
                             }
                         }
                     }}>
-                        {userFollowing.map(
-                            (a) => <Box key={a.id} component="li">
-                                <NLink href={`/user/${a.user_follow_followingTouser.id}`}>
-                                    {a.user_follow_followingTouser.name}<ChevronRightIcon />
-                                </NLink>
-                            </Box>
-                        )}
+                        {userFollowing.length ?
+                            userFollowing.map(
+                                (a) => <Box key={a.id} component="li">
+                                    <NLink href={`/user/${a.user_follow_followingTouser.id}`}>
+                                        <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                                            <Box sx={{ position: "relative", borderRadius: "50%", overflow: "hidden", width: "50px", height: "50px" }}>
+                                                <Image
+                                                    src={a.user_follow_followingTouser.prof_pic_oid ?
+                                                        process.env.R2_URL + a.user_follow_followingTouser.prof_pic_oid
+                                                        : "/img/no_profile_pic.jpg"}
+                                                    alt="プロフィール写真" fill loading="eager"
+                                                    style={{ objectFit: 'cover' }}
+                                                    sizes="50px">
+                                                </Image>
+                                            </Box>
+                                            <Typography sx={{ maxHeight: "1lh", overflow: "hidden", wordBreak: "break-all" }}>
+                                                {a.user_follow_followingTouser.name}
+                                            </Typography>
+                                        </Box>
+                                        <ChevronRightIcon />
+                                    </NLink>
+                                </Box>
+                            ) :
+                            <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
+                                <Typography sx={{ color: "grey", py: "50px" }}>フォロワーがありません。</Typography>
+                            </Box>}
                     </Box>
-                    <Box sx={{ mt: "30px", display: "flex", justifyContent: "center" }}>
-                        <Pagination sx={{ display: userFollowing.length ? null : "none" }}
+                    <Box sx={{ pt: "30px", display: "flex", justifyContent: "center" }}>
+                        <Pagination sx={{ display: pageCount > 1 ? null : "none" }}
                             color="primary" count={pageCount} page={curPage} basePath={"/mypage/follow"} />
                     </Box>
                 </Box>

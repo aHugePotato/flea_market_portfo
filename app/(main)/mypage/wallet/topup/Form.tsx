@@ -34,7 +34,7 @@ export default function () {
                     }
                 }} />
 
-            <FormControl component="fieldset" sx={{ mt: "40px" }}>
+            <FormControl component="fieldset" sx={{ mt: "40px", width: "100%" }}>
                 <FormLabel component="legend" id={`mypage/wallet/topup-method-label`} sx={{
                     color: "inherit", "&.MuiFormLabel-root.Mui-focused": { color: "inherit" }
                 }}>
@@ -43,9 +43,13 @@ export default function () {
                 <RadioGroup
                     aria-labelledby={`mypage/wallet/topup-method-label`}
                     defaultValue="credit_card" name="payment_method"
-                    sx={{ mt: "10px" }}
+                    sx={{ mt: "15px", gap:"10px"}}
                 >
                     <FormControlLabel value="credit_card" control={<Radio />} label="クレジットカード"
+                        sx={{
+                            border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px",
+                            mx: 0, pr: "10px", minHeight: "75px"
+                        }}
                     />
                 </RadioGroup>
             </FormControl>

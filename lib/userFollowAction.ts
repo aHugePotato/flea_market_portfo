@@ -8,14 +8,14 @@ import { redirect } from "next/navigation"
 import redirectToLogin from "./redirectToLogin"
 
 export default async function (formData: FormData) {
-    let target_user_id = formData.get("target_user_id") as string, follow_id = formData.get("follow_id") as string
+    const target_user_id = formData.get("target_user_id") as string, follow_id = formData.get("follow_id") as string
     const session = await auth()
     const thisUserId = session?.user?.id
     if (!thisUserId) {
         await redirectToLogin()
     }
     if(thisUserId===target_user_id)
-        throw new ActionUnprocessableError
+        throw new ActionUnprocessableError()
     if (follow_id)
         try {
             await prisma.follow.delete({
