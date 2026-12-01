@@ -86,7 +86,8 @@ export const ItemScalarFieldEnum = {
   category_id: 'category_id',
   user_id: 'user_id',
   createdAt: 'createdAt',
-  price: 'price'
+  price: 'price',
+  status: 'status'
 } as const
 
 export type ItemScalarFieldEnum = (typeof ItemScalarFieldEnum)[keyof typeof ItemScalarFieldEnum]

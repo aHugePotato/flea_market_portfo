@@ -16,3 +16,12 @@ export const balance_transac_type = {
 } as const
 
 export type balance_transac_type = (typeof balance_transac_type)[keyof typeof balance_transac_type]
+
+
+export const item_status = {
+  listed: 'listed',
+  unlisted: 'unlisted',
+  sold: 'sold'
+} as const
+
+export type item_status = (typeof item_status)[keyof typeof item_status]

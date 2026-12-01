@@ -16,6 +16,7 @@ model item {
   user_id        String?        @db.Uuid
   createdAt      DateTime?      @default(now()) @db.Timestamp(6)
   price          Int            @default(0)
+  status         item_status    @default(listed)
   category       category?      @relation(fields: [category_id], references: [id], onDelete: Restrict, map: "fk_item_category")
   item_condition item_condition @relation(fields: [conditon_id], references: [id], map: "fk_item_item_condition")
   user           user?          @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_item_user")
@@ -113,4 +114,10 @@ enum balance_transac_type {
   buy
   topup
   sell
+}
+
+enum item_status {
+  listed
+  unlisted
+  sold
 }

@@ -1138,7 +1138,8 @@ export const ItemScalarFieldEnum = {
   category_id: 'category_id',
   user_id: 'user_id',
   createdAt: 'createdAt',
-  price: 'price'
+  price: 'price',
+  status: 'status'
 } as const
 
 export type ItemScalarFieldEnum = (typeof ItemScalarFieldEnum)[keyof typeof ItemScalarFieldEnum]
@@ -1302,6 +1303,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'item_status'
+ */
+export type Enumitem_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'item_status'>
+    
+
+
+/**
+ * Reference to a field of type 'item_status[]'
+ */
+export type ListEnumitem_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'item_status[]'>
     
 
 

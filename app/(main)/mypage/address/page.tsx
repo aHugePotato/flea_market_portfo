@@ -29,7 +29,7 @@ export default async function () {
 
 
     return (
-        <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, p: { xs: "25px", md: "50px" } }}>
+        <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, p: { xs: "15px", md: "50px" } }}>
             <Box sx={{
                 minWidth: 0, width: "1080px",
                 display: "grid", gridTemplateColumns: { xs: "1fr", md: "auto 1fr" }, gridTemplateRows: "1fr"

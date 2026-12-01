@@ -16,14 +16,9 @@ export default async function (formData: FormData) {
     }
     if (!address_id)
         throw new ActionFormDataError()
-    const thisAddress = await prisma.address.findUnique({ where: { id: address_id! } })
-    if (!thisAddress)
-        return
-    if (thisAddress.user_id != thisUserId)
-        throw new ActionAuthError()
-    await prisma.address.delete({
+    await prisma.address.deleteMany({//deletemany:レコードなくてもエラーが出ないように
         where: {
-            id: address_id
+            id: address_id, user_id: thisUserId
         }
     })
     revalidatePath("/mypage/address", "page")

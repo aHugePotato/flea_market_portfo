@@ -64,5 +64,5 @@ export default async function (previousState: any, formData: FormData) {
     if (error)
         return error
     else
-        redirect("/mypage/address")
+        redirect("/mypage/address/add/success")
 }

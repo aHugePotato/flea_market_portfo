@@ -101,6 +101,13 @@ export type DateTimeNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
 }
 
+export type Enumitem_statusFilter<$PrismaModel = never> = {
+  equals?: $Enums.item_status | Prisma.Enumitem_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.item_status[] | Prisma.ListEnumitem_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.item_status[] | Prisma.ListEnumitem_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumitem_statusFilter<$PrismaModel> | $Enums.item_status
+}
+
 export type SortOrderInput = {
   sort: Prisma.SortOrder
   nulls?: Prisma.NullsOrder
@@ -216,6 +223,16 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type Enumitem_statusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.item_status | Prisma.Enumitem_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.item_status[] | Prisma.ListEnumitem_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.item_status[] | Prisma.ListEnumitem_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumitem_statusWithAggregatesFilter<$PrismaModel> | $Enums.item_status
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumitem_statusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumitem_statusFilter<$PrismaModel>
 }
 
 export type DateTimeFilter<$PrismaModel = never> = {
@@ -356,6 +373,13 @@ export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
 }
 
+export type NestedEnumitem_statusFilter<$PrismaModel = never> = {
+  equals?: $Enums.item_status | Prisma.Enumitem_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.item_status[] | Prisma.ListEnumitem_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.item_status[] | Prisma.ListEnumitem_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumitem_statusFilter<$PrismaModel> | $Enums.item_status
+}
+
 export type NestedUuidWithAggregatesFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -484,6 +508,16 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumitem_statusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.item_status | Prisma.Enumitem_statusFieldRefInput<$PrismaModel>
+  in?: $Enums.item_status[] | Prisma.ListEnumitem_statusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.item_status[] | Prisma.ListEnumitem_statusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumitem_statusWithAggregatesFilter<$PrismaModel> | $Enums.item_status
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumitem_statusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumitem_statusFilter<$PrismaModel>
 }
 
 export type NestedDateTimeFilter<$PrismaModel = never> = {
