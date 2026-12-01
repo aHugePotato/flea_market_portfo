@@ -8,7 +8,7 @@ import { redirect } from "next/navigation"
 import redirectToLogin from "@/lib/redirectToLogin"
 
 export default async function (formData: FormData) {
-    const address_id = formData.get("address_id") as string
+    const address_id = formData.get("id") as string
     const session = await auth()
     const thisUserId = session?.user?.id
     if (!thisUserId) {
