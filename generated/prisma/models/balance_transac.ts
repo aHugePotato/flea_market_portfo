@@ -37,7 +37,7 @@ export type Balance_transacSumAggregateOutputType = {
 export type Balance_transacMinAggregateOutputType = {
   id: string | null
   amount: number | null
-  payment_id: string | null
+  order_id: string | null
   type: $Enums.balance_transac_type | null
   user_id: string | null
   createdAt: Date | null
@@ -46,7 +46,7 @@ export type Balance_transacMinAggregateOutputType = {
 export type Balance_transacMaxAggregateOutputType = {
   id: string | null
   amount: number | null
-  payment_id: string | null
+  order_id: string | null
   type: $Enums.balance_transac_type | null
   user_id: string | null
   createdAt: Date | null
@@ -55,7 +55,7 @@ export type Balance_transacMaxAggregateOutputType = {
 export type Balance_transacCountAggregateOutputType = {
   id: number
   amount: number
-  payment_id: number
+  order_id: number
   type: number
   user_id: number
   createdAt: number
@@ -74,7 +74,7 @@ export type Balance_transacSumAggregateInputType = {
 export type Balance_transacMinAggregateInputType = {
   id?: true
   amount?: true
-  payment_id?: true
+  order_id?: true
   type?: true
   user_id?: true
   createdAt?: true
@@ -83,7 +83,7 @@ export type Balance_transacMinAggregateInputType = {
 export type Balance_transacMaxAggregateInputType = {
   id?: true
   amount?: true
-  payment_id?: true
+  order_id?: true
   type?: true
   user_id?: true
   createdAt?: true
@@ -92,7 +92,7 @@ export type Balance_transacMaxAggregateInputType = {
 export type Balance_transacCountAggregateInputType = {
   id?: true
   amount?: true
-  payment_id?: true
+  order_id?: true
   type?: true
   user_id?: true
   createdAt?: true
@@ -188,7 +188,7 @@ export type balance_transacGroupByArgs<ExtArgs extends runtime.Types.Extensions.
 export type Balance_transacGroupByOutputType = {
   id: string
   amount: number
-  payment_id: string | null
+  order_id: string | null
   type: $Enums.balance_transac_type
   user_id: string
   createdAt: Date
@@ -220,7 +220,7 @@ export type balance_transacWhereInput = {
   NOT?: Prisma.balance_transacWhereInput | Prisma.balance_transacWhereInput[]
   id?: Prisma.UuidFilter<"balance_transac"> | string
   amount?: Prisma.IntFilter<"balance_transac"> | number
-  payment_id?: Prisma.UuidNullableFilter<"balance_transac"> | string | null
+  order_id?: Prisma.UuidNullableFilter<"balance_transac"> | string | null
   type?: Prisma.Enumbalance_transac_typeFilter<"balance_transac"> | $Enums.balance_transac_type
   user_id?: Prisma.UuidFilter<"balance_transac"> | string
   createdAt?: Prisma.DateTimeFilter<"balance_transac"> | Date | string
@@ -230,7 +230,7 @@ export type balance_transacWhereInput = {
 export type balance_transacOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
-  payment_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  order_id?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -243,7 +243,7 @@ export type balance_transacWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.balance_transacWhereInput[]
   NOT?: Prisma.balance_transacWhereInput | Prisma.balance_transacWhereInput[]
   amount?: Prisma.IntFilter<"balance_transac"> | number
-  payment_id?: Prisma.UuidNullableFilter<"balance_transac"> | string | null
+  order_id?: Prisma.UuidNullableFilter<"balance_transac"> | string | null
   type?: Prisma.Enumbalance_transac_typeFilter<"balance_transac"> | $Enums.balance_transac_type
   user_id?: Prisma.UuidFilter<"balance_transac"> | string
   createdAt?: Prisma.DateTimeFilter<"balance_transac"> | Date | string
@@ -253,7 +253,7 @@ export type balance_transacWhereUniqueInput = Prisma.AtLeast<{
 export type balance_transacOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
-  payment_id?: Prisma.SortOrderInput | Prisma.SortOrder
+  order_id?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -270,7 +270,7 @@ export type balance_transacScalarWhereWithAggregatesInput = {
   NOT?: Prisma.balance_transacScalarWhereWithAggregatesInput | Prisma.balance_transacScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"balance_transac"> | string
   amount?: Prisma.IntWithAggregatesFilter<"balance_transac"> | number
-  payment_id?: Prisma.UuidNullableWithAggregatesFilter<"balance_transac"> | string | null
+  order_id?: Prisma.UuidNullableWithAggregatesFilter<"balance_transac"> | string | null
   type?: Prisma.Enumbalance_transac_typeWithAggregatesFilter<"balance_transac"> | $Enums.balance_transac_type
   user_id?: Prisma.UuidWithAggregatesFilter<"balance_transac"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"balance_transac"> | Date | string
@@ -279,7 +279,7 @@ export type balance_transacScalarWhereWithAggregatesInput = {
 export type balance_transacCreateInput = {
   id: string
   amount: number
-  payment_id?: string | null
+  order_id?: string | null
   type?: $Enums.balance_transac_type
   createdAt?: Date | string
   user: Prisma.userCreateNestedOneWithoutBalance_transacInput
@@ -288,7 +288,7 @@ export type balance_transacCreateInput = {
 export type balance_transacUncheckedCreateInput = {
   id: string
   amount: number
-  payment_id?: string | null
+  order_id?: string | null
   type?: $Enums.balance_transac_type
   user_id: string
   createdAt?: Date | string
@@ -297,7 +297,7 @@ export type balance_transacUncheckedCreateInput = {
 export type balance_transacUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
-  payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.Enumbalance_transac_typeFieldUpdateOperationsInput | $Enums.balance_transac_type
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.userUpdateOneRequiredWithoutBalance_transacNestedInput
@@ -306,7 +306,7 @@ export type balance_transacUpdateInput = {
 export type balance_transacUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
-  payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.Enumbalance_transac_typeFieldUpdateOperationsInput | $Enums.balance_transac_type
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -315,7 +315,7 @@ export type balance_transacUncheckedUpdateInput = {
 export type balance_transacCreateManyInput = {
   id: string
   amount: number
-  payment_id?: string | null
+  order_id?: string | null
   type?: $Enums.balance_transac_type
   user_id: string
   createdAt?: Date | string
@@ -324,7 +324,7 @@ export type balance_transacCreateManyInput = {
 export type balance_transacUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
-  payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.Enumbalance_transac_typeFieldUpdateOperationsInput | $Enums.balance_transac_type
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -332,7 +332,7 @@ export type balance_transacUpdateManyMutationInput = {
 export type balance_transacUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
-  payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.Enumbalance_transac_typeFieldUpdateOperationsInput | $Enums.balance_transac_type
   user_id?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -351,7 +351,7 @@ export type balance_transacOrderByRelationAggregateInput = {
 export type balance_transacCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
-  payment_id?: Prisma.SortOrder
+  order_id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -364,7 +364,7 @@ export type balance_transacAvgOrderByAggregateInput = {
 export type balance_transacMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
-  payment_id?: Prisma.SortOrder
+  order_id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -373,7 +373,7 @@ export type balance_transacMaxOrderByAggregateInput = {
 export type balance_transacMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   amount?: Prisma.SortOrder
-  payment_id?: Prisma.SortOrder
+  order_id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   user_id?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -432,7 +432,7 @@ export type Enumbalance_transac_typeFieldUpdateOperationsInput = {
 export type balance_transacCreateWithoutUserInput = {
   id: string
   amount: number
-  payment_id?: string | null
+  order_id?: string | null
   type?: $Enums.balance_transac_type
   createdAt?: Date | string
 }
@@ -440,7 +440,7 @@ export type balance_transacCreateWithoutUserInput = {
 export type balance_transacUncheckedCreateWithoutUserInput = {
   id: string
   amount: number
-  payment_id?: string | null
+  order_id?: string | null
   type?: $Enums.balance_transac_type
   createdAt?: Date | string
 }
@@ -477,7 +477,7 @@ export type balance_transacScalarWhereInput = {
   NOT?: Prisma.balance_transacScalarWhereInput | Prisma.balance_transacScalarWhereInput[]
   id?: Prisma.UuidFilter<"balance_transac"> | string
   amount?: Prisma.IntFilter<"balance_transac"> | number
-  payment_id?: Prisma.UuidNullableFilter<"balance_transac"> | string | null
+  order_id?: Prisma.UuidNullableFilter<"balance_transac"> | string | null
   type?: Prisma.Enumbalance_transac_typeFilter<"balance_transac"> | $Enums.balance_transac_type
   user_id?: Prisma.UuidFilter<"balance_transac"> | string
   createdAt?: Prisma.DateTimeFilter<"balance_transac"> | Date | string
@@ -486,7 +486,7 @@ export type balance_transacScalarWhereInput = {
 export type balance_transacCreateManyUserInput = {
   id: string
   amount: number
-  payment_id?: string | null
+  order_id?: string | null
   type?: $Enums.balance_transac_type
   createdAt?: Date | string
 }
@@ -494,7 +494,7 @@ export type balance_transacCreateManyUserInput = {
 export type balance_transacUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
-  payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.Enumbalance_transac_typeFieldUpdateOperationsInput | $Enums.balance_transac_type
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -502,7 +502,7 @@ export type balance_transacUpdateWithoutUserInput = {
 export type balance_transacUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
-  payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.Enumbalance_transac_typeFieldUpdateOperationsInput | $Enums.balance_transac_type
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -510,7 +510,7 @@ export type balance_transacUncheckedUpdateWithoutUserInput = {
 export type balance_transacUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.IntFieldUpdateOperationsInput | number
-  payment_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  order_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.Enumbalance_transac_typeFieldUpdateOperationsInput | $Enums.balance_transac_type
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -520,7 +520,7 @@ export type balance_transacUncheckedUpdateManyWithoutUserInput = {
 export type balance_transacSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   amount?: boolean
-  payment_id?: boolean
+  order_id?: boolean
   type?: boolean
   user_id?: boolean
   createdAt?: boolean
@@ -530,7 +530,7 @@ export type balance_transacSelect<ExtArgs extends runtime.Types.Extensions.Inter
 export type balance_transacSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   amount?: boolean
-  payment_id?: boolean
+  order_id?: boolean
   type?: boolean
   user_id?: boolean
   createdAt?: boolean
@@ -540,7 +540,7 @@ export type balance_transacSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
 export type balance_transacSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   amount?: boolean
-  payment_id?: boolean
+  order_id?: boolean
   type?: boolean
   user_id?: boolean
   createdAt?: boolean
@@ -550,13 +550,13 @@ export type balance_transacSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
 export type balance_transacSelectScalar = {
   id?: boolean
   amount?: boolean
-  payment_id?: boolean
+  order_id?: boolean
   type?: boolean
   user_id?: boolean
   createdAt?: boolean
 }
 
-export type balance_transacOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "amount" | "payment_id" | "type" | "user_id" | "createdAt", ExtArgs["result"]["balance_transac"]>
+export type balance_transacOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "amount" | "order_id" | "type" | "user_id" | "createdAt", ExtArgs["result"]["balance_transac"]>
 export type balance_transacInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }
@@ -575,7 +575,7 @@ export type $balance_transacPayload<ExtArgs extends runtime.Types.Extensions.Int
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     amount: number
-    payment_id: string | null
+    order_id: string | null
     type: $Enums.balance_transac_type
     user_id: string
     createdAt: Date
@@ -1005,7 +1005,7 @@ export interface Prisma__balance_transacClient<T, Null = never, ExtArgs extends 
 export interface balance_transacFieldRefs {
   readonly id: Prisma.FieldRef<"balance_transac", 'String'>
   readonly amount: Prisma.FieldRef<"balance_transac", 'Int'>
-  readonly payment_id: Prisma.FieldRef<"balance_transac", 'String'>
+  readonly order_id: Prisma.FieldRef<"balance_transac", 'String'>
   readonly type: Prisma.FieldRef<"balance_transac", 'balance_transac_type'>
   readonly user_id: Prisma.FieldRef<"balance_transac", 'String'>
   readonly createdAt: Prisma.FieldRef<"balance_transac", 'DateTime'>

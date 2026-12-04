@@ -18,12 +18,12 @@ export const instant = false
 export default async function () {
     await connection()
     const session = await auth()
-    const sessionUser = session?.user ?? null
-    if (!sessionUser)
+    const thisUser = session?.user ?? null
+    if (!thisUser)
         await redirectToLogin()
 
     const addresses = await prisma.address.findMany({
-        where: { user_id: sessionUser!.id! },
+        where: { user_id: thisUser!.id! },
         orderBy: [{ default: "desc" }, { updatedAt: "desc" }]
     })
 
@@ -89,7 +89,7 @@ export default async function () {
                                     </Box>
                             ) :
                             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
-                                <Typography sx={{ color: "grey", py: "50px" }}>住所がありません。</Typography>
+                                <Typography sx={{ color: "grey", pt: "50px" }}>住所がありません。</Typography>
                             </Box>}
                     </Box>
                     <Box sx={{ pt: "60px", "&>*": { mx: "auto", display: "block" } }}>

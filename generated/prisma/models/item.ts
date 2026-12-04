@@ -218,7 +218,7 @@ export type ItemGroupByOutputType = {
   conditon_id: number
   category_id: number | null
   user_id: string | null
-  createdAt: Date | null
+  createdAt: Date
   price: number
   status: $Enums.item_status
   _count: ItemCountAggregateOutputType | null
@@ -253,7 +253,7 @@ export type itemWhereInput = {
   conditon_id?: Prisma.IntFilter<"item"> | number
   category_id?: Prisma.IntNullableFilter<"item"> | number | null
   user_id?: Prisma.UuidNullableFilter<"item"> | string | null
-  createdAt?: Prisma.DateTimeNullableFilter<"item"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"item"> | Date | string
   price?: Prisma.IntFilter<"item"> | number
   status?: Prisma.Enumitem_statusFilter<"item"> | $Enums.item_status
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.categoryWhereInput> | null
@@ -261,6 +261,7 @@ export type itemWhereInput = {
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.userWhereInput> | null
   item_img?: Prisma.Item_imgListRelationFilter
   item_like?: Prisma.Item_likeListRelationFilter
+  order?: Prisma.OrderListRelationFilter
 }
 
 export type itemOrderByWithRelationInput = {
@@ -270,7 +271,7 @@ export type itemOrderByWithRelationInput = {
   conditon_id?: Prisma.SortOrder
   category_id?: Prisma.SortOrderInput | Prisma.SortOrder
   user_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
   category?: Prisma.categoryOrderByWithRelationInput
@@ -278,6 +279,7 @@ export type itemOrderByWithRelationInput = {
   user?: Prisma.userOrderByWithRelationInput
   item_img?: Prisma.item_imgOrderByRelationAggregateInput
   item_like?: Prisma.item_likeOrderByRelationAggregateInput
+  order?: Prisma.orderOrderByRelationAggregateInput
 }
 
 export type itemWhereUniqueInput = Prisma.AtLeast<{
@@ -290,7 +292,7 @@ export type itemWhereUniqueInput = Prisma.AtLeast<{
   conditon_id?: Prisma.IntFilter<"item"> | number
   category_id?: Prisma.IntNullableFilter<"item"> | number | null
   user_id?: Prisma.UuidNullableFilter<"item"> | string | null
-  createdAt?: Prisma.DateTimeNullableFilter<"item"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"item"> | Date | string
   price?: Prisma.IntFilter<"item"> | number
   status?: Prisma.Enumitem_statusFilter<"item"> | $Enums.item_status
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.categoryWhereInput> | null
@@ -298,6 +300,7 @@ export type itemWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.userWhereInput> | null
   item_img?: Prisma.Item_imgListRelationFilter
   item_like?: Prisma.Item_likeListRelationFilter
+  order?: Prisma.OrderListRelationFilter
 }, "id">
 
 export type itemOrderByWithAggregationInput = {
@@ -307,7 +310,7 @@ export type itemOrderByWithAggregationInput = {
   conditon_id?: Prisma.SortOrder
   category_id?: Prisma.SortOrderInput | Prisma.SortOrder
   user_id?: Prisma.SortOrderInput | Prisma.SortOrder
-  createdAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
   _count?: Prisma.itemCountOrderByAggregateInput
@@ -327,7 +330,7 @@ export type itemScalarWhereWithAggregatesInput = {
   conditon_id?: Prisma.IntWithAggregatesFilter<"item"> | number
   category_id?: Prisma.IntNullableWithAggregatesFilter<"item"> | number | null
   user_id?: Prisma.UuidNullableWithAggregatesFilter<"item"> | string | null
-  createdAt?: Prisma.DateTimeNullableWithAggregatesFilter<"item"> | Date | string | null
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"item"> | Date | string
   price?: Prisma.IntWithAggregatesFilter<"item"> | number
   status?: Prisma.Enumitem_statusWithAggregatesFilter<"item"> | $Enums.item_status
 }
@@ -336,7 +339,7 @@ export type itemCreateInput = {
   id: string
   name: string
   description?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   category?: Prisma.categoryCreateNestedOneWithoutItemInput
@@ -344,6 +347,7 @@ export type itemCreateInput = {
   user?: Prisma.userCreateNestedOneWithoutItemInput
   item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeCreateNestedManyWithoutItemInput
+  order?: Prisma.orderCreateNestedManyWithoutItemInput
 }
 
 export type itemUncheckedCreateInput = {
@@ -353,18 +357,19 @@ export type itemUncheckedCreateInput = {
   conditon_id?: number
   category_id?: number | null
   user_id?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
+  order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type itemUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   category?: Prisma.categoryUpdateOneWithoutItemNestedInput
@@ -372,6 +377,7 @@ export type itemUpdateInput = {
   user?: Prisma.userUpdateOneWithoutItemNestedInput
   item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUpdateManyWithoutItemNestedInput
 }
 
 export type itemUncheckedUpdateInput = {
@@ -381,11 +387,12 @@ export type itemUncheckedUpdateInput = {
   conditon_id?: Prisma.IntFieldUpdateOperationsInput | number
   category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type itemCreateManyInput = {
@@ -395,7 +402,7 @@ export type itemCreateManyInput = {
   conditon_id?: number
   category_id?: number | null
   user_id?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
 }
@@ -404,7 +411,7 @@ export type itemUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
 }
@@ -416,7 +423,7 @@ export type itemUncheckedUpdateManyInput = {
   conditon_id?: Prisma.IntFieldUpdateOperationsInput | number
   category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
 }
@@ -492,8 +499,8 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
+export type DateTimeFieldUpdateOperationsInput = {
+  set?: Date | string
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -670,17 +677,32 @@ export type itemUncheckedUpdateManyWithoutItem_conditionNestedInput = {
   deleteMany?: Prisma.itemScalarWhereInput | Prisma.itemScalarWhereInput[]
 }
 
+export type itemCreateNestedOneWithoutOrderInput = {
+  create?: Prisma.XOR<Prisma.itemCreateWithoutOrderInput, Prisma.itemUncheckedCreateWithoutOrderInput>
+  connectOrCreate?: Prisma.itemCreateOrConnectWithoutOrderInput
+  connect?: Prisma.itemWhereUniqueInput
+}
+
+export type itemUpdateOneRequiredWithoutOrderNestedInput = {
+  create?: Prisma.XOR<Prisma.itemCreateWithoutOrderInput, Prisma.itemUncheckedCreateWithoutOrderInput>
+  connectOrCreate?: Prisma.itemCreateOrConnectWithoutOrderInput
+  upsert?: Prisma.itemUpsertWithoutOrderInput
+  connect?: Prisma.itemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.itemUpdateToOneWithWhereWithoutOrderInput, Prisma.itemUpdateWithoutOrderInput>, Prisma.itemUncheckedUpdateWithoutOrderInput>
+}
+
 export type itemCreateWithoutCategoryInput = {
   id: string
   name: string
   description?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   user?: Prisma.userCreateNestedOneWithoutItemInput
   item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeCreateNestedManyWithoutItemInput
+  order?: Prisma.orderCreateNestedManyWithoutItemInput
 }
 
 export type itemUncheckedCreateWithoutCategoryInput = {
@@ -689,11 +711,12 @@ export type itemUncheckedCreateWithoutCategoryInput = {
   description?: string | null
   conditon_id?: number
   user_id?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
+  order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type itemCreateOrConnectWithoutCategoryInput = {
@@ -732,7 +755,7 @@ export type itemScalarWhereInput = {
   conditon_id?: Prisma.IntFilter<"item"> | number
   category_id?: Prisma.IntNullableFilter<"item"> | number | null
   user_id?: Prisma.UuidNullableFilter<"item"> | string | null
-  createdAt?: Prisma.DateTimeNullableFilter<"item"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"item"> | Date | string
   price?: Prisma.IntFilter<"item"> | number
   status?: Prisma.Enumitem_statusFilter<"item"> | $Enums.item_status
 }
@@ -741,13 +764,14 @@ export type itemCreateWithoutUserInput = {
   id: string
   name: string
   description?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   category?: Prisma.categoryCreateNestedOneWithoutItemInput
   item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeCreateNestedManyWithoutItemInput
+  order?: Prisma.orderCreateNestedManyWithoutItemInput
 }
 
 export type itemUncheckedCreateWithoutUserInput = {
@@ -756,11 +780,12 @@ export type itemUncheckedCreateWithoutUserInput = {
   description?: string | null
   conditon_id?: number
   category_id?: number | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
+  order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type itemCreateOrConnectWithoutUserInput = {
@@ -793,13 +818,14 @@ export type itemCreateWithoutItem_imgInput = {
   id: string
   name: string
   description?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   category?: Prisma.categoryCreateNestedOneWithoutItemInput
   item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   user?: Prisma.userCreateNestedOneWithoutItemInput
   item_like?: Prisma.item_likeCreateNestedManyWithoutItemInput
+  order?: Prisma.orderCreateNestedManyWithoutItemInput
 }
 
 export type itemUncheckedCreateWithoutItem_imgInput = {
@@ -809,10 +835,11 @@ export type itemUncheckedCreateWithoutItem_imgInput = {
   conditon_id?: number
   category_id?: number | null
   user_id?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
+  order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type itemCreateOrConnectWithoutItem_imgInput = {
@@ -835,13 +862,14 @@ export type itemUpdateWithoutItem_imgInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   category?: Prisma.categoryUpdateOneWithoutItemNestedInput
   item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   user?: Prisma.userUpdateOneWithoutItemNestedInput
   item_like?: Prisma.item_likeUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUpdateManyWithoutItemNestedInput
 }
 
 export type itemUncheckedUpdateWithoutItem_imgInput = {
@@ -851,23 +879,25 @@ export type itemUncheckedUpdateWithoutItem_imgInput = {
   conditon_id?: Prisma.IntFieldUpdateOperationsInput | number
   category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type itemCreateWithoutItem_likeInput = {
   id: string
   name: string
   description?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   category?: Prisma.categoryCreateNestedOneWithoutItemInput
   item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   user?: Prisma.userCreateNestedOneWithoutItemInput
   item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
+  order?: Prisma.orderCreateNestedManyWithoutItemInput
 }
 
 export type itemUncheckedCreateWithoutItem_likeInput = {
@@ -877,10 +907,11 @@ export type itemUncheckedCreateWithoutItem_likeInput = {
   conditon_id?: number
   category_id?: number | null
   user_id?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
+  order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type itemCreateOrConnectWithoutItem_likeInput = {
@@ -903,13 +934,14 @@ export type itemUpdateWithoutItem_likeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   category?: Prisma.categoryUpdateOneWithoutItemNestedInput
   item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   user?: Prisma.userUpdateOneWithoutItemNestedInput
   item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUpdateManyWithoutItemNestedInput
 }
 
 export type itemUncheckedUpdateWithoutItem_likeInput = {
@@ -919,23 +951,25 @@ export type itemUncheckedUpdateWithoutItem_likeInput = {
   conditon_id?: Prisma.IntFieldUpdateOperationsInput | number
   category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type itemCreateWithoutItem_conditionInput = {
   id: string
   name: string
   description?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   category?: Prisma.categoryCreateNestedOneWithoutItemInput
   user?: Prisma.userCreateNestedOneWithoutItemInput
   item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeCreateNestedManyWithoutItemInput
+  order?: Prisma.orderCreateNestedManyWithoutItemInput
 }
 
 export type itemUncheckedCreateWithoutItem_conditionInput = {
@@ -944,11 +978,12 @@ export type itemUncheckedCreateWithoutItem_conditionInput = {
   description?: string | null
   category_id?: number | null
   user_id?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
+  order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
 }
 
 export type itemCreateOrConnectWithoutItem_conditionInput = {
@@ -977,13 +1012,85 @@ export type itemUpdateManyWithWhereWithoutItem_conditionInput = {
   data: Prisma.XOR<Prisma.itemUpdateManyMutationInput, Prisma.itemUncheckedUpdateManyWithoutItem_conditionInput>
 }
 
+export type itemCreateWithoutOrderInput = {
+  id: string
+  name: string
+  description?: string | null
+  createdAt?: Date | string
+  price?: number
+  status?: $Enums.item_status
+  category?: Prisma.categoryCreateNestedOneWithoutItemInput
+  item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
+  user?: Prisma.userCreateNestedOneWithoutItemInput
+  item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
+  item_like?: Prisma.item_likeCreateNestedManyWithoutItemInput
+}
+
+export type itemUncheckedCreateWithoutOrderInput = {
+  id: string
+  name: string
+  description?: string | null
+  conditon_id?: number
+  category_id?: number | null
+  user_id?: string | null
+  createdAt?: Date | string
+  price?: number
+  status?: $Enums.item_status
+  item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
+  item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
+}
+
+export type itemCreateOrConnectWithoutOrderInput = {
+  where: Prisma.itemWhereUniqueInput
+  create: Prisma.XOR<Prisma.itemCreateWithoutOrderInput, Prisma.itemUncheckedCreateWithoutOrderInput>
+}
+
+export type itemUpsertWithoutOrderInput = {
+  update: Prisma.XOR<Prisma.itemUpdateWithoutOrderInput, Prisma.itemUncheckedUpdateWithoutOrderInput>
+  create: Prisma.XOR<Prisma.itemCreateWithoutOrderInput, Prisma.itemUncheckedCreateWithoutOrderInput>
+  where?: Prisma.itemWhereInput
+}
+
+export type itemUpdateToOneWithWhereWithoutOrderInput = {
+  where?: Prisma.itemWhereInput
+  data: Prisma.XOR<Prisma.itemUpdateWithoutOrderInput, Prisma.itemUncheckedUpdateWithoutOrderInput>
+}
+
+export type itemUpdateWithoutOrderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  category?: Prisma.categoryUpdateOneWithoutItemNestedInput
+  item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
+  user?: Prisma.userUpdateOneWithoutItemNestedInput
+  item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
+  item_like?: Prisma.item_likeUpdateManyWithoutItemNestedInput
+}
+
+export type itemUncheckedUpdateWithoutOrderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  conditon_id?: Prisma.IntFieldUpdateOperationsInput | number
+  category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
+  item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
+}
+
 export type itemCreateManyCategoryInput = {
   id: string
   name: string
   description?: string | null
   conditon_id?: number
   user_id?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
 }
@@ -992,13 +1099,14 @@ export type itemUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   user?: Prisma.userUpdateOneWithoutItemNestedInput
   item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUpdateManyWithoutItemNestedInput
 }
 
 export type itemUncheckedUpdateWithoutCategoryInput = {
@@ -1007,11 +1115,12 @@ export type itemUncheckedUpdateWithoutCategoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditon_id?: Prisma.IntFieldUpdateOperationsInput | number
   user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type itemUncheckedUpdateManyWithoutCategoryInput = {
@@ -1020,7 +1129,7 @@ export type itemUncheckedUpdateManyWithoutCategoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditon_id?: Prisma.IntFieldUpdateOperationsInput | number
   user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
 }
@@ -1031,7 +1140,7 @@ export type itemCreateManyUserInput = {
   description?: string | null
   conditon_id?: number
   category_id?: number | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
 }
@@ -1040,13 +1149,14 @@ export type itemUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   category?: Prisma.categoryUpdateOneWithoutItemNestedInput
   item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUpdateManyWithoutItemNestedInput
 }
 
 export type itemUncheckedUpdateWithoutUserInput = {
@@ -1055,11 +1165,12 @@ export type itemUncheckedUpdateWithoutUserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditon_id?: Prisma.IntFieldUpdateOperationsInput | number
   category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type itemUncheckedUpdateManyWithoutUserInput = {
@@ -1068,7 +1179,7 @@ export type itemUncheckedUpdateManyWithoutUserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   conditon_id?: Prisma.IntFieldUpdateOperationsInput | number
   category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
 }
@@ -1079,7 +1190,7 @@ export type itemCreateManyItem_conditionInput = {
   description?: string | null
   category_id?: number | null
   user_id?: string | null
-  createdAt?: Date | string | null
+  createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
 }
@@ -1088,13 +1199,14 @@ export type itemUpdateWithoutItem_conditionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   category?: Prisma.categoryUpdateOneWithoutItemNestedInput
   user?: Prisma.userUpdateOneWithoutItemNestedInput
   item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUpdateManyWithoutItemNestedInput
 }
 
 export type itemUncheckedUpdateWithoutItem_conditionInput = {
@@ -1103,11 +1215,12 @@ export type itemUncheckedUpdateWithoutItem_conditionInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
+  order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
 }
 
 export type itemUncheckedUpdateManyWithoutItem_conditionInput = {
@@ -1116,7 +1229,7 @@ export type itemUncheckedUpdateManyWithoutItem_conditionInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category_id?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
 }
@@ -1129,11 +1242,13 @@ export type itemUncheckedUpdateManyWithoutItem_conditionInput = {
 export type ItemCountOutputType = {
   item_img: number
   item_like: number
+  order: number
 }
 
 export type ItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   item_img?: boolean | ItemCountOutputTypeCountItem_imgArgs
   item_like?: boolean | ItemCountOutputTypeCountItem_likeArgs
+  order?: boolean | ItemCountOutputTypeCountOrderArgs
 }
 
 /**
@@ -1160,6 +1275,13 @@ export type ItemCountOutputTypeCountItem_likeArgs<ExtArgs extends runtime.Types.
   where?: Prisma.item_likeWhereInput
 }
 
+/**
+ * ItemCountOutputType without action
+ */
+export type ItemCountOutputTypeCountOrderArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.orderWhereInput
+}
+
 
 export type itemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1176,6 +1298,7 @@ export type itemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   user?: boolean | Prisma.item$userArgs<ExtArgs>
   item_img?: boolean | Prisma.item$item_imgArgs<ExtArgs>
   item_like?: boolean | Prisma.item$item_likeArgs<ExtArgs>
+  order?: boolean | Prisma.item$orderArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
@@ -1228,6 +1351,7 @@ export type itemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   user?: boolean | Prisma.item$userArgs<ExtArgs>
   item_img?: boolean | Prisma.item$item_imgArgs<ExtArgs>
   item_like?: boolean | Prisma.item$item_likeArgs<ExtArgs>
+  order?: boolean | Prisma.item$orderArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type itemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1249,6 +1373,7 @@ export type $itemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     user: Prisma.$userPayload<ExtArgs> | null
     item_img: Prisma.$item_imgPayload<ExtArgs>[]
     item_like: Prisma.$item_likePayload<ExtArgs>[]
+    order: Prisma.$orderPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1257,7 +1382,7 @@ export type $itemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     conditon_id: number
     category_id: number | null
     user_id: string | null
-    createdAt: Date | null
+    createdAt: Date
     price: number
     status: $Enums.item_status
   }, ExtArgs["result"]["item"]>
@@ -1659,6 +1784,7 @@ export interface Prisma__itemClient<T, Null = never, ExtArgs extends runtime.Typ
   user<T extends Prisma.item$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.item$userArgs<ExtArgs>>): Prisma.Prisma__userClient<runtime.Types.Result.GetResult<Prisma.$userPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   item_img<T extends Prisma.item$item_imgArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.item$item_imgArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$item_imgPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   item_like<T extends Prisma.item$item_likeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.item$item_likeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$item_likePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  order<T extends Prisma.item$orderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.item$orderArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$orderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2181,6 +2307,30 @@ export type item$item_likeArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.Item_likeScalarFieldEnum | Prisma.Item_likeScalarFieldEnum[]
+}
+
+/**
+ * item.order
+ */
+export type item$orderArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the order
+   */
+  select?: Prisma.orderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the order
+   */
+  omit?: Prisma.orderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.orderInclude<ExtArgs> | null
+  where?: Prisma.orderWhereInput
+  orderBy?: Prisma.orderOrderByWithRelationInput | Prisma.orderOrderByWithRelationInput[]
+  cursor?: Prisma.orderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
 }
 
 /**

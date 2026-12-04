@@ -405,7 +405,8 @@ export const ModelName = {
   item_condition: 'item_condition',
   balance_transac: 'balance_transac',
   follow: 'follow',
-  address: 'address'
+  address: 'address',
+  order: 'order'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "item" | "category" | "user" | "item_img" | "item_like" | "item_condition" | "balance_transac" | "follow" | "address"
+    modelProps: "item" | "category" | "user" | "item_img" | "item_like" | "item_condition" | "balance_transac" | "follow" | "address" | "order"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1091,6 +1092,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    order: {
+      payload: Prisma.$orderPayload<ExtArgs>
+      fields: Prisma.orderFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.orderFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$orderPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.orderFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$orderPayload>
+        }
+        findFirst: {
+          args: Prisma.orderFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$orderPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.orderFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$orderPayload>
+        }
+        findMany: {
+          args: Prisma.orderFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$orderPayload>[]
+        }
+        create: {
+          args: Prisma.orderCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$orderPayload>
+        }
+        createMany: {
+          args: Prisma.orderCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.orderCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$orderPayload>[]
+        }
+        delete: {
+          args: Prisma.orderDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$orderPayload>
+        }
+        update: {
+          args: Prisma.orderUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$orderPayload>
+        }
+        deleteMany: {
+          args: Prisma.orderDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.orderUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.orderUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$orderPayload>[]
+        }
+        upsert: {
+          args: Prisma.orderUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$orderPayload>
+        }
+        aggregate: {
+          args: Prisma.OrderAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOrder>
+        }
+        groupBy: {
+          args: Prisma.orderGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrderGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.orderCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrderCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1198,7 +1273,7 @@ export type Item_conditionScalarFieldEnum = (typeof Item_conditionScalarFieldEnu
 export const Balance_transacScalarFieldEnum = {
   id: 'id',
   amount: 'amount',
-  payment_id: 'payment_id',
+  order_id: 'order_id',
   type: 'type',
   user_id: 'user_id',
   createdAt: 'createdAt'
@@ -1232,6 +1307,29 @@ export const AddressScalarFieldEnum = {
 } as const
 
 export type AddressScalarFieldEnum = (typeof AddressScalarFieldEnum)[keyof typeof AddressScalarFieldEnum]
+
+
+export const OrderScalarFieldEnum = {
+  id: 'id',
+  item_id: 'item_id',
+  item_name: 'item_name',
+  total: 'total',
+  user_id: 'user_id',
+  balance_pay_amount: 'balance_pay_amount',
+  extern_pay_amount: 'extern_pay_amount',
+  address_postal: 'address_postal',
+  last_name: 'last_name',
+  first_name: 'first_name',
+  phone: 'phone',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3',
+  status: 'status',
+  delivery_status: 'delivery_status',
+  tracking_number: 'tracking_number'
+} as const
+
+export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1338,6 +1436,34 @@ export type ListEnumbalance_transac_typeFieldRefInput<$PrismaModel> = FieldRefIn
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'order_status'
+ */
+export type Enumorder_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'order_status'>
+    
+
+
+/**
+ * Reference to a field of type 'order_status[]'
+ */
+export type ListEnumorder_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'order_status[]'>
+    
+
+
+/**
+ * Reference to a field of type 'order_delivery_status'
+ */
+export type Enumorder_delivery_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'order_delivery_status'>
+    
+
+
+/**
+ * Reference to a field of type 'order_delivery_status[]'
+ */
+export type ListEnumorder_delivery_statusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'order_delivery_status[]'>
     
 
 
@@ -1514,6 +1640,7 @@ export type GlobalOmitConfig = {
   balance_transac?: Prisma.balance_transacOmit
   follow?: Prisma.followOmit
   address?: Prisma.addressOmit
+  order?: Prisma.orderOmit
 }
 
 /* Types for Logging */

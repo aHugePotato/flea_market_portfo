@@ -8,15 +8,10 @@ import NLink from "@/components/NLink"
 import { blue, lightBlue } from "@mui/material/colors";
 import LinkIcon from '@mui/icons-material/Link';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import type { Metadata } from "next";
 import redirectToLogin from "@/lib/redirectToLogin";
 import pathToNameObj from "./pathToNameObj";
 
 export const instant = false
-export const metadata: Metadata = {
-    title: "マイページ",
-    description: "マイページ",
-}
 
 export default async function () {
     await connection()

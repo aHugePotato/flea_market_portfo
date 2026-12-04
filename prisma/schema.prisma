@@ -14,7 +14,7 @@ model item {
   conditon_id    Int            @default(0)
   category_id    Int?
   user_id        String?        @db.Uuid
-  createdAt      DateTime?      @default(now()) @db.Timestamp(6)
+  createdAt      DateTime       @default(now()) @db.Timestamp(6)
   price          Int            @default(0)
   status         item_status    @default(listed)
   category       category?      @relation(fields: [category_id], references: [id], onDelete: Restrict, map: "fk_item_category")
@@ -22,6 +22,7 @@ model item {
   user           user?          @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_item_user")
   item_img       item_img[]
   item_like      item_like[]
+  order          order[]
 }
 
 model category {
@@ -47,6 +48,7 @@ model user {
   follow_follow_followingTouser follow[]          @relation("follow_followingTouser")
   item                          item[]
   item_like                     item_like[]
+  order                         order[]
 }
 
 model item_img {
@@ -75,13 +77,13 @@ model item_condition {
 }
 
 model balance_transac {
-  id         String               @id @db.Uuid
-  amount     Int
-  payment_id String?              @db.Uuid
-  type       balance_transac_type @default(buy)
-  user_id    String               @db.Uuid
-  createdAt  DateTime             @default(now()) @db.Timestamp(6)
-  user       user                 @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_balance_transc_user")
+  id        String               @id @db.Uuid
+  amount    Int
+  order_id  String?              @db.Uuid
+  type      balance_transac_type @default(buy)
+  user_id   String               @db.Uuid
+  createdAt DateTime             @default(now()) @db.Timestamp(6)
+  user      user                 @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_balance_transc_user")
 }
 
 model follow {
@@ -110,6 +112,28 @@ model address {
   user         user     @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_address_user")
 }
 
+model order {
+  id                 String                @id @db.Uuid
+  item_id            String                @db.Uuid
+  item_name          String                @db.VarChar(256)
+  total              Int
+  user_id            String                @db.Uuid
+  balance_pay_amount Int
+  extern_pay_amount  Int
+  address_postal     Int
+  last_name          String                @db.VarChar(32)
+  first_name         String                @db.VarChar(32)
+  phone              String                @db.VarChar(11)
+  address1           String                @db.VarChar(64)
+  address2           String                @db.VarChar(64)
+  address3           String                @db.VarChar(64)
+  status             order_status          @default(pending)
+  delivery_status    order_delivery_status @default(not_sent)
+  tracking_number    String?               @db.VarChar(35)
+  item               item                  @relation(fields: [item_id], references: [id], onDelete: NoAction, map: "fk_order_item")
+  user               user                  @relation(fields: [user_id], references: [id], onDelete: NoAction, map: "fk_order_user")
+}
+
 enum balance_transac_type {
   buy
   topup
@@ -120,4 +144,22 @@ enum item_status {
   listed
   unlisted
   sold
+}
+
+enum order_delivery_status {
+  not_sent
+  sent
+  delivered
+}
+
+enum order_rating_type {
+  good
+  bad
+}
+
+enum order_status {
+  pending
+  paid
+  completed
+  refunded
 }

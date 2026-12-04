@@ -59,7 +59,8 @@ export const ModelName = {
   item_condition: 'item_condition',
   balance_transac: 'balance_transac',
   follow: 'follow',
-  address: 'address'
+  address: 'address',
+  order: 'order'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -146,7 +147,7 @@ export type Item_conditionScalarFieldEnum = (typeof Item_conditionScalarFieldEnu
 export const Balance_transacScalarFieldEnum = {
   id: 'id',
   amount: 'amount',
-  payment_id: 'payment_id',
+  order_id: 'order_id',
   type: 'type',
   user_id: 'user_id',
   createdAt: 'createdAt'
@@ -180,6 +181,29 @@ export const AddressScalarFieldEnum = {
 } as const
 
 export type AddressScalarFieldEnum = (typeof AddressScalarFieldEnum)[keyof typeof AddressScalarFieldEnum]
+
+
+export const OrderScalarFieldEnum = {
+  id: 'id',
+  item_id: 'item_id',
+  item_name: 'item_name',
+  total: 'total',
+  user_id: 'user_id',
+  balance_pay_amount: 'balance_pay_amount',
+  extern_pay_amount: 'extern_pay_amount',
+  address_postal: 'address_postal',
+  last_name: 'last_name',
+  first_name: 'first_name',
+  phone: 'phone',
+  address1: 'address1',
+  address2: 'address2',
+  address3: 'address3',
+  status: 'status',
+  delivery_status: 'delivery_status',
+  tracking_number: 'tracking_number'
+} as const
+
+export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
 
 
 export const SortOrder = {

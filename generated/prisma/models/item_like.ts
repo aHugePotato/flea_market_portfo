@@ -387,10 +387,6 @@ export type item_likeUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.item_likeScalarWhereInput | Prisma.item_likeScalarWhereInput[]
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
-}
-
 export type item_likeCreateWithoutItemInput = {
   id: string
   createdAt?: Date | string

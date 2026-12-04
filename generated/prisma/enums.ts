@@ -25,3 +25,30 @@ export const item_status = {
 } as const
 
 export type item_status = (typeof item_status)[keyof typeof item_status]
+
+
+export const order_delivery_status = {
+  not_sent: 'not_sent',
+  sent: 'sent',
+  delivered: 'delivered'
+} as const
+
+export type order_delivery_status = (typeof order_delivery_status)[keyof typeof order_delivery_status]
+
+
+export const order_rating_type = {
+  good: 'good',
+  bad: 'bad'
+} as const
+
+export type order_rating_type = (typeof order_rating_type)[keyof typeof order_rating_type]
+
+
+export const order_status = {
+  pending: 'pending',
+  paid: 'paid',
+  completed: 'completed',
+  refunded: 'refunded'
+} as const
+
+export type order_status = (typeof order_status)[keyof typeof order_status]

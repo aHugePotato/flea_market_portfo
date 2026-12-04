@@ -86,3 +86,8 @@ export type follow = Prisma.followModel
  * 
  */
 export type address = Prisma.addressModel
+/**
+ * Model order
+ * 
+ */
+export type order = Prisma.orderModel

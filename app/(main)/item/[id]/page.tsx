@@ -19,6 +19,7 @@ import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import StarBorderRoundedIcon from '@mui/icons-material/StarBorderRounded';
 import type { Metadata } from "next";
 import { areaHoverGray } from "@/theme";
+import { item_status } from "@/generated/prisma/enums";
 
 export const instant = false
 export const metadata: Metadata = {
@@ -31,6 +32,9 @@ export default async function ({
 }: {
     params: Promise<{ id: string }>
 }) {
+    await connection()
+    const session = await auth()
+    const thisUser = session?.user ?? null
     const paramsSchema = z.object({ id: z.uuid() })
     const awaitedParams = await params
     if (!paramsSchema.validate(awaitedParams))
@@ -55,11 +59,9 @@ export default async function ({
             }
         }
     })
-    if (!thisItem)
+    if (!thisItem || (thisItem.status == item_status.unlisted && thisItem.user_id !== thisUser?.id))
         notFound()
-    await connection()
-    const session = await auth()
-    const thisUser = session?.user ?? null
+
     let userLikeId: string | undefined
     if (thisUser?.id) {
         let userLike = await prisma.item_like.findUnique({
@@ -117,7 +119,9 @@ export default async function ({
                     <Typography variant="h4" component="p" sx={{ mt: "40px", color: "priceRed.main" }} >￥{thisItem.price}
                         <span style={{ color: "gray", fontSize: "0.5em" }}>&nbsp;税込</span>
                     </Typography>
-                    <Button variant="contained" disableElevation sx={{ mt: "20px", width: "100%" }}>購入する</Button>
+                    <NLink href={`/item/${thisItem.id}/buy`} style={{ pointerEvents: thisUser?.id === thisItem.user_id ? "none" : "auto" }}>
+                        <Button disabled={thisUser?.id === thisItem.user_id} variant="contained" disableElevation sx={{ mt: "20px", width: "100%" }}>購入する</Button>
+                    </NLink>
                     <NLink href={`/user/${thisItem.user!.id}`}
                         aria-label={`${thisItem.user!.name}のプロフィール`}>
                         <Box sx={{

@@ -8,17 +8,17 @@ import { alpha } from "@mui/material/styles"
 import { useRouter } from "next/navigation"
 
 type ConfirmScreenProps = {
-    addressName: string
-    addressId: string
+    name: string
+    id: string
     deleteAction: (formData: FormData) => void | Promise<void>
-    cancelUrl?: string
+    cancelUrl: string
 }
 
 export default function ConfirmScreen({
-    addressName,
-    addressId,
+    name,
+    id,
     deleteAction,
-    cancelUrl = "/mypage/address",
+    cancelUrl
 }: ConfirmScreenProps) {
     const router = useRouter()
 
@@ -33,10 +33,10 @@ export default function ConfirmScreen({
                     mt: "30px", textAlign: "center",
                     "&::before": { content: "''", width: "0.5em", display: "inline-block" },
                 }}>
-                    {`${addressName}を削除しますか。`}
+                    {`${name}を削除しますか。`}
                 </Typography>
                 <Box component="form" action={deleteAction}>
-                    <input type="hidden" name="id" value={addressId} />
+                    <input type="hidden" name="id" value={id} />
                     <Button
                         type="submit"
                         variant="contained"

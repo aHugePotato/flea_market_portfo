@@ -14,8 +14,14 @@ import Button from "@mui/material/Button";
 import { grey, red } from "@mui/material/colors";
 import userFollowAction from "@/lib/userFollowAction";
 import FolUnfolButton from "./FolUnfolButton";
+import type { Metadata } from "next";
 
 export const instant = false
+
+export const metadata: Metadata = {
+    title: "ユーザー",
+    description: "ユーザーページ",
+}
 
 export default async function ({
   searchParams,

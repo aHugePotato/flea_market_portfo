@@ -9,6 +9,7 @@ import Typography from "@mui/material/Typography";
 import ItemCard from "@/components/ItemCard";
 import Pagination from "@/components/Pagination";
 import redirectToLogin from "@/lib/redirectToLogin";
+import { item_status } from "@/generated/prisma/enums";
 
 export const instant = false
 
@@ -50,7 +51,8 @@ export default async function ({
             },
         },
         where: {
-            user_id: thisUser!.id
+            user_id: thisUser!.id,
+            item: { status: item_status.listed }
         }
     })
     const likeItems = likes.map(a => a.item)

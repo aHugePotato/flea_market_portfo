@@ -7,6 +7,7 @@ import Typography from "@mui/material/Typography";
 import ItemCardWithFav from "@/components/ItemCardWithFav";
 import { connection } from "next/server";
 import { auth } from "@/auth";
+import { item_status } from "@/generated/prisma/enums";
 
 export const instant = false
 
@@ -18,7 +19,7 @@ export default async function Home({
   const awaitedSearchParams = await searchParams
   const curPage: number = Number(awaitedSearchParams.page || 1)
   let pageCount = await prisma.item.count()
-  pageCount = Math.ceil( pageCount / 24 )
+  pageCount = Math.ceil(pageCount / 24)
   await connection()
   const session = await auth()
   const thisUser = session?.user ?? null
@@ -27,6 +28,7 @@ export default async function Home({
     skip: number,
     take: number,
     orderBy: { createdAt: "desc" | "asc" },
+    where: { status: item_status },
     select: {
       id: boolean,
       name: boolean,
@@ -41,6 +43,7 @@ export default async function Home({
     skip: (curPage - 1) * 24,
     take: 24,
     orderBy: { createdAt: "desc" },
+    where: { status: item_status.listed },
     select: {
       id: true,
       name: true,

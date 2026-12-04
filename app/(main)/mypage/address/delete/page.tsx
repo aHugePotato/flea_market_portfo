@@ -11,9 +11,10 @@ export default async function ({
     const awaitedSearchParams = await searchParams
     return (
         <ConfirmScreen
-            addressName={String(awaitedSearchParams.address_name ?? "")}
-            addressId={String(awaitedSearchParams.address_id ?? "")}
+            name={String(awaitedSearchParams.address_name ?? "")}
+            id={String(awaitedSearchParams.address_id ?? "")}
             deleteAction={deleteAction}
+            cancelUrl="/mypage/address"
         />
     )
 }

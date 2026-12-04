@@ -18,15 +18,24 @@ import { dateToDateString } from "@/utils/helpers";
 import { item_status } from "@/generated/prisma/enums";
 
 export const instant = false
-export default async function () {
+export default async function ({
+    searchParams,
+}: {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}) {
+    const awaitedSearchParams = await searchParams
     await connection()
     const session = await auth()
     const sessionUser = session?.user ?? null
     if (!sessionUser)
         await redirectToLogin()
+    const curPage: number = Number(awaitedSearchParams.page || 1)
+    const itemCount = await prisma.item.count({ where: { user_id: sessionUser!.id } })
+    const pageCount = Math.ceil(itemCount / 10)
 
     const items = await prisma.item.findMany({
         where: { user_id: sessionUser!.id! },
+        skip: (curPage - 1) * 10, take: 10,
         orderBy: { createdAt: "desc" },
         include: { item_img: { take: 1 } }
     })
@@ -48,13 +57,13 @@ export default async function () {
                             items.map(
                                 (a) =>
                                     <Box component="li" key={a.id} sx={{
-                                        border: "1px solid", borderColor: "borderGray.dark", borderRadius: "8px", overflow: "hidden",
+                                        border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px", overflow: "hidden",
                                     }}>
                                         <Box sx={{
-                                            borderBottom: "1px solid", borderColor: "borderGray.main",
+                                           borderColor: "borderGray.main",
                                             px: "10px", py: "5px", display: "flex", justifyContent: "space-between",
                                         }}>
-                                            <Typography component="h2" sx={{ fontWeight: "600", fontSize: "0.9em" }}>#{a.id}</Typography>
+                                            <Typography component="h2" sx={{ fontSize: "0.9em" }}>#{a.id}</Typography>
                                         </Box>
                                         <Box sx={{
                                             display: "grid", gridTemplateAreas: { xs: "'a' 'b'", md: "'a b'" },
@@ -62,7 +71,6 @@ export default async function () {
                                             px: "12px", py: "8px",
                                         }}>
                                             <Box sx={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "10px", pb: "10px" }}>
-                                                <Box>
                                                     <Box sx={{ position: "relative", borderRadius: "4px", overflow: "hidden", width: "100px", height: "100px" }}>
                                                         <Image
                                                             src={a.item_img.length ? process.env.R2_URL + a.item_img[0].object_id : "/img/no_image.jpg"}
@@ -70,7 +78,6 @@ export default async function () {
                                                             sizes="100px">
                                                         </Image>
                                                     </Box>
-                                                </Box>
                                                 <Box sx={{}}>
                                                     <Typography>{a.name}</Typography>
                                                     <StatusChip label={itemStatusConfig[a.status].text}
@@ -99,15 +106,17 @@ export default async function () {
                                                     fontWeight: "normal"
                                                 }
                                             }}>
-                                                <Box>
-                                                    <PrimaryCardButton type="submit">出品開始</PrimaryCardButton>
-                                                </Box>
-                                                {a.status != item_status.sold && <NLink href={`/item/${a.id}`} style={{ display: "block" }}>
+                                                {(a.status === item_status.listed || a.status === item_status.unlisted) &&
+                                                    <Form action="published/list">
+                                                        <input type="hidden" name="item_id" value={a.id} />
+                                                        <input type="hidden" name="action" value={a.status === item_status.unlisted ? "list" : "unlist"} />
+                                                        <PrimaryCardButton type="submit">{a.status === item_status.listed ? "出品停止" : "出品開始"}</PrimaryCardButton>
+                                                    </Form>}
+                                                <NLink href={`/item/${a.id}`} style={{ display: "block" }}>
                                                     <OutlinedGrayCardButton type="submit">商品ページ</OutlinedGrayCardButton>
-                                                </NLink>}
-                                                <Form action="address/delete">
-                                                    <input type="hidden" />
-                                                    <input type="hidden" />
+                                                </NLink>
+                                                <Form action="published/delete">
+                                                    <input type="hidden" name="item_id" value={a.id} />
                                                     <OutlinedDangerRedCardButton type="submit">削除</OutlinedDangerRedCardButton>
                                                 </Form>
                                             </Box>
@@ -115,10 +124,14 @@ export default async function () {
                                     </Box>
                             ) :
                             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", }}>
-                                <Typography sx={{ color: "grey", py: "50px" }}>出品がありません。</Typography>
+                                <Typography sx={{ color: "grey", pt: "50px" }}>出品がありません。</Typography>
                             </Box>}
                     </Box>
-                    <Box sx={{ pt: "60px", pb: "75px" }}>
+                    <Box sx={{ pt: "30px", display: "flex", justifyContent: "center" }}>
+                        <Pagination sx={{ display: pageCount > 1 ? null : "none" }}
+                            color="primary" count={pageCount} page={curPage} basePath={"/mypage/published"} />
+                    </Box>
+                    <Box sx={{ pt: "40px", pb: "75px" }}>
                         <NLink href="publish/add">
                             <Button variant="contained" disableElevation
                                 sx={{ height: "2.5em", minWidth: "150px", mx: "auto", display: "flex" }}>出品する</Button>
