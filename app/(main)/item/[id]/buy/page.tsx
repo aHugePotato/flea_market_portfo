@@ -33,9 +33,12 @@ export default async function ({
     })
 
     return (
-        <Box sx={{ display: "flex", justifyContent: "center", alignContent: "center", p: "50px", px: { xs: "25px", md: "50px" } }}>
+        <Box sx={{
+            display: "flex", justifyContent: "center", alignContent: "center", minWidth: 0,
+            p: "50px", px: { xs: "25px", md: "50px" }
+        }}>
             <Box sx={{ "& > *": { display: "block", }, width: "100%", maxWidth: "750px", }}>
-                <Form thisItem={thisItem} imgUrlBase={process.env.R2_URL!} addresses={addresses}/>
+                <Form thisItem={thisItem} imgUrlBase={process.env.R2_URL!} addresses={addresses} />
             </Box>
         </Box>
     )
