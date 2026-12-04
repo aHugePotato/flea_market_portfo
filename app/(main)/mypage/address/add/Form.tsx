@@ -13,7 +13,7 @@ import Radio from "@mui/material/Radio";
 import Typography from "@mui/material/Typography";
 import RadioGroup from "@mui/material/RadioGroup";
 import action from "./action";
-import { OutlinedGrayButton } from "@/components/CustomMuiComponents";
+import { GreySelect, OutlinedGrayButton } from "@/components/CustomMuiComponents";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import prefectures from "@/lib/prefectures";
@@ -115,17 +115,11 @@ export default function () {
             <Box >
                 <Typography component="label">都道府県</Typography>
                 <FormControl fullWidth sx={{ mt: "5px" }}>
-                    <Select MenuProps={{
-                        sx: {
-                            maxHeight: "300px",
-                            "& .MuiMenuItem-root": { backgroundColor: "white" },
-                            "& .MuiMenuItem-root.Mui-selected,& .MuiMenuItem-root.Mui-selected:hover": { backgroundColor: "#F0F0F0" },
-                        }
-                    }}
+                    <GreySelect
                         value={address1} name="address1" onChange={e => setAddress1(e.target.value)}
                     >
                         {prefectures.map(a => <MenuItem key={a} value={a}>{a}</MenuItem>)}
-                    </Select>
+                    </GreySelect>
                 </FormControl>
             </Box>
             <Box>

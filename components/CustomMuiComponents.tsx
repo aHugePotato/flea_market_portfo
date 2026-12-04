@@ -2,12 +2,33 @@
 import theme from "@/theme";
 import Button, { ButtonProps } from "@mui/material/Button";
 import Chip, { ChipProps } from "@mui/material/Chip";
+import FormControl, { FormControlProps } from "@mui/material/FormControl";
 import IconButton from "@mui/material/IconButton";
+import Select, { SelectProps } from "@mui/material/Select";
 import { alpha, styled } from "@mui/material/styles";
 
 export const CustomIconButton = styled(IconButton)((theme) => ({
     borderRadius: "0.4em",
 })) as typeof IconButton
+
+export const FocusGreyFormControl = styled(FormControl)<FormControlProps>(({ theme }) => ({
+    "& .MuiInputBase-root.Mui-focused .MuiOutlinedInput-notchedOutline, & .MuiInputBase-root:hover .MuiOutlinedInput-notchedOutline": {
+        border: "1px solid",
+        borderColor: theme.palette.borderGray.main,
+    },
+}));
+
+export function GreySelect<Value = unknown>(props: SelectProps<Value>) {
+    return <Select<Value> {...props} MenuProps={{
+        ...props.MenuProps,
+        sx: {
+            maxHeight: "300px",
+            "& .MuiMenuItem-root": { backgroundColor: "white", },
+            "& .MuiMenuItem-root.Mui-selected,& .MuiMenuItem-root.Mui-selected:hover": { backgroundColor: "#F0F0F0" },
+            ...props.MenuProps?.sx
+        }
+    }} />
+}
 
 export const OutlinedGrayButton = styled(Button)<ButtonProps>(({ theme }) => ({
     color: "black",
@@ -29,7 +50,7 @@ export const OutlinedDangerRedCardButton = styled(Button)<ButtonProps>(({ theme 
     "&:hover": { backgroundColor: alpha(theme.palette.dangerRed.main, 0.08) }
 }))
 
-export const PrimaryCardButton = function (props: ButtonProps) {
+export function PrimaryCardButton(props: ButtonProps) {
     return <Button variant="contained" {...props} disableElevation
         sx={{ borderRadius: "1000px", height: "2.25em", ...(props.sx) }}></Button>
 }

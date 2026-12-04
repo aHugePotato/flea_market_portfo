@@ -17,8 +17,8 @@ export default async function () {
     return (
         <Box sx={{ display: "flex", justifyContent: "center", alignContent: "center", p: "50px", px: { xs: "25px", md: "50px" } }}>
             <Box sx={{ "& > *": { display: "block", }, width: "100%", maxWidth: "450px", }}>
-                <Typography component="h1" variant="h5" sx={{ textAlign: "center", }}>新しい住所を登録</Typography>
-                <Form/>
+                <Typography component="h1" variant="h5" sx={{ fontWeight: "500", textAlign: "center", }}>新しい住所を登録</Typography>
+                <Form />
             </Box>
         </Box>
     )
