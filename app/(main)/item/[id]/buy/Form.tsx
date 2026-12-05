@@ -46,7 +46,7 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
     return (
         <Box component="form" action={dispatchAction} sx={{}}>
             {errState && <Paper variant="outlined" sx={{ p: "5px", fontSize: "0.8em", color: red[900], backgroundColor: "#ffdbdb", mb: "15px" }}>
-                {`不明なエラーが発生しました。`}
+                {errState.message}
             </Paper>}
             <Box sx={{
                 border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px", overflow: "hidden",
