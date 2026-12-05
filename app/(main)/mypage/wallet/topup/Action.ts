@@ -7,6 +7,7 @@ import prisma from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { Prisma } from "@/generated/prisma/client"
+import { headers } from "next/headers"
 
 export default async function (formData: FormData) {
     let _amount = formData.get("amount") as string, payment_method = formData.get("payment_method") as string
@@ -40,5 +41,7 @@ export default async function (formData: FormData) {
     );
 
     revalidatePath("/mypage", "layout")
-    redirect(`/mypage/wallet/topup/success?amount=${amount}`)
+    const referer = (await headers()).get("referer")
+    const callbackUrl = referer ? (new URLSearchParams((new URL(referer).searchParams))).get("callback") : null
+    redirect(`/mypage/wallet/topup/success?amount=${amount}${callbackUrl ? "&callback=" + encodeURIComponent(callbackUrl) : ""}`)
 }

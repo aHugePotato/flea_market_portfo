@@ -24,6 +24,7 @@ import type { Metadata } from "next";
 import { address, item } from "@/generated/prisma/client";
 import { itemQueryResultType } from "./getItem";
 import FormControl from "@mui/material/FormControl";
+import NLink from "@/components/NLink"
 
 export const metadata: Metadata = {
     title: "購入",
@@ -60,7 +61,7 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                         </Image>
                     </Box>
                     <Box>
-                        <Typography sx={{ fontSize: { md: "1.1em" }, fontWeight:"600"}}>{thisItem.name}</Typography>
+                        <Typography sx={{ fontSize: { md: "1.1em" }, fontWeight: "600" }}>{thisItem.name}</Typography>
                         <Typography sx={{ color: "priceRed.main", mt: "5px", fontSize: "1.2em" }}>￥{thisItem.price}</Typography>
                         <Typography sx={{ pl: "0.2em", fontSize: "0.9em" }}>送料無料</Typography>
                     </Box>
@@ -91,6 +92,10 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                         <Typography>〒{Math.floor(currentAddress!.postal_code / 10000)}-{currentAddress!.postal_code % 10000}&#32;&#32;&#32;
                             {currentAddress!.address1}{currentAddress!.address2}{currentAddress!.address3}</Typography>
                     </Box></> : null}
+                <Typography sx={{ mt: currentAddressId ? "5px" : "15px", color: "linkBlue.main", textDecoration: "underline" }}>
+                    <NLink href={`/mypage/address/add?callback=${encodeURIComponent(`/item/${thisItem.id}/buy`)}`}>
+                        + 新しい住所を登録する</NLink>
+                </Typography>
             </Box>
             <Box sx={{ mt: "30px", }}>
                 <FormControl component="fieldset" sx={{ width: "100%" }}>
@@ -108,6 +113,10 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                             <Box>
                                 <Typography sx={{ fontSize: "1.1em" }}>残高</Typography>
                                 <Typography sx={{ fontSize: "0.9em" }}>使える残高：&#32;￥{balance}</Typography>
+                                <Typography sx={{ fontSize: "0.9em", color: "linkBlue.main", textDecoration: "underline" }}>
+                                    <NLink href={`/mypage/wallet/topup?callback=${encodeURIComponent(`/item/${thisItem.id}/buy`)}`}>
+                                        + チャージする</NLink>
+                                </Typography>
                             </Box>
                         } />
                         <OutlinedFormControlLabel value="credit_card" control={<Radio />} label={
@@ -121,6 +130,6 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                     { display: "flex", width: "100%", maxWidth: "400px", mx: "auto", mt: "60px", mb: "80px" }
             }}>
                 購入を確定する</Button>
-        </Box>
+        </Box >
     )
 }

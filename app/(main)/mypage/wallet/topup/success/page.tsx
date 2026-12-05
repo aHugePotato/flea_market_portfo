@@ -10,6 +10,8 @@ export default async function ({
     const awaitedSearchParams = await searchParams
 
     return (
-        <SuccessScreen msg={`${awaitedSearchParams.amount}円のチャージが成功しました。`} buttonMsg="財布に戻る" backUrl="/mypage/wallet"/>
+        <SuccessScreen msg={`${awaitedSearchParams.amount}円のチャージが成功しました。`}
+            buttonMsg={awaitedSearchParams.callback ? "戻る" : "財布に戻る"}
+            backUrl={awaitedSearchParams.callback ? String(awaitedSearchParams.callback) : "/mypage/wallet"} />
     )
 }
