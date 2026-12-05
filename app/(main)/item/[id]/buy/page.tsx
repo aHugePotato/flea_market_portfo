@@ -18,7 +18,10 @@ export default async function ({
 }) {
     await connection()
     const session = await auth()
-    const thisUser = session?.user ?? null
+    const sessionUser = session?.user ?? null
+    if (!sessionUser)
+        await redirectToLogin()
+    const thisUser = await prisma.user.findUnique({ where: { id: sessionUser!.id } })
     if (!thisUser)
         await redirectToLogin()
     const awaitedParams = await params
@@ -35,10 +38,10 @@ export default async function ({
     return (
         <Box sx={{
             display: "flex", justifyContent: "center", alignContent: "center", minWidth: 0,
-            p: "50px", px: { xs: "25px", md: "50px" }
+            py: "25px", px: { xs: "15px", md: "50px" }
         }}>
-            <Box sx={{ "& > *": { display: "block", }, width: "100%", maxWidth: "750px", }}>
-                <Form thisItem={thisItem} imgUrlBase={process.env.R2_URL!} addresses={addresses} />
+            <Box sx={{ "& > *": { display: "block", }, width: "100%", maxWidth: "800px", }}>
+                <Form thisItem={thisItem} imgUrlBase={process.env.R2_URL!} addresses={addresses} balance={thisUser!.balance} />
             </Box>
         </Box>
     )

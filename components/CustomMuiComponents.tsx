@@ -3,6 +3,7 @@ import theme from "@/theme";
 import Button, { ButtonProps } from "@mui/material/Button";
 import Chip, { ChipProps } from "@mui/material/Chip";
 import FormControl, { FormControlProps } from "@mui/material/FormControl";
+import FormControlLabel, { FormControlLabelProps } from "@mui/material/FormControlLabel";
 import IconButton from "@mui/material/IconButton";
 import Select, { SelectProps } from "@mui/material/Select";
 import { alpha, styled } from "@mui/material/styles";
@@ -16,6 +17,16 @@ export const FocusGreyFormControl = styled(FormControl)<FormControlProps>(({ the
         border: "1px solid",
         borderColor: theme.palette.borderGray.main,
     },
+}));
+
+export const OutlinedFormControlLabel = styled(FormControlLabel)<FormControlLabelProps>(({theme})=>({
+    border: "1px solid",
+    borderColor: theme.palette.borderGray.main,
+    borderRadius: "8px",
+    margin: 0,
+    paddingRight: "10px",
+    paddingTop: "15px",
+    paddingBottom: "15px",
 }));
 
 export function GreySelect<Value = unknown>(props: SelectProps<Value>) {

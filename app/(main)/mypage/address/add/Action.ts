@@ -6,6 +6,7 @@ import prisma from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import z from "zod"
+import { headers } from "next/headers"
 
 const addressSchema = z.object({
     last_name: z.string().trim().min(1).max(32),
@@ -63,6 +64,9 @@ export default async function (previousState: any, formData: FormData) {
     revalidatePath("/item/[id]/buy", "page")
     if (error)
         return error
-    else
-        redirect("/mypage/address/add/success")
+    else {
+        const referer = (await headers()).get("referer")
+        const callbackUrl = referer ? (new URLSearchParams((new URL(referer).searchParams))).get("callback") : null
+        redirect(`/mypage/address/add/success${callbackUrl ? "?callback=" + encodeURIComponent(callbackUrl) : ""}`)
+    }
 }

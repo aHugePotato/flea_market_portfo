@@ -47,7 +47,7 @@ export default async function ({
                 minWidth: 0, width: "1080px",
                 display: "grid", gridTemplateColumns: { xs: "1fr", md: "auto 1fr" }, gridTemplateRows: "1fr"
             }}>
-                <NavPanel currentPage="sold" sx={{ display: { xs: "none", md: "grid" } }} />
+                <NavPanel currentPage="published" sx={{ display: { xs: "none", md: "grid" } }} />
                 <Box sx={{ px: { md: "50px" }, }}>
                     <Box component="ul" sx={{
                         listStyle: "none", p: 0, m: 0,

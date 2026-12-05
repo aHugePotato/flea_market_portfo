@@ -8,11 +8,11 @@ import InputAdornment from "@mui/material/InputAdornment";
 import { red } from "@mui/material/colors";
 import FormControl from "@mui/material/FormControl";
 import FormLabel from "@mui/material/FormLabel";
-import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import Typography from "@mui/material/Typography";
 import RadioGroup from "@mui/material/RadioGroup";
 import Action from "./Action";
+import { OutlinedFormControlLabel } from "@/components/CustomMuiComponents";
 
 export default function () {
     return (
@@ -45,12 +45,7 @@ export default function () {
                     defaultValue="credit_card" name="payment_method"
                     sx={{ mt: "15px", gap:"10px"}}
                 >
-                    <FormControlLabel value="credit_card" control={<Radio />} label="クレジットカード"
-                        sx={{
-                            border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px",
-                            mx: 0, pr: "10px", minHeight: "75px"
-                        }}
-                    />
+                    <OutlinedFormControlLabel value="credit_card" control={<Radio />} label="クレジットカード"/>
                 </RadioGroup>
             </FormControl>
 

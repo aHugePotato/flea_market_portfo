@@ -7,17 +7,16 @@ import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
 import { grey, red } from "@mui/material/colors";
 import FormLabel from "@mui/material/FormLabel";
-import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import Typography from "@mui/material/Typography";
 import RadioGroup from "@mui/material/RadioGroup";
 import action from "./action";
-import { FocusGreyFormControl, GreySelect, OutlinedGrayButton } from "@/components/CustomMuiComponents";
+import { FocusGreyFormControl, GreySelect, OutlinedFormControlLabel, OutlinedGrayButton } from "@/components/CustomMuiComponents";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import prefectures from "@/lib/prefectures";
 import InputLabel from "@mui/material/InputLabel";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import Checkbox from "@mui/material/Checkbox";
 import Paper from "@mui/material/Paper";
 import Image from "next/image";
@@ -31,21 +30,24 @@ export const metadata: Metadata = {
     description: "購入ページ",
 }
 
-export default function ({ thisItem, imgUrlBase, addresses }: {
+export default function ({ thisItem, imgUrlBase, addresses, balance }: {
     thisItem: NonNullable<itemQueryResultType>,
     imgUrlBase: string,
-    addresses: address[]
+    addresses: address[],
+    balance: number
 }) {
     const [errState, dispatchAction, pending] = useActionState(action, null)
+    const [currentAddressId, setCurrentAddressId] = useState<string | null>()
+    useEffect(() => { setCurrentAddressId(addresses.length ? addresses[0].id : null) }, [addresses])
+    const currentAddress = addresses.find(a => a.id === currentAddressId)
     return (
-        <Box component="form" action={dispatchAction} sx={{
-            "&>*:not(&>div:first-of-type)": { mt: "30px" }//注入されたinputが一番最初にあるため
-        }}>
-            {errState && <Paper variant="outlined" sx={{ p: "5px", fontSize: "0.8em", color: red[900], backgroundColor: "#ffdbdb" }}>
+        <Box component="form" action={dispatchAction} sx={{}}>
+            {errState && <Paper variant="outlined" sx={{ p: "5px", fontSize: "0.8em", color: red[900], backgroundColor: "#ffdbdb", mb: "15px" }}>
                 {`不明なエラーが発生しました。`}
             </Paper>}
             <Box sx={{
-                border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px", overflow: "hidden", p: "15px",
+                border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px", overflow: "hidden",
+                p: { xs: "15px", md: "20px" }, pb: { xs: "8px", md: "8px" }
             }}>
                 <Box sx={{
                     display: "grid", gridTemplateColumns: "auto 1fr", gap: "15px", pb: "10px"
@@ -58,34 +60,39 @@ export default function ({ thisItem, imgUrlBase, addresses }: {
                         </Image>
                     </Box>
                     <Box>
-                        <Typography sx={{ fontSize: "1.1em" }}>{thisItem.name}</Typography>
+                        <Typography sx={{ fontSize: { md: "1.1em" }, fontWeight:"600"}}>{thisItem.name}</Typography>
                         <Typography sx={{ color: "priceRed.main", mt: "5px", fontSize: "1.2em" }}>￥{thisItem.price}</Typography>
-                        <Typography sx={{ mt: "5px", fontSize: "0.9em" }}>送料無料</Typography>
+                        <Typography sx={{ pl: "0.2em", fontSize: "0.9em" }}>送料無料</Typography>
                     </Box>
                 </Box>
-                <Box sx={{ mt: "25px", display: "flex", gap: "10px", alignItems: "center" }}>
+                <Box sx={{ mt: "25px", display: "flex", alignItems: "center" }}>
                     <Typography>合計：</Typography>
-                    <Typography sx={{ color: "priceRed.main", fontSize: "1.2em" }}>￥{thisItem.price}</Typography>
+                    <Typography sx={{ color: "priceRed.main", fontWeight: "600", fontSize: "1.2em" }}>￥{thisItem.price}</Typography>
                 </Box>
             </Box>
             <input type="hidden" name="item_id" value={thisItem.id} />
-            <Box>
+            <Box sx={{ mt: "45px", }}>
                 <Typography component="label" variant="h6">住所</Typography>
-                {addresses.length ? <FocusGreyFormControl sx={{
-                    mt: "5px", display: "flex", width: "fit-content", minWidth: "200px", maxWidth: "100%",
+                {currentAddressId ? <><FocusGreyFormControl sx={{
+                    mt: "15px", display: "flex", width: { xs: "100%", sm: "fit-content" }, minWidth: "200px", maxWidth: "100%",
                     "& .MuiInputBase-root": { height: "2.75em" },
                     overflow: "hidden",
                 }}>
-                    <GreySelect defaultValue={addresses[0].id} name="address">
+                    <GreySelect value={currentAddressId} name="address" onChange={e => setCurrentAddressId(e.target.value)}>
                         {addresses.map(a => <MenuItem key={a.id} value={a.id}>
                             <Typography component="span" sx={{ overflow: "hidden", }}>
                                 {a.address_name}
                             </Typography>
                         </MenuItem>)}
                     </GreySelect>
-                </FocusGreyFormControl> : null}
+                </FocusGreyFormControl>
+                    <Box sx={{ mt: "10px" }}>
+                        <Typography>{currentAddress!.last_name}&nbsp;{currentAddress!.first_name}&nbsp;&nbsp;{currentAddress!.phone}</Typography>
+                        <Typography>〒{Math.floor(currentAddress!.postal_code / 10000)}-{currentAddress!.postal_code % 10000}&#32;&#32;&#32;
+                            {currentAddress!.address1}{currentAddress!.address2}{currentAddress!.address3}</Typography>
+                    </Box></> : null}
             </Box>
-            <Box>
+            <Box sx={{ mt: "30px", }}>
                 <FormControl component="fieldset" sx={{ width: "100%" }}>
                     <Typography component="legend" id={`mypage/wallet/topup-method-label`} variant="h6" sx={{
                         color: "inherit", "&.MuiFormLabel-root.Mui-focused": { color: "inherit" }
@@ -97,23 +104,21 @@ export default function ({ thisItem, imgUrlBase, addresses }: {
                         defaultValue="credit_card" name="payment_method"
                         sx={{ mt: "15px", gap: "10px" }}
                     >
-                        <FormControlLabel value="balance" control={<Radio />} label="残高"
-                            sx={{
-                                border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px",
-                                mx: 0, pr: "10px",py:"15px"
-                            }}
-                        />
-                        <FormControlLabel value="credit_card" control={<Radio />} label="クレジットカード"
-                            sx={{
-                                border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px",
-                                mx: 0, pr: "10px", py:"15px"
-                            }}
-                        />
+                        <OutlinedFormControlLabel value="balance" control={<Radio />} label={
+                            <Box>
+                                <Typography sx={{ fontSize: "1.1em" }}>残高</Typography>
+                                <Typography sx={{ fontSize: "0.9em" }}>使える残高：&#32;￥{balance}</Typography>
+                            </Box>
+                        } />
+                        <OutlinedFormControlLabel value="credit_card" control={<Radio />} label={
+                            <Typography sx={{ fontSize: "1.1em" }}>クレジットカード</Typography>
+                        } />
                     </RadioGroup>
                 </FormControl>
             </Box>
             <Button type="submit" variant="contained" disableElevation disabled={pending} sx={{
-                "&.MuiButtonBase-root": { display: "flex", width: "100%", maxWidth: "300px", mx: "auto", mt: "50px", mb: "80px" }
+                "&:not(.increase_spec):not(.increase_spec):not(.increase_spec)":
+                    { display: "flex", width: "100%", maxWidth: "400px", mx: "auto", mt: "60px", mb: "80px" }
             }}>
                 購入を確定する</Button>
         </Box>
