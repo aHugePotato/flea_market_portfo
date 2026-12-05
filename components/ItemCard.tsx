@@ -2,6 +2,7 @@ import Box from "@mui/material/Box"
 import Image from "next/image"
 import NLink from "./NLink"
 import Typography from "@mui/material/Typography"
+import { LineClampTypography } from "./CustomMuiComponents"
 
 export default function ({ title, imgUrl, linkUrlPath, sx, imageSizes }: {
     title: string,
@@ -30,11 +31,9 @@ export default function ({ title, imgUrl, linkUrlPath, sx, imageSizes }: {
                     style={{ objectFit: 'cover' }}
                     sizes={imageSizes}></Image>
             </Box>
-            <Typography sx={{
-                marginLeft: "0.5em", marginRight: "0.5em", minHeight: "1.5lh", maxHeight: "2lh",
-                display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: "2", overflow: "hidden",
-                overflowWrap: "break-word", textOverflow: "ellipsis"
-            }}>{title}</Typography>
+            <LineClampTypography sx={{
+                pl: "0.5em", pr: "0.5em", minHeight: "1.5lh", maxHeight: "2lh"
+            }}>{title}</LineClampTypography>
         </Box>
     )
 }

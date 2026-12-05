@@ -41,6 +41,7 @@ export default async function (formData: FormData) {
     );
 
     revalidatePath("/mypage", "layout")
+    revalidatePath("/item/[id]/buy", "page")
     const referer = (await headers()).get("referer")
     const callbackUrl = referer ? (new URLSearchParams((new URL(referer).searchParams))).get("callback") : null
     redirect(`/mypage/wallet/topup/success?amount=${amount}${callbackUrl ? "&callback=" + encodeURIComponent(callbackUrl) : ""}`)

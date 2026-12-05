@@ -1,11 +1,11 @@
 import Box from "@mui/material/Box"
 import Image from "next/image"
 import NLink from "./NLink"
-import Typography from "@mui/material/Typography"
 import IconButton from "@mui/material/IconButton"
 import StarBorderRoundedIcon from '@mui/icons-material/StarBorderRounded';
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import itemLikeAction from "@/lib/itemLikeAction"
+import { LineClampTypography } from "@/components/CustomMuiComponents"
 
 export default function ({ title, imgUrl, itemId, userLikeId, linkUrlPath, sx, imageSizes }: {
     title: string,
@@ -46,11 +46,9 @@ export default function ({ title, imgUrl, itemId, userLikeId, linkUrlPath, sx, i
                     style={{ objectFit: 'cover' }}
                     sizes={imageSizes}></Image>
             </Box>
-            <Typography sx={{
-                pl: "0.5em", pr: "0.5em",minHeight:"1.5lh",maxHeight:"2lh",
-                display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: "2", overflow: "hidden",
-                overflowWrap: "break-word", textOverflow: "ellipsis"
-            }}>{title}</Typography>
+            <LineClampTypography sx={{
+                pl: "0.5em", pr: "0.5em", minHeight: "1.5lh", maxHeight: "2lh"
+            }}>{title}</LineClampTypography>
         </Box>
     )
 }

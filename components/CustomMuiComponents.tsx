@@ -6,6 +6,7 @@ import FormControl, { FormControlProps } from "@mui/material/FormControl";
 import FormControlLabel, { FormControlLabelProps } from "@mui/material/FormControlLabel";
 import IconButton from "@mui/material/IconButton";
 import Select, { SelectProps } from "@mui/material/Select";
+import Typography, { TypographyProps } from "@mui/material/Typography";
 import { alpha, styled } from "@mui/material/styles";
 
 export const CustomIconButton = styled(IconButton)((theme) => ({
@@ -71,3 +72,12 @@ export const StatusChip = styled(Chip)<ChipProps>(({ theme }) => ({
     borderRadius: "5px",
     "& .MuiChip-label": { paddingLeft: "8px", paddingRight: "8px" }
 }))
+
+export const LineClampTypography = styled(Typography)<TypographyProps>({
+    display: "-webkit-box",
+    WebkitBoxOrient: "vertical",
+    WebkitLineClamp: "2",
+    overflow: "hidden",
+    overflowWrap: "break-word",
+    textOverflow: "ellipsis",
+})

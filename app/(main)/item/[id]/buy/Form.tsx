@@ -25,6 +25,7 @@ import { address, item } from "@/generated/prisma/client";
 import { itemQueryResultType } from "./getItem";
 import FormControl from "@mui/material/FormControl";
 import NLink from "@/components/NLink"
+import { LineClampTypography } from "@/components/CustomMuiComponents"
 
 export const metadata: Metadata = {
     title: "購入",
@@ -40,6 +41,7 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
     const [errState, dispatchAction, pending] = useActionState(action, null)
     const [currentAddressId, setCurrentAddressId] = useState<string | null>()
     useEffect(() => { setCurrentAddressId(addresses.length ? addresses[0].id : null) }, [addresses])
+    const [currentPayment, setCurrentPayment] = useState<string | null>(null)
     const currentAddress = addresses.find(a => a.id === currentAddressId)
     return (
         <Box component="form" action={dispatchAction} sx={{}}>
@@ -61,7 +63,7 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                         </Image>
                     </Box>
                     <Box>
-                        <Typography sx={{ fontSize: { md: "1.1em" }, fontWeight: "600" }}>{thisItem.name}</Typography>
+                        <LineClampTypography sx={{ fontSize: { md: "1.1em" }, fontWeight: "600" }}>{thisItem.name}</LineClampTypography>
                         <Typography sx={{ color: "priceRed.main", mt: "5px", fontSize: "1.2em" }}>￥{thisItem.price}</Typography>
                         <Typography sx={{ pl: "0.2em", fontSize: "0.9em" }}>送料無料</Typography>
                     </Box>
@@ -106,13 +108,18 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                     </Typography>
                     <RadioGroup
                         aria-labelledby={`mypage/wallet/topup-method-label`}
-                        defaultValue="credit_card" name="payment_method"
+                        name="payment_method"
                         sx={{ mt: "15px", gap: "10px" }}
+                        value={currentPayment}
+                        onChange={e => setCurrentPayment(e.target.value)}
                     >
-                        <OutlinedFormControlLabel value="balance" control={<Radio />} label={
+                        <OutlinedFormControlLabel value="balance" control={<Radio />} disabled={thisItem.price > balance} label={
                             <Box>
                                 <Typography sx={{ fontSize: "1.1em" }}>残高</Typography>
-                                <Typography sx={{ fontSize: "0.9em" }}>使える残高：&#32;￥{balance}</Typography>
+                                <Box sx={{ display: "flex", columnGap: "15px", flexWrap: "wrap" }}>
+                                    <Typography sx={{ fontSize: "0.9em" }}>使える残高：&#32;￥{balance}</Typography>
+                                    {thisItem.price > balance && <Typography sx={{ fontSize: "0.9em", color: "error.main" }}>残高が足りません</Typography>}
+                                </Box>
                                 <Typography sx={{ fontSize: "0.9em", color: "linkBlue.main", textDecoration: "underline" }}>
                                     <NLink href={`/mypage/wallet/topup?callback=${encodeURIComponent(`/item/${thisItem.id}/buy`)}`}>
                                         + チャージする</NLink>
@@ -125,7 +132,7 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                     </RadioGroup>
                 </FormControl>
             </Box>
-            <Button type="submit" variant="contained" disableElevation disabled={pending} sx={{
+            <Button type="submit" variant="contained" disableElevation disabled={!(currentAddressId && currentPayment) || pending} sx={{
                 "&:not(.increase_spec):not(.increase_spec):not(.increase_spec)":
                     { display: "flex", width: "100%", maxWidth: "400px", mx: "auto", mt: "60px", mb: "80px" }
             }}>

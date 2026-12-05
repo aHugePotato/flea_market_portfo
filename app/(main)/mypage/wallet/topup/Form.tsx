@@ -11,12 +11,12 @@ import FormLabel from "@mui/material/FormLabel";
 import Radio from "@mui/material/Radio";
 import Typography from "@mui/material/Typography";
 import RadioGroup from "@mui/material/RadioGroup";
-import Action from "./Action";
+import action from "./action";
 import { OutlinedFormControlLabel } from "@/components/CustomMuiComponents";
 
 export default function () {
     return (
-        <Box component="form" action={Action} sx={{
+        <Box component="form" action={action} sx={{
             mt: "100px",
             "&>*": { display: "block" }
         }}>
