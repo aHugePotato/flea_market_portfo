@@ -9,6 +9,7 @@ import z from "zod"
 import prisma from "@/lib/prisma";
 import { item_status } from "@/generated/prisma/enums";
 import getItem from "./getItem";
+import { getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false
 export default async function ({
@@ -18,12 +19,7 @@ export default async function ({
 }) {
     await connection()
     const session = await auth()
-    const sessionUser = session?.user ?? null
-    if (!sessionUser)
-        await redirectToLogin()
-    const thisUser = await prisma.user.findUnique({ where: { id: sessionUser!.id } })
-    if (!thisUser)
-        await redirectToLogin()
+    const thisUser = await getValidUserOrRedirect(session)
     const awaitedParams = await params
     if (!z.object({ id: z.uuid() }).validate(awaitedParams))
         notFound()
@@ -31,7 +27,7 @@ export default async function ({
     if (!thisItem || thisItem.status !== item_status.listed || thisItem.user_id === thisUser?.id)
         notFound()
     const addresses = await prisma.address.findMany({
-        where: { user_id: thisUser!.id! },
+        where: { user_id: thisUser.id },
         orderBy: [{ default: "desc" }, { updatedAt: "desc" }]
     })
 
