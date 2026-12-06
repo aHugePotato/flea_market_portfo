@@ -133,5 +133,5 @@ export default async function buyAction(previousState: unknown, formData: FormDa
 
     revalidatePath("/mypage", "layout")
     revalidatePath("/item/[id]", "layout")
-    return null
+    redirect(`/item/${item_id}/buy/success`)
 }

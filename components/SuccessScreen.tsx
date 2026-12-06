@@ -1,11 +1,7 @@
 "use client"
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import NLink from "@/components/NLink"
-import DoneIcon from '@mui/icons-material/Done';
 import Button from "@mui/material/Button";
 import { useRouter } from "next/navigation";
 
