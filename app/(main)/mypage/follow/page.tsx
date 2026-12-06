@@ -23,7 +23,6 @@ export default async function ({
     if (!sessionUser)
         await redirectToLogin()
 
-
     const curPage: number = Number(awaitedSearchParams.page || 1)
     const likeCount = await prisma.follow.count({ where: { follower: sessionUser!.id } })
     const pageCount = Math.ceil(likeCount / 15)
@@ -44,6 +43,9 @@ export default async function ({
             }}>
                 <NavPanel currentPage="follow" sx={{ display: { xs: "none", md: "grid" } }} />
                 <Box sx={{ px: { md: "50px" },}}>
+                    <Typography component="h1" variant="h6" sx={{mb: "20px" }}>
+                        フォロー
+                    </Typography>
                     <Box component="ul" sx={{
                         listStyle: "none", p: 0, m: 0, pb: "75px",
                         "& li": {

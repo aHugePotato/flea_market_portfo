@@ -72,7 +72,7 @@ export default async function Home({
             height: "fit-content", gap: "10px", justifyContent: "center",
           }}>
             <Typography component="h1" variant="h5"
-              sx={{ fontWeight: "bold", mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
+              sx={{ fontWeight: "500", mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
               新着商品
             </Typography>
             {items.length ?

@@ -49,6 +49,9 @@ export default async function ({
             }}>
                 <NavPanel currentPage="published" sx={{ display: { xs: "none", md: "grid" } }} />
                 <Box sx={{ px: { md: "50px" }, }}>
+                    <Typography component="h1" variant="h6" sx={{ mb: "20px" }}>
+                        出品
+                    </Typography>
                     <Box component="ul" sx={{
                         listStyle: "none", p: 0, m: 0,
                         "&>li:not(:first-child)": { mt: "15px" }
@@ -60,7 +63,7 @@ export default async function ({
                                         border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px", overflow: "hidden",
                                     }}>
                                         <Box sx={{
-                                           borderColor: "borderGray.main",
+                                            borderColor: "borderGray.main",
                                             px: "10px", py: "5px", display: "flex", justifyContent: "space-between",
                                         }}>
                                             <Typography component="h2" sx={{ fontSize: "0.9em" }}>#{a.id}</Typography>
@@ -71,13 +74,13 @@ export default async function ({
                                             px: "12px", py: "8px",
                                         }}>
                                             <Box sx={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "10px", pb: "10px" }}>
-                                                    <Box sx={{ position: "relative", borderRadius: "4px", overflow: "hidden", width: "100px", height: "100px" }}>
-                                                        <Image
-                                                            src={a.item_img.length ? process.env.R2_URL + a.item_img[0].object_id : "/img/no_image.jpg"}
-                                                            alt="アイテム写真" fill loading="eager" style={{ objectFit: 'cover' }}
-                                                            sizes="100px">
-                                                        </Image>
-                                                    </Box>
+                                                <Box sx={{ position: "relative", borderRadius: "4px", overflow: "hidden", width: "100px", height: "100px" }}>
+                                                    <Image
+                                                        src={a.item_img.length ? process.env.R2_URL + a.item_img[0].object_id : "/img/no_image.jpg"}
+                                                        alt="アイテム写真" fill loading="eager" style={{ objectFit: 'cover' }}
+                                                        sizes="100px">
+                                                    </Image>
+                                                </Box>
                                                 <Box sx={{}}>
                                                     <Typography>{a.name}</Typography>
                                                     <StatusChip label={itemStatusConfig[a.status].text}
@@ -96,7 +99,6 @@ export default async function ({
                                                 </Box>
                                             </Box>
                                             <Box sx={{
-                                                minWidth: 0,
                                                 display: { xs: "flex", md: "block" }, columnGap: "5px", rowGap: "8px",
                                                 justifyContent: "flex-end", flexWrap: "wrap",
                                                 mt: { xs: "8px", md: 0 }, py: { md: "4px" },
@@ -117,24 +119,24 @@ export default async function ({
                                                 </NLink>
                                                 <Form action="published/delete">
                                                     <input type="hidden" name="item_id" value={a.id} />
-                                                    <OutlinedDangerRedCardButton type="submit">削除</OutlinedDangerRedCardButton>
+                                                    <OutlinedGrayCardButton type="submit">削除</OutlinedGrayCardButton>
                                                 </Form>
                                             </Box>
                                         </Box>
                                     </Box>
                             ) :
                             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", }}>
-                                <Typography sx={{ color: "grey", pt: "50px" }}>出品がありません。</Typography>
+                                <Typography sx={{ color: "grey", pt: "50px", }}>出品がありません。</Typography>
                             </Box>}
                     </Box>
-                    <Box sx={{ pt: "30px", display: "flex", justifyContent: "center" }}>
-                        <Pagination sx={{ display: pageCount > 1 ? null : "none" }}
+                    <Box sx={{ pt: "30px", display: pageCount > 1 ? "flex" : "none", justifyContent: "center" }}>
+                        <Pagination sx={{}}
                             color="primary" count={pageCount} page={curPage} basePath={"/mypage/published"} />
                     </Box>
-                    <Box sx={{ pt: "40px", pb: "75px" }}>
+                    <Box sx={{ pt: "0px", pb: "75px" }}>
                         <NLink href="publish/add">
                             <Button variant="contained" disableElevation
-                                sx={{ height: "2.5em", minWidth: "150px", mx: "auto", display: "flex" }}>出品する</Button>
+                                sx={{ mt: itemCount ? "40px" : "30px", height: "2.5em", minWidth: "150px", mx: "auto", display: "flex" }}>出品する</Button>
                         </NLink>
                     </Box>
                 </Box>

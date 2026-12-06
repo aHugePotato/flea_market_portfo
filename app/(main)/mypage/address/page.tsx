@@ -36,6 +36,9 @@ export default async function () {
             }}>
                 <NavPanel currentPage="address" sx={{ display: { xs: "none", md: "grid" } }} />
                 <Box sx={{ px: { md: "50px" }, }}>
+                    <Typography component="h1" variant="h6" sx={{ mb: "20px" }}>
+                        住所
+                    </Typography>
                     <Box component="ul" sx={{
                         listStyle: "none", p: 0, m: 0,
                         "&>li:not(:first-child)": { mt: "15px" }
@@ -92,11 +95,11 @@ export default async function () {
                                 <Typography sx={{ color: "grey", pt: "50px" }}>住所がありません。</Typography>
                             </Box>}
                     </Box>
-                    <Box sx={{ pt: "60px", "&>*": { mx: "auto", display: "block" } }}>
+                    <Box sx={{ pt: addresses.length ? "40px" : "30px", "&>*": { mx: "auto", display: "block" } }}>
                         <NLink href="address/add">
                             <Button variant="contained" disableElevation sx={{ height: "2.5em", mx: "auto", display: "flex" }} disabled={addresses.length >= 10}>新しい住所を登録する</Button>
                         </NLink>
-                        <Typography sx={{ mt: "10px", textAlign: "center", color: "gray", fontSize: "0.8em" }}>※最大10つ追加できます</Typography>
+                        <Typography sx={{ mt: "5px", textAlign: "center", color: "gray", fontSize: "0.8em" }}>※最大10つ追加できます</Typography>
                     </Box>
                 </Box>
             </Box>

@@ -53,7 +53,7 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                 p: { xs: "15px", md: "20px" }, pb: { xs: "8px", md: "8px" }
             }}>
                 <Box sx={{
-                    display: "grid", gridTemplateColumns: "auto 1fr", gap: "15px", pb: "10px"
+                    display: "grid", gridTemplateColumns: "auto 1fr", gap: "15px",
                 }}>
                     <Box sx={{ position: "relative", borderRadius: "4px", overflow: "hidden", width: "100px", height: "100px" }}>
                         <Image

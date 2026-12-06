@@ -74,8 +74,8 @@ export default async function ({
                         gridTemplateColumns: { xs: "repeat(2,1fr)", md: "repeat(auto-fill,var(--item-size))" },
                         gap: "10px", justifyContent: "flex-start",
                     }}>
-                        <Typography component="h1" variant="h5"
-                            sx={{ fontWeight: "bold", mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
+                        <Typography component="h1" variant="h6"
+                            sx={{ mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
                             いいね
                         </Typography>
                         {likeItems.length ?
