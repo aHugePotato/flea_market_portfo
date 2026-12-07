@@ -5,7 +5,7 @@ import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
-import { grey, red } from "@mui/material/colors";
+import { grey } from "@mui/material/colors";
 import FormControl from "@mui/material/FormControl";
 import FormLabel from "@mui/material/FormLabel";
 import FormControlLabel from "@mui/material/FormControlLabel";
@@ -13,14 +13,13 @@ import Radio from "@mui/material/Radio";
 import Typography from "@mui/material/Typography";
 import RadioGroup from "@mui/material/RadioGroup";
 import action from "./action";
-import { GreySelect, OutlinedGrayButton } from "@/components/CustomMuiComponents";
+import { ErrorMsgPaper, GreySelect, OutlinedGrayButton } from "@/components/CustomMuiComponents";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import prefectures from "@/lib/prefectures";
 import InputLabel from "@mui/material/InputLabel";
 import { useActionState, useState } from "react";
 import Checkbox from "@mui/material/Checkbox";
-import Paper from "@mui/material/Paper";
 
 export default function () {
     const [postalCode, setPostalCode] = useState("")
@@ -35,9 +34,9 @@ export default function () {
             mt: "50px",
             "&>*:not(:first-child)": { mt: "30px" }
         }}>
-            {errState && <Paper variant="outlined" sx={{ mt: "50px", p: "5px", fontSize: "0.8em", color: red[900], backgroundColor: "#ffdbdb" }}>
+            {errState && <ErrorMsgPaper sx={{ mt: "50px" }}>
                 {`不明なエラーが発生しました。入力をチェックしてください。`}
-            </Paper>}
+            </ErrorMsgPaper>}
             <Box>
                 <Typography component="label" htmlFor="mypage/address/add-address_name">住所名</Typography>
                 <TextField name="address_name" variant="standard" required

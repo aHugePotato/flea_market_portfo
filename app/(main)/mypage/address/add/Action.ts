@@ -30,7 +30,7 @@ export default async function (previousState: any, formData: FormData) {
     try {
         const parsed = addressSchema.safeParse(Object.fromEntries(formData))
         if (!parsed.success)
-            throw new ActionFormDataError(parsed.error.issues[0]?.message)
+            throw new ActionFormDataError()
 
         const address = parsed.data
         await prisma.$transaction(

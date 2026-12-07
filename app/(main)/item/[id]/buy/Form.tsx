@@ -5,20 +5,19 @@ import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
-import { grey, red } from "@mui/material/colors";
+import { grey } from "@mui/material/colors";
 import FormLabel from "@mui/material/FormLabel";
 import Radio from "@mui/material/Radio";
 import Typography from "@mui/material/Typography";
 import RadioGroup from "@mui/material/RadioGroup";
 import action from "./action";
-import { FocusGreyFormControl, GreySelect, OutlinedFormControlLabel, OutlinedGrayButton } from "@/components/CustomMuiComponents";
+import { ErrorMsgPaper, FocusGreyFormControl, GreySelect, OutlinedFormControlLabel, OutlinedGrayButton } from "@/components/CustomMuiComponents";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import prefectures from "@/lib/prefectures";
 import InputLabel from "@mui/material/InputLabel";
 import { useActionState, useEffect, useState } from "react";
 import Checkbox from "@mui/material/Checkbox";
-import Paper from "@mui/material/Paper";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { address, item } from "@/generated/prisma/client";
@@ -45,9 +44,9 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
     const currentAddress = addresses.find(a => a.id === currentAddressId)
     return (
         <Box component="form" action={dispatchAction} sx={{}}>
-            {errState && <Paper variant="outlined" sx={{ p: "5px", fontSize: "0.8em", color: red[900], backgroundColor: "#ffdbdb", mb: "15px" }}>
+            {errState && <ErrorMsgPaper sx={{ mb: "15px" }}>
                 {errState.message}
-            </Paper>}
+            </ErrorMsgPaper>}
             <Box sx={{
                 border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px", overflow: "hidden",
                 p: { xs: "15px", md: "20px" }, pb: { xs: "8px", md: "8px" }

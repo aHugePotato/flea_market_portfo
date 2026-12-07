@@ -69,5 +69,5 @@ export default async function reviewAction(_: unknown, formData: FormData) {
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
 
     revalidatePath("/mypage/buy-order", "layout")
-    redirect(`/mypage/buy-order/${orderId}`)
+    redirect(`/mypage/buy-order/${orderId}/review/success`)
 }

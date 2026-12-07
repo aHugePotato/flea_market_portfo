@@ -14,7 +14,7 @@ import redirectToLogin from "@/lib/redirectToLogin";
 import orderDeliveryStatusConfig from "@/lib/type-config/orderDeliveryStatusConfig";
 import orderStatusConfig from "@/lib/type-config/orderStatusConfig";
 import { dateToDateString } from "@/utils/helpers";
-import { order_delivery_status } from "@/generated/prisma/enums";
+import { order_delivery_status, order_status } from "@/generated/prisma/enums";
 import Divider from "@mui/material/Divider";
 
 export const instant = false;
@@ -56,6 +56,9 @@ export default async function BuyOrderDetailPage({
         : "/img/no_image.jpg";
     const orderStatus = orderStatusConfig[order.status];
     const deliveryStatus = orderDeliveryStatusConfig[order.delivery_status];
+    const canReview = order.status === order_status.paid &&
+        orderDeliveryStatusConfig[order.delivery_status].order >= orderDeliveryStatusConfig.sent.order &&
+        order.rating === null;
 
     return (
         <Box sx={{
@@ -113,14 +116,15 @@ export default async function BuyOrderDetailPage({
                                     発送をお待ちください。
                                 </Typography> :
                                 <>
-                                    <NLink href={`/mypage/buy-order/${order.id}/review`} style={{ display: "block" }}>
-                                        <PrimaryCardButton type="button" sx={{ width: "100%" }}>
-                                            受け取りと評価
-                                        </PrimaryCardButton>
-                                    </NLink>
+                                    {canReview &&
+                                        <NLink href={`/mypage/buy-order/${order.id}/review`} style={{ display: "block" }}>
+                                            <PrimaryCardButton type="button" sx={{ width: "100%" }}>
+                                                受け取りと評価
+                                            </PrimaryCardButton>
+                                        </NLink>}
                                     <NLink href={`/mypage/buy-order/${order.id}/tracking`} style={{ display: "block" }}>
                                         <OutlinedGrayCardButton type="button" sx={{ width: "100%" }}>
-                                            配達状況をみる
+                                            配達状況を見る
                                         </OutlinedGrayCardButton>
                                     </NLink>
                                     {item &&

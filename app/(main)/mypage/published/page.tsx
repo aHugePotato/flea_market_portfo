@@ -15,7 +15,7 @@ import Form from "next/form"
 import Chip from "@mui/material/Chip";
 import itemStatusConfig from "@/lib/type-config/itemStatusConfig";
 import { dateToDateString } from "@/utils/helpers";
-import { item_status } from "@/generated/prisma/enums";
+import { item_status, order_status } from "@/generated/prisma/enums";
 
 export const instant = false
 export default async function ({
@@ -37,9 +37,14 @@ export default async function ({
         where: { user_id: sessionUser!.id! },
         skip: (curPage - 1) * 10, take: 10,
         orderBy: { createdAt: "desc" },
-        include: { item_img: { take: 1 } }
+        include: {
+            item_img: { take: 1 },
+            order: {//完成してない注文
+                where: { status: { in: [order_status.pending, order_status.paid] } },
+                select: { id: true },
+            },
+        }
     })
-
 
     return (
         <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, p: { xs: "15px", md: "50px" } }}>
@@ -117,10 +122,10 @@ export default async function ({
                                                 <NLink href={`/item/${a.id}`} style={{ display: "block" }}>
                                                     <OutlinedGrayCardButton type="submit">商品ページ</OutlinedGrayCardButton>
                                                 </NLink>
-                                                <Form action="published/delete">
+                                                {!a.order.length && <Form action="published/delete">
                                                     <input type="hidden" name="item_id" value={a.id} />
                                                     <OutlinedGrayCardButton type="submit">削除</OutlinedGrayCardButton>
-                                                </Form>
+                                                </Form>}
                                             </Box>
                                         </Box>
                                     </Box>
