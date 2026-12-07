@@ -5,9 +5,11 @@ import Chip, { ChipProps } from "@mui/material/Chip";
 import FormControl, { FormControlProps } from "@mui/material/FormControl";
 import FormControlLabel, { FormControlLabelProps } from "@mui/material/FormControlLabel";
 import IconButton from "@mui/material/IconButton";
+import Paper, { PaperProps } from "@mui/material/Paper";
 import Select, { SelectProps } from "@mui/material/Select";
 import Typography, { TypographyProps } from "@mui/material/Typography";
 import { alpha, styled } from "@mui/material/styles";
+import { red } from "@mui/material/colors";
 
 export const CustomIconButton = styled(IconButton)((theme) => ({
     borderRadius: "0.4em",
@@ -81,3 +83,14 @@ export const LineClampTypography = styled(Typography)<TypographyProps>({
     overflowWrap: "break-word",
     textOverflow: "ellipsis",
 })
+
+const StyledErrorMsgPaper_ = styled(Paper)<PaperProps>({
+    padding: "5px",
+    fontSize: "0.8em",
+    color: red[900],
+    backgroundColor: "#ffdbdb",
+})
+
+export function ErrorMsgPaper(props: PaperProps) {
+    return <StyledErrorMsgPaper_ {...props} variant={props.variant ?? "outlined"} />
+}

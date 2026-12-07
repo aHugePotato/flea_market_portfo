@@ -4,10 +4,10 @@ import { redirect } from "next/navigation"
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import FormGroup from "@mui/material/FormGroup";
-import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import { red } from "@mui/material/colors";
+import { ErrorMsgPaper } from "@/components/CustomMuiComponents";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 
@@ -42,9 +42,9 @@ export default async function ({
                 <Typography variant="h5" component="h1" sx={{
                     fontWeight: "500"
                 }}>ログイン</Typography>
-                {errMsg && <Paper variant="outlined" sx={{ mt: "50px", p: "5px", fontSize: "0.8em", color: red[900], backgroundColor: "#ffdbdb" }}>
+                {errMsg && <ErrorMsgPaper sx={{ mt: "50px" }}>
                     {errMsg}
-                </Paper>
+                </ErrorMsgPaper>
                 }
                 <form style={{ marginTop: errMsg ? "20px" : "80px" }} action={async (formData) => {
                     "use server"
