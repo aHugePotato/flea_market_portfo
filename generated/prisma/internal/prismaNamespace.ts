@@ -1327,7 +1327,8 @@ export const OrderScalarFieldEnum = {
   status: 'status',
   delivery_status: 'delivery_status',
   tracking_number: 'tracking_number',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  rating: 'rating'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]

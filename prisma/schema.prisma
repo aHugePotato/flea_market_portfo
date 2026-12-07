@@ -131,6 +131,7 @@ model order {
   delivery_status    order_delivery_status @default(not_sent)
   tracking_number    String?               @db.VarChar(35)
   createdAt          DateTime              @default(now()) @db.Timestamp(6)
+  rating             Int?
   item               item                  @relation(fields: [item_id], references: [id], onDelete: NoAction, map: "fk_order_item")
   user               user                  @relation(fields: [user_id], references: [id], onDelete: NoAction, map: "fk_order_user")
 }

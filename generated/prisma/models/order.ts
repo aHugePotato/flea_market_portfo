@@ -31,6 +31,7 @@ export type OrderAvgAggregateOutputType = {
   balance_pay_amount: number | null
   extern_pay_amount: number | null
   address_postal: number | null
+  rating: number | null
 }
 
 export type OrderSumAggregateOutputType = {
@@ -38,6 +39,7 @@ export type OrderSumAggregateOutputType = {
   balance_pay_amount: number | null
   extern_pay_amount: number | null
   address_postal: number | null
+  rating: number | null
 }
 
 export type OrderMinAggregateOutputType = {
@@ -59,6 +61,7 @@ export type OrderMinAggregateOutputType = {
   delivery_status: $Enums.order_delivery_status | null
   tracking_number: string | null
   createdAt: Date | null
+  rating: number | null
 }
 
 export type OrderMaxAggregateOutputType = {
@@ -80,6 +83,7 @@ export type OrderMaxAggregateOutputType = {
   delivery_status: $Enums.order_delivery_status | null
   tracking_number: string | null
   createdAt: Date | null
+  rating: number | null
 }
 
 export type OrderCountAggregateOutputType = {
@@ -101,6 +105,7 @@ export type OrderCountAggregateOutputType = {
   delivery_status: number
   tracking_number: number
   createdAt: number
+  rating: number
   _all: number
 }
 
@@ -110,6 +115,7 @@ export type OrderAvgAggregateInputType = {
   balance_pay_amount?: true
   extern_pay_amount?: true
   address_postal?: true
+  rating?: true
 }
 
 export type OrderSumAggregateInputType = {
@@ -117,6 +123,7 @@ export type OrderSumAggregateInputType = {
   balance_pay_amount?: true
   extern_pay_amount?: true
   address_postal?: true
+  rating?: true
 }
 
 export type OrderMinAggregateInputType = {
@@ -138,6 +145,7 @@ export type OrderMinAggregateInputType = {
   delivery_status?: true
   tracking_number?: true
   createdAt?: true
+  rating?: true
 }
 
 export type OrderMaxAggregateInputType = {
@@ -159,6 +167,7 @@ export type OrderMaxAggregateInputType = {
   delivery_status?: true
   tracking_number?: true
   createdAt?: true
+  rating?: true
 }
 
 export type OrderCountAggregateInputType = {
@@ -180,6 +189,7 @@ export type OrderCountAggregateInputType = {
   delivery_status?: true
   tracking_number?: true
   createdAt?: true
+  rating?: true
   _all?: true
 }
 
@@ -288,6 +298,7 @@ export type OrderGroupByOutputType = {
   delivery_status: $Enums.order_delivery_status
   tracking_number: string | null
   createdAt: Date
+  rating: number | null
   _count: OrderCountAggregateOutputType | null
   _avg: OrderAvgAggregateOutputType | null
   _sum: OrderSumAggregateOutputType | null
@@ -332,6 +343,7 @@ export type orderWhereInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFilter<"order"> | $Enums.order_delivery_status
   tracking_number?: Prisma.StringNullableFilter<"order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"order"> | Date | string
+  rating?: Prisma.IntNullableFilter<"order"> | number | null
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.itemWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }
@@ -355,6 +367,7 @@ export type orderOrderByWithRelationInput = {
   delivery_status?: Prisma.SortOrder
   tracking_number?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  rating?: Prisma.SortOrderInput | Prisma.SortOrder
   item?: Prisma.itemOrderByWithRelationInput
   user?: Prisma.userOrderByWithRelationInput
 }
@@ -381,6 +394,7 @@ export type orderWhereUniqueInput = Prisma.AtLeast<{
   delivery_status?: Prisma.Enumorder_delivery_statusFilter<"order"> | $Enums.order_delivery_status
   tracking_number?: Prisma.StringNullableFilter<"order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"order"> | Date | string
+  rating?: Prisma.IntNullableFilter<"order"> | number | null
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.itemWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
 }, "id">
@@ -404,6 +418,7 @@ export type orderOrderByWithAggregationInput = {
   delivery_status?: Prisma.SortOrder
   tracking_number?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  rating?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.orderCountOrderByAggregateInput
   _avg?: Prisma.orderAvgOrderByAggregateInput
   _max?: Prisma.orderMaxOrderByAggregateInput
@@ -433,6 +448,7 @@ export type orderScalarWhereWithAggregatesInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusWithAggregatesFilter<"order"> | $Enums.order_delivery_status
   tracking_number?: Prisma.StringNullableWithAggregatesFilter<"order"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"order"> | Date | string
+  rating?: Prisma.IntNullableWithAggregatesFilter<"order"> | number | null
 }
 
 export type orderCreateInput = {
@@ -452,6 +468,7 @@ export type orderCreateInput = {
   delivery_status?: $Enums.order_delivery_status
   tracking_number?: string | null
   createdAt?: Date | string
+  rating?: number | null
   item: Prisma.itemCreateNestedOneWithoutOrderInput
   user: Prisma.userCreateNestedOneWithoutOrderInput
 }
@@ -475,6 +492,7 @@ export type orderUncheckedCreateInput = {
   delivery_status?: $Enums.order_delivery_status
   tracking_number?: string | null
   createdAt?: Date | string
+  rating?: number | null
 }
 
 export type orderUpdateInput = {
@@ -494,6 +512,7 @@ export type orderUpdateInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFieldUpdateOperationsInput | $Enums.order_delivery_status
   tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   item?: Prisma.itemUpdateOneRequiredWithoutOrderNestedInput
   user?: Prisma.userUpdateOneRequiredWithoutOrderNestedInput
 }
@@ -517,6 +536,7 @@ export type orderUncheckedUpdateInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFieldUpdateOperationsInput | $Enums.order_delivery_status
   tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type orderCreateManyInput = {
@@ -538,6 +558,7 @@ export type orderCreateManyInput = {
   delivery_status?: $Enums.order_delivery_status
   tracking_number?: string | null
   createdAt?: Date | string
+  rating?: number | null
 }
 
 export type orderUpdateManyMutationInput = {
@@ -557,6 +578,7 @@ export type orderUpdateManyMutationInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFieldUpdateOperationsInput | $Enums.order_delivery_status
   tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type orderUncheckedUpdateManyInput = {
@@ -578,6 +600,7 @@ export type orderUncheckedUpdateManyInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFieldUpdateOperationsInput | $Enums.order_delivery_status
   tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type OrderListRelationFilter = {
@@ -609,6 +632,7 @@ export type orderCountOrderByAggregateInput = {
   delivery_status?: Prisma.SortOrder
   tracking_number?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  rating?: Prisma.SortOrder
 }
 
 export type orderAvgOrderByAggregateInput = {
@@ -616,6 +640,7 @@ export type orderAvgOrderByAggregateInput = {
   balance_pay_amount?: Prisma.SortOrder
   extern_pay_amount?: Prisma.SortOrder
   address_postal?: Prisma.SortOrder
+  rating?: Prisma.SortOrder
 }
 
 export type orderMaxOrderByAggregateInput = {
@@ -637,6 +662,7 @@ export type orderMaxOrderByAggregateInput = {
   delivery_status?: Prisma.SortOrder
   tracking_number?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  rating?: Prisma.SortOrder
 }
 
 export type orderMinOrderByAggregateInput = {
@@ -658,6 +684,7 @@ export type orderMinOrderByAggregateInput = {
   delivery_status?: Prisma.SortOrder
   tracking_number?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  rating?: Prisma.SortOrder
 }
 
 export type orderSumOrderByAggregateInput = {
@@ -665,6 +692,7 @@ export type orderSumOrderByAggregateInput = {
   balance_pay_amount?: Prisma.SortOrder
   extern_pay_amount?: Prisma.SortOrder
   address_postal?: Prisma.SortOrder
+  rating?: Prisma.SortOrder
 }
 
 export type orderCreateNestedManyWithoutItemInput = {
@@ -776,6 +804,7 @@ export type orderCreateWithoutItemInput = {
   delivery_status?: $Enums.order_delivery_status
   tracking_number?: string | null
   createdAt?: Date | string
+  rating?: number | null
   user: Prisma.userCreateNestedOneWithoutOrderInput
 }
 
@@ -797,6 +826,7 @@ export type orderUncheckedCreateWithoutItemInput = {
   delivery_status?: $Enums.order_delivery_status
   tracking_number?: string | null
   createdAt?: Date | string
+  rating?: number | null
 }
 
 export type orderCreateOrConnectWithoutItemInput = {
@@ -847,6 +877,7 @@ export type orderScalarWhereInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFilter<"order"> | $Enums.order_delivery_status
   tracking_number?: Prisma.StringNullableFilter<"order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"order"> | Date | string
+  rating?: Prisma.IntNullableFilter<"order"> | number | null
 }
 
 export type orderCreateWithoutUserInput = {
@@ -866,6 +897,7 @@ export type orderCreateWithoutUserInput = {
   delivery_status?: $Enums.order_delivery_status
   tracking_number?: string | null
   createdAt?: Date | string
+  rating?: number | null
   item: Prisma.itemCreateNestedOneWithoutOrderInput
 }
 
@@ -887,6 +919,7 @@ export type orderUncheckedCreateWithoutUserInput = {
   delivery_status?: $Enums.order_delivery_status
   tracking_number?: string | null
   createdAt?: Date | string
+  rating?: number | null
 }
 
 export type orderCreateOrConnectWithoutUserInput = {
@@ -933,6 +966,7 @@ export type orderCreateManyItemInput = {
   delivery_status?: $Enums.order_delivery_status
   tracking_number?: string | null
   createdAt?: Date | string
+  rating?: number | null
 }
 
 export type orderUpdateWithoutItemInput = {
@@ -952,6 +986,7 @@ export type orderUpdateWithoutItemInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFieldUpdateOperationsInput | $Enums.order_delivery_status
   tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.userUpdateOneRequiredWithoutOrderNestedInput
 }
 
@@ -973,6 +1008,7 @@ export type orderUncheckedUpdateWithoutItemInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFieldUpdateOperationsInput | $Enums.order_delivery_status
   tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type orderUncheckedUpdateManyWithoutItemInput = {
@@ -993,6 +1029,7 @@ export type orderUncheckedUpdateManyWithoutItemInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFieldUpdateOperationsInput | $Enums.order_delivery_status
   tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type orderCreateManyUserInput = {
@@ -1013,6 +1050,7 @@ export type orderCreateManyUserInput = {
   delivery_status?: $Enums.order_delivery_status
   tracking_number?: string | null
   createdAt?: Date | string
+  rating?: number | null
 }
 
 export type orderUpdateWithoutUserInput = {
@@ -1032,6 +1070,7 @@ export type orderUpdateWithoutUserInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFieldUpdateOperationsInput | $Enums.order_delivery_status
   tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   item?: Prisma.itemUpdateOneRequiredWithoutOrderNestedInput
 }
 
@@ -1053,6 +1092,7 @@ export type orderUncheckedUpdateWithoutUserInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFieldUpdateOperationsInput | $Enums.order_delivery_status
   tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type orderUncheckedUpdateManyWithoutUserInput = {
@@ -1073,6 +1113,7 @@ export type orderUncheckedUpdateManyWithoutUserInput = {
   delivery_status?: Prisma.Enumorder_delivery_statusFieldUpdateOperationsInput | $Enums.order_delivery_status
   tracking_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 
@@ -1096,6 +1137,7 @@ export type orderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   delivery_status?: boolean
   tracking_number?: boolean
   createdAt?: boolean
+  rating?: boolean
   item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
@@ -1119,6 +1161,7 @@ export type orderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   delivery_status?: boolean
   tracking_number?: boolean
   createdAt?: boolean
+  rating?: boolean
   item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
@@ -1142,6 +1185,7 @@ export type orderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   delivery_status?: boolean
   tracking_number?: boolean
   createdAt?: boolean
+  rating?: boolean
   item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["order"]>
@@ -1165,9 +1209,10 @@ export type orderSelectScalar = {
   delivery_status?: boolean
   tracking_number?: boolean
   createdAt?: boolean
+  rating?: boolean
 }
 
-export type orderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "item_id" | "item_name" | "total" | "user_id" | "balance_pay_amount" | "extern_pay_amount" | "address_postal" | "last_name" | "first_name" | "phone" | "address1" | "address2" | "address3" | "status" | "delivery_status" | "tracking_number" | "createdAt", ExtArgs["result"]["order"]>
+export type orderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "item_id" | "item_name" | "total" | "user_id" | "balance_pay_amount" | "extern_pay_amount" | "address_postal" | "last_name" | "first_name" | "phone" | "address1" | "address2" | "address3" | "status" | "delivery_status" | "tracking_number" | "createdAt" | "rating", ExtArgs["result"]["order"]>
 export type orderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   item?: boolean | Prisma.itemDefaultArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
@@ -1206,6 +1251,7 @@ export type $orderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     delivery_status: $Enums.order_delivery_status
     tracking_number: string | null
     createdAt: Date
+    rating: number | null
   }, ExtArgs["result"]["order"]>
   composites: {}
 }
@@ -1649,6 +1695,7 @@ export interface orderFieldRefs {
   readonly delivery_status: Prisma.FieldRef<"order", 'order_delivery_status'>
   readonly tracking_number: Prisma.FieldRef<"order", 'String'>
   readonly createdAt: Prisma.FieldRef<"order", 'DateTime'>
+  readonly rating: Prisma.FieldRef<"order", 'Int'>
 }
     
 

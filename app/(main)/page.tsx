@@ -60,7 +60,7 @@ export default async function Home({
   return (
     <>
       <Box sx={{
-        minHeight: "100%", py: "50px", px: { xs: "10px", sm: "50px" },
+        minHeight: "100%", pt: "30px", pb: "50px", px: { xs: "10px", sm: "50px" },
         display: "flex", justifyContent: "center", minWidth: 0,
       }}>
         <Box sx={{
@@ -71,8 +71,8 @@ export default async function Home({
             display: "grid", gridTemplateColumns: { xs: "repeat(2,1fr)", md: "repeat(auto-fill,var(--item-size))" },
             height: "fit-content", gap: "10px", justifyContent: "center",
           }}>
-            <Typography component="h1" variant="h5"
-              sx={{ fontWeight: "500", mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
+            <Typography component="h1" variant="h6"
+              sx={{mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
               新着商品
             </Typography>
             {items.length ?

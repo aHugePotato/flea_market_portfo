@@ -41,7 +41,7 @@ const theme = createTheme({
             main: red[600]
         },
         linkBlue: {
-            main: blue[700]
+            main: blue[700],
         },
         dangerRed: {
             main: red[400]

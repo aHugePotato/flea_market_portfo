@@ -120,7 +120,8 @@ export default async function ({
                         <span style={{ color: "gray", fontSize: "0.5em" }}>&nbsp;税込</span>
                     </Typography>
                     <NLink href={`/item/${thisItem.id}/buy`} style={{ pointerEvents: thisUser?.id === thisItem.user_id ? "none" : "auto" }}>
-                        <Button disabled={thisUser?.id === thisItem.user_id} variant="contained" disableElevation sx={{ mt: "20px", width: "100%" }}>購入する</Button>
+                        <Button disabled={thisUser?.id === thisItem.user_id || thisItem.status !== item_status.listed}
+                            variant="contained" disableElevation sx={{ mt: "20px", width: "100%" }}>購入する</Button>
                     </NLink>
                     <NLink href={`/user/${thisItem.user!.id}`}
                         aria-label={`${thisItem.user!.name}のプロフィール`}>
