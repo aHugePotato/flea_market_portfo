@@ -8,7 +8,6 @@ import { auth } from "@/auth";
 import BackLink from "@/components/BackLink";
 import { order_status } from "@/generated/prisma/enums";
 import prisma from "@/lib/prisma";
-import redirectToLogin from "@/lib/redirectToLogin";
 import orderDeliveryStatusConfig from "@/lib/type-config/orderDeliveryStatusConfig";
 
 import ReviewForm from "./Form";

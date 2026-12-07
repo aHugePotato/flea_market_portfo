@@ -32,7 +32,6 @@ export default function ReviewForm({ orderId }: { orderId: string }) {
                     sx={{ fontSize: "1.75em" }} />
                 <input type="hidden" name="rating" value={rating ?? ""} />
             </Box>
-            {state?.message && <Typography color="error">{state.message}</Typography>}
             <Button type="submit" variant="contained" disableElevation
                 disabled={!received || rating === null || isPending} sx={{ mt: "25px" }}>
                 {isPending ? "送信中..." : "送信する"}
