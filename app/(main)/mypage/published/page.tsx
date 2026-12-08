@@ -16,6 +16,7 @@ import Chip from "@mui/material/Chip";
 import itemStatusConfig from "@/lib/type-config/itemStatusConfig";
 import { dateToDateString } from "@/utils/helpers";
 import { item_status, order_status } from "@/generated/prisma/enums";
+import { grey } from "@mui/material/colors";
 
 export const instant = false
 export default async function ({
@@ -71,7 +72,7 @@ export default async function ({
                                             borderColor: "borderGray.main",
                                             px: "10px", py: "5px", display: "flex", justifyContent: "space-between",
                                         }}>
-                                            <Typography component="h2" sx={{ fontSize: "0.9em" }}>#{a.id}</Typography>
+                                            <Typography component="h2" sx={{ fontSize: "0.8em", color: grey[700] }}>#{a.id}</Typography>
                                         </Box>
                                         <Box sx={{
                                             display: "grid", gridTemplateAreas: { xs: "'a' 'b'", md: "'a b'" },

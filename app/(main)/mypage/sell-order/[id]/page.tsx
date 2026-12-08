@@ -35,7 +35,7 @@ export default async function SellOrderDetailPage({
     const order = await prisma.order.findFirst({
         where: {
             id: awaitedParams.id,
-           seller_id: sessionUser!.id,
+            seller_id: sessionUser!.id,
         },
         include: {
             item: {
@@ -117,22 +117,24 @@ export default async function SellOrderDetailPage({
                             minHeight: { md: "120px" }
                         }}>
                             {order.delivery_status === order_delivery_status.not_sent ?
-                                <PrimaryCardButton type="button" sx={{ width: "100%" }}>
-                                    商品を発送する
-                                </PrimaryCardButton> :
+                                <NLink href={`/mypage/sell-order/${order.id}/send`} style={{ display: "block" }}>
+                                    <PrimaryCardButton type="button" sx={{ width: "100%" }}>
+                                        商品を発送する
+                                    </PrimaryCardButton>
+                                </NLink> :
                                 <>
                                     <NLink href={`/mypage/sell-order/${order.id}/tracking`} style={{ display: "block" }}>
                                         <OutlinedGrayCardButton type="button" sx={{ width: "100%" }}>
                                             配送状況を見る
                                         </OutlinedGrayCardButton>
                                     </NLink>
-                                    {item &&
-                                        <NLink href={`/item/${item.id}`} style={{ display: "block" }}>
-                                            <OutlinedGrayCardButton type="button" sx={{ width: "100%", whiteSpace: "nowrap" }}>
-                                                商品ページ
-                                            </OutlinedGrayCardButton>
-                                        </NLink>}
                                 </>}
+                            {item &&
+                                <NLink href={`/item/${item.id}`} style={{ display: "block" }}>
+                                    <OutlinedGrayCardButton type="button" sx={{ width: "100%", whiteSpace: "nowrap" }}>
+                                        商品ページ
+                                    </OutlinedGrayCardButton>
+                                </NLink>}
                         </Box>
                     </Box>
                 </Box>

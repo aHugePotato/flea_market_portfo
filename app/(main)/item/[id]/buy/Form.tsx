@@ -63,7 +63,7 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                     </Box>
                     <Box>
                         <LineClampTypography sx={{ fontSize: { md: "1.1em" }, fontWeight: "600" }}>{thisItem.name}</LineClampTypography>
-                        <Typography sx={{ color: "priceRed.main", mt: "5px", fontSize: "1.2em" }}>￥{thisItem.price}</Typography>
+                        <Typography sx={{ color: "priceRed.main", mt: "4px", fontSize: "1.2em" }}>￥{thisItem.price}</Typography>
                         <Typography sx={{ pl: "0.2em", fontSize: "0.9em" }}>送料無料</Typography>
                     </Box>
                 </Box>
@@ -72,70 +72,72 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                     <Typography sx={{ color: "priceRed.main", fontWeight: "600", fontSize: "1.2em" }}>￥{thisItem.price}</Typography>
                 </Box>
             </Box>
-            <input type="hidden" name="item_id" value={thisItem.id} />
-            <Box sx={{ mt: "45px", }}>
-                <Typography component="label" variant="h6">住所</Typography>
-                {currentAddressId ? <><FocusGreyFormControl sx={{
-                    mt: "15px", display: "flex", width: { xs: "100%", sm: "fit-content" }, minWidth: "200px", maxWidth: "100%",
-                    "& .MuiInputBase-root": { height: "2.75em" },
-                    overflow: "hidden",
-                }}>
-                    <GreySelect value={currentAddressId} name="address" onChange={e => setCurrentAddressId(e.target.value)}>
-                        {addresses.map(a => <MenuItem key={a.id} value={a.id}>
-                            <Typography component="span" sx={{ overflow: "hidden", }}>
-                                {a.address_name}
-                            </Typography>
-                        </MenuItem>)}
-                    </GreySelect>
-                </FocusGreyFormControl>
-                    <Box sx={{ mt: "10px" }}>
-                        <Typography>{currentAddress!.last_name}&nbsp;{currentAddress!.first_name}&nbsp;&nbsp;{currentAddress!.phone}</Typography>
-                        <Typography>〒{Math.floor(currentAddress!.postal_code / 10000)}-{currentAddress!.postal_code % 10000}&#32;&#32;&#32;
-                            {currentAddress!.address1}{currentAddress!.address2}{currentAddress!.address3}</Typography>
-                    </Box></> : null}
-                <Typography sx={{ mt: currentAddressId ? "5px" : "15px", color: "linkBlue.main", textDecoration: "underline" }}>
-                    <NLink href={`/mypage/address/add?callback=${encodeURIComponent(`/item/${thisItem.id}/buy`)}`}>
-                        + 新しい住所を登録する</NLink>
-                </Typography>
-            </Box>
-            <Box sx={{ mt: "30px", }}>
-                <FormControl component="fieldset" sx={{ width: "100%" }}>
-                    <Typography component="legend" id={`mypage/wallet/topup-method-label`} variant="h6" sx={{
-                        color: "inherit", "&.MuiFormLabel-root.Mui-focused": { color: "inherit" }
+            <Box sx={{ mt: "45px", px: { md: "15px" } }}>
+                <input type="hidden" name="item_id" value={thisItem.id} />
+                <Box sx={{}}>
+                    <Typography component="label" variant="h6">住所</Typography>
+                    {currentAddressId ? <><FocusGreyFormControl sx={{
+                        mt: "15px", display: "flex", width: { xs: "100%", sm: "fit-content" }, minWidth: "200px", maxWidth: "100%",
+                        "& .MuiInputBase-root": { height: "2.75em" },
+                        overflow: "hidden",
                     }}>
-                        お支払方法
-                    </Typography>
-                    <RadioGroup
-                        aria-labelledby={`mypage/wallet/topup-method-label`}
-                        name="payment_method"
-                        sx={{ mt: "15px", gap: "10px" }}
-                        value={currentPayment}
-                        onChange={e => setCurrentPayment(e.target.value)}
-                    >
-                        <OutlinedFormControlLabel value="balance" control={<Radio />} disabled={thisItem.price > balance} label={
-                            <Box>
-                                <Typography sx={{ fontSize: "1.1em" }}>残高</Typography>
-                                <Box sx={{ display: "flex", columnGap: "15px", flexWrap: "wrap" }}>
-                                    <Typography sx={{ fontSize: "0.9em" }}>使える残高：&#32;￥{balance}</Typography>
-                                    {thisItem.price > balance && <Typography sx={{ fontSize: "0.9em", color: "error.main" }}>残高が足りません</Typography>}
-                                </Box>
-                                <Typography sx={{ fontSize: "0.9em", color: "linkBlue.main", textDecoration: "underline" }}>
-                                    <NLink href={`/mypage/wallet/topup?callback=${encodeURIComponent(`/item/${thisItem.id}/buy`)}`}>
-                                        + チャージする</NLink>
+                        <GreySelect value={currentAddressId} name="address" onChange={e => setCurrentAddressId(e.target.value)}>
+                            {addresses.map(a => <MenuItem key={a.id} value={a.id}>
+                                <Typography component="span" sx={{ overflow: "hidden", }}>
+                                    {a.address_name}
                                 </Typography>
-                            </Box>
-                        } />
-                        <OutlinedFormControlLabel value="credit_card" control={<Radio />} label={
-                            <Typography sx={{ fontSize: "1.1em" }}>クレジットカード</Typography>
-                        } />
-                    </RadioGroup>
-                </FormControl>
+                            </MenuItem>)}
+                        </GreySelect>
+                    </FocusGreyFormControl>
+                        <Box sx={{ mt: "10px" }}>
+                            <Typography>{currentAddress!.last_name}&nbsp;{currentAddress!.first_name}&nbsp;&nbsp;{currentAddress!.phone}</Typography>
+                            <Typography>〒{Math.floor(currentAddress!.postal_code / 10000)}-{currentAddress!.postal_code % 10000}&#32;&#32;&#32;
+                                {currentAddress!.address1}{currentAddress!.address2}{currentAddress!.address3}</Typography>
+                        </Box></> : null}
+                    <Typography sx={{ mt: currentAddressId ? "5px" : "15px", color: "linkBlue.main", textDecoration: "underline" }}>
+                        <NLink href={`/mypage/address/add?callback=${encodeURIComponent(`/item/${thisItem.id}/buy`)}`}>
+                            + 新しい住所を登録する</NLink>
+                    </Typography>
+                </Box>
+                <Box sx={{ mt: "30px", }}>
+                    <FormControl component="fieldset" sx={{ width: "100%" }}>
+                        <Typography component="legend" id={`mypage/wallet/topup-method-label`} variant="h6" sx={{
+                            color: "inherit", "&.MuiFormLabel-root.Mui-focused": { color: "inherit" }
+                        }}>
+                            お支払方法
+                        </Typography>
+                        <RadioGroup
+                            aria-labelledby={`mypage/wallet/topup-method-label`}
+                            name="payment_method"
+                            sx={{ mt: "15px", gap: "10px" }}
+                            value={currentPayment}
+                            onChange={e => setCurrentPayment(e.target.value)}
+                        >
+                            <OutlinedFormControlLabel value="balance" control={<Radio />} disabled={thisItem.price > balance} label={
+                                <Box>
+                                    <Typography sx={{ fontSize: "1.1em" }}>残高</Typography>
+                                    <Box sx={{ display: "flex", columnGap: "15px", flexWrap: "wrap" }}>
+                                        <Typography sx={{ fontSize: "0.9em" }}>使える残高：&#32;￥{balance}</Typography>
+                                        {thisItem.price > balance && <Typography sx={{ fontSize: "0.9em", color: "error.main" }}>残高が足りません</Typography>}
+                                    </Box>
+                                    <Typography sx={{ fontSize: "0.9em", color: "linkBlue.main", textDecoration: "underline" }}>
+                                        <NLink href={`/mypage/wallet/topup?callback=${encodeURIComponent(`/item/${thisItem.id}/buy`)}`}>
+                                            + チャージする</NLink>
+                                    </Typography>
+                                </Box>
+                            } />
+                            <OutlinedFormControlLabel value="credit_card" control={<Radio />} label={
+                                <Typography sx={{ fontSize: "1.1em" }}>クレジットカード</Typography>
+                            } />
+                        </RadioGroup>
+                    </FormControl>
+                </Box>
+                <Button type="submit" variant="contained" disableElevation disabled={!(currentAddressId && currentPayment) || pending} sx={{
+                    "&:not(.increase_spec):not(.increase_spec):not(.increase_spec)":
+                        { display: "flex", width: "100%", maxWidth: "400px", mx: "auto", mt: "60px", mb: "80px" }
+                }}>
+                    購入を確定する</Button>
             </Box>
-            <Button type="submit" variant="contained" disableElevation disabled={!(currentAddressId && currentPayment) || pending} sx={{
-                "&:not(.increase_spec):not(.increase_spec):not(.increase_spec)":
-                    { display: "flex", width: "100%", maxWidth: "400px", mx: "auto", mt: "60px", mb: "80px" }
-            }}>
-                購入を確定する</Button>
         </Box >
     )
 }

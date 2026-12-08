@@ -28,10 +28,14 @@ export type AggregateUser = {
 
 export type UserAvgAggregateOutputType = {
   balance: number | null
+  review_sum: number | null
+  review_count: number | null
 }
 
 export type UserSumAggregateOutputType = {
   balance: number | null
+  review_sum: number | null
+  review_count: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -42,6 +46,8 @@ export type UserMinAggregateOutputType = {
   balance: number | null
   pwd_hash: string | null
   email: string | null
+  review_sum: number | null
+  review_count: number | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -52,6 +58,8 @@ export type UserMaxAggregateOutputType = {
   balance: number | null
   pwd_hash: string | null
   email: string | null
+  review_sum: number | null
+  review_count: number | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -62,16 +70,22 @@ export type UserCountAggregateOutputType = {
   balance: number
   pwd_hash: number
   email: number
+  review_sum: number
+  review_count: number
   _all: number
 }
 
 
 export type UserAvgAggregateInputType = {
   balance?: true
+  review_sum?: true
+  review_count?: true
 }
 
 export type UserSumAggregateInputType = {
   balance?: true
+  review_sum?: true
+  review_count?: true
 }
 
 export type UserMinAggregateInputType = {
@@ -82,6 +96,8 @@ export type UserMinAggregateInputType = {
   balance?: true
   pwd_hash?: true
   email?: true
+  review_sum?: true
+  review_count?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -92,6 +108,8 @@ export type UserMaxAggregateInputType = {
   balance?: true
   pwd_hash?: true
   email?: true
+  review_sum?: true
+  review_count?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -102,6 +120,8 @@ export type UserCountAggregateInputType = {
   balance?: true
   pwd_hash?: true
   email?: true
+  review_sum?: true
+  review_count?: true
   _all?: true
 }
 
@@ -199,6 +219,8 @@ export type UserGroupByOutputType = {
   balance: number
   pwd_hash: string
   email: string
+  review_sum: number
+  review_count: number
   _count: UserCountAggregateOutputType | null
   _avg: UserAvgAggregateOutputType | null
   _sum: UserSumAggregateOutputType | null
@@ -232,6 +254,8 @@ export type userWhereInput = {
   balance?: Prisma.IntFilter<"user"> | number
   pwd_hash?: Prisma.StringFilter<"user"> | string
   email?: Prisma.StringFilter<"user"> | string
+  review_sum?: Prisma.IntFilter<"user"> | number
+  review_count?: Prisma.IntFilter<"user"> | number
   address?: Prisma.AddressListRelationFilter
   balance_transac?: Prisma.Balance_transacListRelationFilter
   follow_follow_followerTouser?: Prisma.FollowListRelationFilter
@@ -250,6 +274,8 @@ export type userOrderByWithRelationInput = {
   balance?: Prisma.SortOrder
   pwd_hash?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  review_sum?: Prisma.SortOrder
+  review_count?: Prisma.SortOrder
   address?: Prisma.addressOrderByRelationAggregateInput
   balance_transac?: Prisma.balance_transacOrderByRelationAggregateInput
   follow_follow_followerTouser?: Prisma.followOrderByRelationAggregateInput
@@ -271,6 +297,8 @@ export type userWhereUniqueInput = Prisma.AtLeast<{
   prof_pic_oid?: Prisma.StringNullableFilter<"user"> | string | null
   balance?: Prisma.IntFilter<"user"> | number
   pwd_hash?: Prisma.StringFilter<"user"> | string
+  review_sum?: Prisma.IntFilter<"user"> | number
+  review_count?: Prisma.IntFilter<"user"> | number
   address?: Prisma.AddressListRelationFilter
   balance_transac?: Prisma.Balance_transacListRelationFilter
   follow_follow_followerTouser?: Prisma.FollowListRelationFilter
@@ -289,6 +317,8 @@ export type userOrderByWithAggregationInput = {
   balance?: Prisma.SortOrder
   pwd_hash?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  review_sum?: Prisma.SortOrder
+  review_count?: Prisma.SortOrder
   _count?: Prisma.userCountOrderByAggregateInput
   _avg?: Prisma.userAvgOrderByAggregateInput
   _max?: Prisma.userMaxOrderByAggregateInput
@@ -307,6 +337,8 @@ export type userScalarWhereWithAggregatesInput = {
   balance?: Prisma.IntWithAggregatesFilter<"user"> | number
   pwd_hash?: Prisma.StringWithAggregatesFilter<"user"> | string
   email?: Prisma.StringWithAggregatesFilter<"user"> | string
+  review_sum?: Prisma.IntWithAggregatesFilter<"user"> | number
+  review_count?: Prisma.IntWithAggregatesFilter<"user"> | number
 }
 
 export type userCreateInput = {
@@ -317,6 +349,8 @@ export type userCreateInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -335,6 +369,8 @@ export type userUncheckedCreateInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressUncheckedCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacUncheckedCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followUncheckedCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -353,6 +389,8 @@ export type userUpdateInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -371,6 +409,8 @@ export type userUncheckedUpdateInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUncheckedUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUncheckedUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUncheckedUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -389,6 +429,8 @@ export type userCreateManyInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
 }
 
 export type userUpdateManyMutationInput = {
@@ -399,6 +441,8 @@ export type userUpdateManyMutationInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type userUncheckedUpdateManyInput = {
@@ -409,6 +453,8 @@ export type userUncheckedUpdateManyInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type UserScalarRelationFilter = {
@@ -424,10 +470,14 @@ export type userCountOrderByAggregateInput = {
   balance?: Prisma.SortOrder
   pwd_hash?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  review_sum?: Prisma.SortOrder
+  review_count?: Prisma.SortOrder
 }
 
 export type userAvgOrderByAggregateInput = {
   balance?: Prisma.SortOrder
+  review_sum?: Prisma.SortOrder
+  review_count?: Prisma.SortOrder
 }
 
 export type userMaxOrderByAggregateInput = {
@@ -438,6 +488,8 @@ export type userMaxOrderByAggregateInput = {
   balance?: Prisma.SortOrder
   pwd_hash?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  review_sum?: Prisma.SortOrder
+  review_count?: Prisma.SortOrder
 }
 
 export type userMinOrderByAggregateInput = {
@@ -448,10 +500,14 @@ export type userMinOrderByAggregateInput = {
   balance?: Prisma.SortOrder
   pwd_hash?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  review_sum?: Prisma.SortOrder
+  review_count?: Prisma.SortOrder
 }
 
 export type userSumOrderByAggregateInput = {
   balance?: Prisma.SortOrder
+  review_sum?: Prisma.SortOrder
+  review_count?: Prisma.SortOrder
 }
 
 export type UserNullableScalarRelationFilter = {
@@ -583,6 +639,8 @@ export type userCreateWithoutItemInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -600,6 +658,8 @@ export type userUncheckedCreateWithoutItemInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressUncheckedCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacUncheckedCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followUncheckedCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -633,6 +693,8 @@ export type userUpdateWithoutItemInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -650,6 +712,8 @@ export type userUncheckedUpdateWithoutItemInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUncheckedUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUncheckedUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUncheckedUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -667,6 +731,8 @@ export type userCreateWithoutItem_likeInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -684,6 +750,8 @@ export type userUncheckedCreateWithoutItem_likeInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressUncheckedCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacUncheckedCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followUncheckedCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -717,6 +785,8 @@ export type userUpdateWithoutItem_likeInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -734,6 +804,8 @@ export type userUncheckedUpdateWithoutItem_likeInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUncheckedUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUncheckedUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUncheckedUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -751,6 +823,8 @@ export type userCreateWithoutBalance_transacInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followCreateNestedManyWithoutUser_follow_followerTouserInput
   follow_follow_followingTouser?: Prisma.followCreateNestedManyWithoutUser_follow_followingTouserInput
@@ -768,6 +842,8 @@ export type userUncheckedCreateWithoutBalance_transacInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressUncheckedCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followUncheckedCreateNestedManyWithoutUser_follow_followerTouserInput
   follow_follow_followingTouser?: Prisma.followUncheckedCreateNestedManyWithoutUser_follow_followingTouserInput
@@ -801,6 +877,8 @@ export type userUpdateWithoutBalance_transacInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUpdateManyWithoutUser_follow_followerTouserNestedInput
   follow_follow_followingTouser?: Prisma.followUpdateManyWithoutUser_follow_followingTouserNestedInput
@@ -818,6 +896,8 @@ export type userUncheckedUpdateWithoutBalance_transacInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUncheckedUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUncheckedUpdateManyWithoutUser_follow_followerTouserNestedInput
   follow_follow_followingTouser?: Prisma.followUncheckedUpdateManyWithoutUser_follow_followingTouserNestedInput
@@ -835,6 +915,8 @@ export type userCreateWithoutFollow_follow_followerTouserInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacCreateNestedManyWithoutUserInput
   follow_follow_followingTouser?: Prisma.followCreateNestedManyWithoutUser_follow_followingTouserInput
@@ -852,6 +934,8 @@ export type userUncheckedCreateWithoutFollow_follow_followerTouserInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressUncheckedCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacUncheckedCreateNestedManyWithoutUserInput
   follow_follow_followingTouser?: Prisma.followUncheckedCreateNestedManyWithoutUser_follow_followingTouserInput
@@ -874,6 +958,8 @@ export type userCreateWithoutFollow_follow_followingTouserInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -891,6 +977,8 @@ export type userUncheckedCreateWithoutFollow_follow_followingTouserInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressUncheckedCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacUncheckedCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followUncheckedCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -924,6 +1012,8 @@ export type userUpdateWithoutFollow_follow_followerTouserInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUpdateManyWithoutUserNestedInput
   follow_follow_followingTouser?: Prisma.followUpdateManyWithoutUser_follow_followingTouserNestedInput
@@ -941,6 +1031,8 @@ export type userUncheckedUpdateWithoutFollow_follow_followerTouserInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUncheckedUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUncheckedUpdateManyWithoutUserNestedInput
   follow_follow_followingTouser?: Prisma.followUncheckedUpdateManyWithoutUser_follow_followingTouserNestedInput
@@ -969,6 +1061,8 @@ export type userUpdateWithoutFollow_follow_followingTouserInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -986,6 +1080,8 @@ export type userUncheckedUpdateWithoutFollow_follow_followingTouserInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUncheckedUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUncheckedUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUncheckedUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -1003,6 +1099,8 @@ export type userCreateWithoutAddressInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   balance_transac?: Prisma.balance_transacCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followCreateNestedManyWithoutUser_follow_followerTouserInput
   follow_follow_followingTouser?: Prisma.followCreateNestedManyWithoutUser_follow_followingTouserInput
@@ -1020,6 +1118,8 @@ export type userUncheckedCreateWithoutAddressInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   balance_transac?: Prisma.balance_transacUncheckedCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followUncheckedCreateNestedManyWithoutUser_follow_followerTouserInput
   follow_follow_followingTouser?: Prisma.followUncheckedCreateNestedManyWithoutUser_follow_followingTouserInput
@@ -1053,6 +1153,8 @@ export type userUpdateWithoutAddressInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   balance_transac?: Prisma.balance_transacUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUpdateManyWithoutUser_follow_followerTouserNestedInput
   follow_follow_followingTouser?: Prisma.followUpdateManyWithoutUser_follow_followingTouserNestedInput
@@ -1070,6 +1172,8 @@ export type userUncheckedUpdateWithoutAddressInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   balance_transac?: Prisma.balance_transacUncheckedUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUncheckedUpdateManyWithoutUser_follow_followerTouserNestedInput
   follow_follow_followingTouser?: Prisma.followUncheckedUpdateManyWithoutUser_follow_followingTouserNestedInput
@@ -1087,6 +1191,8 @@ export type userCreateWithoutOrder_order_seller_idTouserInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -1104,6 +1210,8 @@ export type userUncheckedCreateWithoutOrder_order_seller_idTouserInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressUncheckedCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacUncheckedCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followUncheckedCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -1126,6 +1234,8 @@ export type userCreateWithoutOrderInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -1143,6 +1253,8 @@ export type userUncheckedCreateWithoutOrderInput = {
   balance?: number
   pwd_hash: string
   email?: string
+  review_sum?: number
+  review_count?: number
   address?: Prisma.addressUncheckedCreateNestedManyWithoutUserInput
   balance_transac?: Prisma.balance_transacUncheckedCreateNestedManyWithoutUserInput
   follow_follow_followerTouser?: Prisma.followUncheckedCreateNestedManyWithoutUser_follow_followerTouserInput
@@ -1176,6 +1288,8 @@ export type userUpdateWithoutOrder_order_seller_idTouserInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -1193,6 +1307,8 @@ export type userUncheckedUpdateWithoutOrder_order_seller_idTouserInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUncheckedUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUncheckedUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUncheckedUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -1221,6 +1337,8 @@ export type userUpdateWithoutOrderInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -1238,6 +1356,8 @@ export type userUncheckedUpdateWithoutOrderInput = {
   balance?: Prisma.IntFieldUpdateOperationsInput | number
   pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  review_sum?: Prisma.IntFieldUpdateOperationsInput | number
+  review_count?: Prisma.IntFieldUpdateOperationsInput | number
   address?: Prisma.addressUncheckedUpdateManyWithoutUserNestedInput
   balance_transac?: Prisma.balance_transacUncheckedUpdateManyWithoutUserNestedInput
   follow_follow_followerTouser?: Prisma.followUncheckedUpdateManyWithoutUser_follow_followerTouserNestedInput
@@ -1349,6 +1469,8 @@ export type userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   balance?: boolean
   pwd_hash?: boolean
   email?: boolean
+  review_sum?: boolean
+  review_count?: boolean
   address?: boolean | Prisma.user$addressArgs<ExtArgs>
   balance_transac?: boolean | Prisma.user$balance_transacArgs<ExtArgs>
   follow_follow_followerTouser?: boolean | Prisma.user$follow_follow_followerTouserArgs<ExtArgs>
@@ -1368,6 +1490,8 @@ export type userSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   balance?: boolean
   pwd_hash?: boolean
   email?: boolean
+  review_sum?: boolean
+  review_count?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type userSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1378,6 +1502,8 @@ export type userSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   balance?: boolean
   pwd_hash?: boolean
   email?: boolean
+  review_sum?: boolean
+  review_count?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type userSelectScalar = {
@@ -1388,9 +1514,11 @@ export type userSelectScalar = {
   balance?: boolean
   pwd_hash?: boolean
   email?: boolean
+  review_sum?: boolean
+  review_count?: boolean
 }
 
-export type userOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "prof_pic_oid" | "balance" | "pwd_hash" | "email", ExtArgs["result"]["user"]>
+export type userOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "prof_pic_oid" | "balance" | "pwd_hash" | "email" | "review_sum" | "review_count", ExtArgs["result"]["user"]>
 export type userInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   address?: boolean | Prisma.user$addressArgs<ExtArgs>
   balance_transac?: boolean | Prisma.user$balance_transacArgs<ExtArgs>
@@ -1425,6 +1553,8 @@ export type $userPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     balance: number
     pwd_hash: string
     email: string
+    review_sum: number
+    review_count: number
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -1863,6 +1993,8 @@ export interface userFieldRefs {
   readonly balance: Prisma.FieldRef<"user", 'Int'>
   readonly pwd_hash: Prisma.FieldRef<"user", 'String'>
   readonly email: Prisma.FieldRef<"user", 'String'>
+  readonly review_sum: Prisma.FieldRef<"user", 'Int'>
+  readonly review_count: Prisma.FieldRef<"user", 'Int'>
 }
     
 

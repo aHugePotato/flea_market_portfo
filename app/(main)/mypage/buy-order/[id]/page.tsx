@@ -116,7 +116,7 @@ export default async function BuyOrderDetailPage({
                             minHeight: { md: "120px" }
                         }}>
                             {(order.delivery_status === order_delivery_status.not_sent) ?
-                                <Typography sx={{ color: "grey", }}>
+                                <Typography sx={{ color: "grey", mb: "10px" }}>
                                     発送をお待ちください。
                                 </Typography> :
                                 <>
@@ -131,13 +131,13 @@ export default async function BuyOrderDetailPage({
                                             配達状況を見る
                                         </OutlinedGrayCardButton>
                                     </NLink>
-                                    {item &&
-                                        <NLink href={`/item/${item.id}`} style={{ display: "block" }}>
-                                            <OutlinedGrayCardButton type="button" sx={{ width: "100%", whiteSpace: "nowrap" }}>
-                                                商品ページ
-                                            </OutlinedGrayCardButton>
-                                        </NLink>}
                                 </>}
+                            {item &&
+                                <NLink href={`/item/${item.id}`} style={{ display: "block" }}>
+                                    <OutlinedGrayCardButton type="button" sx={{ width: "100%", whiteSpace: "nowrap" }}>
+                                        商品ページ
+                                    </OutlinedGrayCardButton>
+                                </NLink>}
                         </Box>
                     </Box>
                 </Box>

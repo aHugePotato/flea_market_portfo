@@ -87,7 +87,7 @@ export default async function ({
                             })
                             :
                             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
-                                <Typography sx={{ color: "grey", py: "50px" }}>商品がありません。</Typography>
+                                <Typography sx={{ color: "grey", pt:"100px", pb: "50px" }}>商品がありません。</Typography>
                             </Box>
                         }
                     </Box>

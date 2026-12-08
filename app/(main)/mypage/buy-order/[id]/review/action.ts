@@ -49,7 +49,11 @@ export default async function reviewAction(_: unknown, formData: FormData) {
 
         await tx.user.update({
             where: { id: sellerId },
-            data: { balance: { increment: order.total } },
+            data: {
+                balance: { increment: order.total },
+                review_sum: { increment: parsed.data.rating },
+                review_count: { increment: 1 },
+            },
         })
         await tx.balance_transac.create({
             data: {

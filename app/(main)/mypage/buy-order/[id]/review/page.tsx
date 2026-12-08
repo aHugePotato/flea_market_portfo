@@ -41,7 +41,7 @@ export default async function OrderReviewPage({
 
     return (
         <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, pt: "10px", pb: "25px", px: { xs: "15px", md: "50px" } }}>
-            <Box sx={{ width: "100%", maxWidth: "600px", minWidth: 0 }}>
+            <Box sx={{ width: "100%", maxWidth: "500px", minWidth: 0 }}>
                 <Box sx={{ display: "flex", justifyContent: "center", position: "relative" }}>
                     <Box sx={{ position: "absolute", top: 0, left: 0, display: "flex", height: "100%", alignItems: "center" }}>
                         <BackLink href={`/mypage/buy-order/${order.id}`} hideLabel style={{ fontSize: "1.25em" }} />
@@ -50,9 +50,7 @@ export default async function OrderReviewPage({
                         受け取りと評価
                     </Typography>
                 </Box>
-                <Box sx={{ mt: "0px", border: "0px solid", borderColor: "borderGray.main", borderRadius: "8px", p: { xs: "20px 15px", md: "30px" } }}>
                     <ReviewForm orderId={order.id} />
-                </Box>
             </Box>
         </Box>
     );

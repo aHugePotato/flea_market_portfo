@@ -20,6 +20,7 @@ import StarBorderRoundedIcon from '@mui/icons-material/StarBorderRounded';
 import type { Metadata } from "next";
 import { areaHoverGray } from "@/theme";
 import { item_status } from "@/generated/prisma/enums";
+import { RoundedRating } from "@/components/CustomMuiComponents";
 
 export const instant = false
 export const metadata: Metadata = {
@@ -47,7 +48,9 @@ export default async function ({
                 select: {
                     name: true,
                     id: true,
-                    prof_pic_oid: true
+                    prof_pic_oid: true,
+                    review_count: true,
+                    review_sum: true,
                 }
             },
             category: true,
@@ -139,9 +142,13 @@ export default async function ({
                                         sizes="50px">
                                     </Image>
                                 </Box>
-                                <Typography sx={{ maxWidth: "150px", maxHeight: "1lh", overflow: "hidden", wordBreak: "break-all" }}>
-                                    {thisItem.user!.name}
-                                </Typography>
+                                <Box>
+                                    <Typography sx={{ maxWidth: "150px", maxHeight: "1lh", overflow: "hidden", wordBreak: "break-all" }}>
+                                        {thisItem.user!.name}
+                                    </Typography>
+                                    <RoundedRating value={thisItem.user.review_sum / (thisItem.user.review_count || 1)}
+                                        readOnly sx={{ mt: "0.1em", fontSize: "1.3em" }} />
+                                </Box>
                             </Box>
                             <ChevronRightIcon />
                         </Box>

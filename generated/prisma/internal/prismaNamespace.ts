@@ -1236,7 +1236,9 @@ export const UserScalarFieldEnum = {
   prof_pic_oid: 'prof_pic_oid',
   balance: 'balance',
   pwd_hash: 'pwd_hash',
-  email: 'email'
+  email: 'email',
+  review_sum: 'review_sum',
+  review_count: 'review_count'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]

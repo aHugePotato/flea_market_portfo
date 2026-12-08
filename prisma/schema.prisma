@@ -42,6 +42,8 @@ model user {
   balance                       Int               @default(0)
   pwd_hash                      String            @db.Char(60)
   email                         String            @unique(map: "uq_user_email") @default("t") @db.VarChar(512)
+  review_sum                    Int               @default(0)
+  review_count                  Int               @default(0)
   address                       address[]
   balance_transac               balance_transac[]
   follow_follow_followerTouser  follow[]          @relation("follow_followerTouser")

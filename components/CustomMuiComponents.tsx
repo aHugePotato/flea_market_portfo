@@ -6,8 +6,11 @@ import FormControl, { FormControlProps } from "@mui/material/FormControl";
 import FormControlLabel, { FormControlLabelProps } from "@mui/material/FormControlLabel";
 import IconButton from "@mui/material/IconButton";
 import Paper, { PaperProps } from "@mui/material/Paper";
+import Rating, { RatingProps } from "@mui/material/Rating";
 import Select, { SelectProps } from "@mui/material/Select";
 import Typography, { TypographyProps } from "@mui/material/Typography";
+import StarBorderRoundedIcon from "@mui/icons-material/StarBorderRounded";
+import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import { alpha, styled } from "@mui/material/styles";
 import { red } from "@mui/material/colors";
 
@@ -22,7 +25,7 @@ export const FocusGreyFormControl = styled(FormControl)<FormControlProps>(({ the
     },
 }));
 
-export const OutlinedFormControlLabel = styled(FormControlLabel)<FormControlLabelProps>(({theme})=>({
+export const OutlinedFormControlLabel = styled(FormControlLabel)<FormControlLabelProps>(({ theme }) => ({
     border: "1px solid",
     borderColor: theme.palette.borderGray.main,
     borderRadius: "8px",
@@ -74,6 +77,15 @@ export const StatusChip = styled(Chip)<ChipProps>(({ theme }) => ({
     borderRadius: "5px",
     "& .MuiChip-label": { paddingLeft: "8px", paddingRight: "8px" }
 }))
+
+export function RoundedRating(props: RatingProps) {
+    return <Rating
+        {...props}
+        icon={props.icon ?? <StarRoundedIcon sx={{ fontSize: "inherit" }} />}
+        emptyIcon={props.emptyIcon ?? <StarBorderRoundedIcon sx={{ fontSize: "inherit", ml: "-2px" }} />}
+        sx={{pl:"2px", fontSize: "1.25em", ...props.sx }}
+    />
+}
 
 export const LineClampTypography = styled(Typography)<TypographyProps>({
     display: "-webkit-box",

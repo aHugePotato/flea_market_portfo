@@ -40,7 +40,7 @@ export default async function BuyOrderPage({
             where: { user_id: sessionUser!.id },
             skip: (curPage - 1) * PerPage,
             take: PerPage,
-            orderBy: { id: "desc" },
+            orderBy: { createdAt: "desc" },
             include: {
                 item: {
                     select: {

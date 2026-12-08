@@ -41,7 +41,7 @@ export default async function SellOrderPage({
             where,
             skip: (curPage - 1) * PerPage,
             take: PerPage,
-            orderBy: { id: "desc" },
+            orderBy: { createdAt: "desc" },
             include: {
                 item: {
                     select: {

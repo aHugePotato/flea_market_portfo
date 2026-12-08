@@ -15,12 +15,13 @@ import { grey, red } from "@mui/material/colors";
 import userFollowAction from "@/lib/userFollowAction";
 import FolUnfolButton from "./FolUnfolButton";
 import type { Metadata } from "next";
+import { RoundedRating } from "@/components/CustomMuiComponents";
 
 export const instant = false
 
 export const metadata: Metadata = {
-    title: "ユーザー",
-    description: "ユーザーページ",
+  title: "ユーザー",
+  description: "ユーザーページ",
 }
 
 export default async function ({
@@ -109,11 +110,11 @@ export default async function ({
     }}>
       <Box sx={{
         display: "grid", justifyContent: "space-between", maxWidth: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1))",
-        alignItems: "center",
-        gridTemplateAreas: { xs: "'a' 'b'", md: "'a b'" }, rowGap: "25px", pb: "50px", pr: { md: "50px" }
+        alignItems: "center", gridTemplateAreas: { xs: "'a' 'b'", md: "'a b'" },
+        rowGap: "25px", columnGap: "20px", pb: "50px", pr: { md: "50px" }
       }}>
         <Box>
-          <Box sx={{ gridArea: "a", display: "flex", alignItems: "center", gap: "10px" }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <Box sx={{ position: "relative", borderRadius: "50%", overflow: "hidden", width: "100px", height: "100px" }}>
               <Image
                 src={pageUser!.prof_pic_oid ? process.env.R2_URL + pageUser!.prof_pic_oid : "/img/no_profile_pic.jpg"}
@@ -126,14 +127,20 @@ export default async function ({
               {pageUser!.name}
             </Typography>
           </Box>
-          <Box>
-            <Typography sx={{ mt: "5px", ml: "5px", color: grey[700] }}>
+          <Box sx={{ mt: "15px", display: "flex", alignItems: "center", gap: "20px" }}>
+            <Typography sx={{ color: grey[700], display: "flex", alignItems: "center" }}>
+              <RoundedRating value={pageUser.review_sum / (pageUser.review_count || 1)} readOnly sx={{ mt: "0.1em", fontSize: "1.3em" }} />
+              &nbsp;{`(${pageUser.review_count})`}
+            </Typography>
+            <Typography sx={{ color: grey[700] }}>
               フォロワー&nbsp;&nbsp;
               <Typography component="span" sx={{ fontWeight: "500", color: "black" }}>
                 {pageUser!._count.follow_follow_followingTouser}
               </Typography>
             </Typography>
           </Box>
+          <Typography sx={{ mt: "10px", display: pageUser.description && pageUser.description !== "" ? "block" : "none" }}>
+            {pageUser.description}</Typography>
         </Box>
         <Box component="form" sx={{ gridArea: "b", }} action={userFollowAction}>
           <FolUnfolButton following={!!userFollowId} IsUserSelf={pageUserId === thisUser?.id} />
@@ -150,9 +157,9 @@ export default async function ({
           display: "grid", gridTemplateColumns: { xs: "repeat(2,1fr)", md: "repeat(auto-fill,var(--item-size))" },
           height: "fit-content", gap: "10px",
         }}>
-          <Typography component="h1"
-            sx={{ mt: "10px", mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
-            {pageUser!.name}さんの商品
+          <Typography component="h2"
+            sx={{ mt: "10px", mb: "0.5em", fontSize: "1.1em", gridArea: "1 / 1 / 2 / -1" }}>
+            出品中の商品
           </Typography>
           {items.length ?
             items.map((a) => {
@@ -164,7 +171,7 @@ export default async function ({
             })
             :
             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
-              <Typography sx={{ color: "grey", py: "50px" }}>商品がありません。</Typography>
+              <Typography sx={{ color: "grey", pt: "100px", pb: "50px" }}>商品がありません。</Typography>
             </Box>
           }
         </Box>
@@ -174,6 +181,6 @@ export default async function ({
             color="primary" count={pageCount} page={curPage} basePath={`/user/${pageUserId}`} />
         </Box>
       </Box>
-    </Box>
+    </Box >
   )
 }
