@@ -32,7 +32,7 @@ export default async function reviewAction(_: unknown, formData: FormData) {
                 status: true,
                 delivery_status: true,
                 rating: true,
-                item: { select: { user_id: true } },
+                seller_id: true,
             },
         })
         if (!order) throw new ActionUnprocessableError("注文が見つかりません。")
@@ -43,7 +43,7 @@ export default async function reviewAction(_: unknown, formData: FormData) {
             order.rating !== null)
             throw new ActionUnprocessableError("この注文は受け取り評価できません。")
 
-        const sellerId = order.item.user_id
+        const sellerId = order.seller_id
         if (!sellerId || sellerId === userId)
             throw new ActionUnprocessableError("販売者を確認できません。")
 

@@ -52,6 +52,7 @@ export default async function buyAction(previousState: unknown, formData: FormDa
                         item_name: thisItem.name,
                         total: thisItem.price,
                         user_id: thisUserId,
+                        seller_id: thisItem.user_id,
                         balance_pay_amount: payment_method === "balance" ? thisItem.price : 0,
                         extern_pay_amount: payment_method === "credit_card" ? thisItem.price : 0,
                         address_postal: thisAddress.postal_code,

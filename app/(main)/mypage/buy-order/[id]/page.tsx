@@ -15,7 +15,6 @@ import orderDeliveryStatusConfig from "@/lib/type-config/orderDeliveryStatusConf
 import orderStatusConfig from "@/lib/type-config/orderStatusConfig";
 import { dateToDateString } from "@/utils/helpers";
 import { order_delivery_status, order_status } from "@/generated/prisma/enums";
-import Divider from "@mui/material/Divider";
 
 export const instant = false;
 
@@ -35,21 +34,26 @@ export default async function BuyOrderDetailPage({
 
     const order = await prisma.order.findFirst({
         where: { id: awaitedParams.id, user_id: sessionUser!.id },
-    });
-    if (!order) notFound();
-
-    // Keep the order readable even when its original item no longer exists.
-    const item = await prisma.item.findUnique({
-        where: { id: order.item_id },
-        select: {
-            id: true,
-            item_img: {
-                select: { object_id: true },
-                orderBy: { order: "asc" },
-                take: 1,
+        include: {
+            item: {
+                select: {
+                    id: true,
+                    item_img: {
+                        select: { object_id: true },
+                        orderBy: { order: "asc" },
+                        take: 1,
+                    },
+                },
+            },
+            user_order_seller_idTouser: {
+                select: { id: true, name: true },
             },
         },
     });
+    if (!order) notFound();
+
+    const seller = order.user_order_seller_idTouser;
+    const item = order.item;
 
     const imageUrl = item?.item_img.length
         ? `${process.env.R2_URL}${item.item_img[0].object_id}`
@@ -66,11 +70,11 @@ export default async function BuyOrderDetailPage({
             pt: "10px", pb: "25px", px: { xs: "15px", md: "50px" }
         }}>
             <Box sx={{ width: "100%", maxWidth: "900px", minWidth: 0 }}>
-                <Box sx={{ display: "flex", justifyContent: "center", position: "relative", mt: "0px",}}>
+                <Box sx={{ display: "flex", justifyContent: "center", position: "relative", mt: "0px", }}>
                     <Box sx={{ position: "absolute", top: 0, left: 0, display: "flex", height: "100%", alignItems: "center" }}>
                         <BackLink href="/mypage/buy-order" hideLabel style={{ fontSize: "1.25em" }} />
                     </Box>
-                    <Typography component="h1" variant="h6" sx={{fontSize:"1.1em"}}>
+                    <Typography component="h1" variant="h6" sx={{ fontSize: "1.1em" }}>
                         注文
                     </Typography>
                 </Box>
@@ -139,11 +143,21 @@ export default async function BuyOrderDetailPage({
                 </Box>
 
                 <Box sx={{
-                    mt: "15px",
+                    mt: "20px",
                     borderRadius: "8px",
                     p: { xs: "10px", md: "15px" },
                 }}>
-                    <Typography component="h2" sx={{ fontWeight: "500", mb: "15px", fontSize: "1.1em" }}>
+                    <Typography component="h2" sx={{ fontWeight: "500", fontSize: "1.1em", mb: "5px" }}>
+                        出品者
+                    </Typography>
+                    {seller ?
+                        <Box sx={{ color: "linkBlue.main", width: "fit-content" }}>
+                            <NLink href={`/user/${seller.id}`} style={{ color: "inherit" }}>
+                                {seller.name}
+                            </NLink>
+                        </Box> :
+                        <Typography sx={{ color: "grey" }}>削除されました</Typography>}
+                    <Typography component="h2" sx={{ fontWeight: "500", mt: "20px", mb: "15px", fontSize: "1.1em" }}>
                         注文情報
                     </Typography>
                     <Box sx={{

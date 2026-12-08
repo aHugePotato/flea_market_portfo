@@ -30,5 +30,5 @@ export default async function (formData: FormData) {
     revalidatePath("/mypage", "layout")
     revalidatePath("/", "page")
     revalidatePath("/item/[id]", "layout")
-    redirect("list/success")
+    redirect("/mypage/published/list/success")
 }

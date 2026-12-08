@@ -36,5 +36,5 @@ export default async function (formData: FormData) {
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })
     revalidatePath("/mypage/published", "page")
     revalidatePath("/item/[id]", "layout")
-    redirect("delete/success")
+    redirect("/mypage/published/delete/success")
 }

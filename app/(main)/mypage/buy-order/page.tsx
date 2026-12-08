@@ -79,7 +79,7 @@ export default async function BuyOrderPage({
                         "&>li:not(:first-child)": { mt: "15px" },
                     }}>
                         {orders.length ? orders.map((order) => {
-                            const imageUrl = order.item.item_img.length
+                            const imageUrl = order.item?.item_img.length
                                 ? `${process.env.R2_URL}${order.item.item_img[0].object_id}`
                                 : "/img/no_image.jpg";
 

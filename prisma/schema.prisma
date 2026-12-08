@@ -13,13 +13,13 @@ model item {
   description    String?        @db.VarChar(2048)
   conditon_id    Int            @default(0)
   category_id    Int?
-  user_id        String?        @db.Uuid
+  user_id        String         @db.Uuid
   createdAt      DateTime       @default(now()) @db.Timestamp(6)
   price          Int            @default(0)
   status         item_status    @default(listed)
   category       category?      @relation(fields: [category_id], references: [id], onDelete: Restrict, map: "fk_item_category")
   item_condition item_condition @relation(fields: [conditon_id], references: [id], map: "fk_item_item_condition")
-  user           user?          @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_item_user")
+  user           user           @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_item_user")
   item_img       item_img[]
   item_like      item_like[]
   order          order[]
@@ -48,6 +48,7 @@ model user {
   follow_follow_followingTouser follow[]          @relation("follow_followingTouser")
   item                          item[]
   item_like                     item_like[]
+  order_order_seller_idTouser   order[]           @relation("order_seller_idTouser")
   order                         order[]
 }
 
@@ -64,7 +65,7 @@ model item_like {
   user_id   String   @db.Uuid
   createdAt DateTime @default(now()) @db.Timestamp(6)
   item      item     @relation(fields: [item_id], references: [id], onDelete: Cascade, map: "fk_item_like_item")
-  user      user     @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_item_like_user")
+  user      user     @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_item_like_user")
 
   @@unique([item_id, user_id], map: "uq_item_like_item_user")
 }
@@ -113,27 +114,29 @@ model address {
 }
 
 model order {
-  id                 String                @id @db.Uuid
-  item_id            String                @db.Uuid
-  item_name          String                @db.VarChar(256)
-  total              Int
-  user_id            String                @db.Uuid
-  balance_pay_amount Int
-  extern_pay_amount  Int
-  address_postal     Int
-  last_name          String                @db.VarChar(32)
-  first_name         String                @db.VarChar(32)
-  phone              String                @db.VarChar(11)
-  address1           String                @db.VarChar(64)
-  address2           String                @db.VarChar(64)
-  address3           String                @db.VarChar(64)
-  status             order_status          @default(pending)
-  delivery_status    order_delivery_status @default(not_sent)
-  tracking_number    String?               @db.VarChar(35)
-  createdAt          DateTime              @default(now()) @db.Timestamp(6)
-  rating             Int?
-  item               item                  @relation(fields: [item_id], references: [id], onDelete: NoAction, map: "fk_order_item")
-  user               user                  @relation(fields: [user_id], references: [id], onDelete: NoAction, map: "fk_order_user")
+  id                         String                @id @db.Uuid
+  item_id                    String?               @db.Uuid
+  item_name                  String                @db.VarChar(256)
+  total                      Int
+  user_id                    String?               @db.Uuid
+  balance_pay_amount         Int
+  extern_pay_amount          Int
+  address_postal             Int
+  last_name                  String                @db.VarChar(32)
+  first_name                 String                @db.VarChar(32)
+  phone                      String                @db.VarChar(11)
+  address1                   String                @db.VarChar(64)
+  address2                   String                @db.VarChar(64)
+  address3                   String                @db.VarChar(64)
+  status                     order_status          @default(pending)
+  delivery_status            order_delivery_status @default(not_sent)
+  tracking_number            String?               @db.VarChar(35)
+  createdAt                  DateTime              @default(now()) @db.Timestamp(6)
+  rating                     Int?
+  seller_id                  String?               @db.Uuid
+  item                       item?                 @relation(fields: [item_id], references: [id], map: "fk_order_item")
+  user_order_seller_idTouser user?                 @relation("order_seller_idTouser", fields: [seller_id], references: [id], map: "fk_order_seller_user")
+  user                       user?                 @relation(fields: [user_id], references: [id], map: "fk_order_user")
 }
 
 enum balance_transac_type {

@@ -23,5 +23,5 @@ export default async function (formData: FormData) {
     })
     revalidatePath("/mypage/address", "page")
     revalidatePath("/item/[id]/buy", "page")
-    redirect("delete/success")
+    redirect("/mypage/address/delete/success")
 }
