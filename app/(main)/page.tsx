@@ -68,11 +68,11 @@ export default async function Home({
           width: { xs: "100%", md: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1))" },
         }}>
           <Box sx={{
-            display: "grid", gridTemplateColumns: { xs: "repeat(2,1fr)", md: "repeat(auto-fill,var(--item-size))" },
-            height: "fit-content", gap: "10px", justifyContent: "center",
+            display: "grid", gridTemplateColumns: !items.length ? null : { xs: "repeat(2,1fr)", md: "repeat(auto-fill,var(--item-size))" },
+            height: "fit-content", gap: "10px", justifyContent: items.length ? "center" : null,
           }}>
             <Typography component="h1" variant="h6"
-              sx={{mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
+              sx={{ mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
               新着商品
             </Typography>
             {items.length ?
@@ -85,7 +85,7 @@ export default async function Home({
               })
               :
               <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
-                <Typography sx={{ color: "grey", py: "50px" }}>商品がありません。</Typography>
+                <Typography sx={{ color: "grey", py: "100px" }}>商品がありません。</Typography>
               </Box>
             }
           </Box>

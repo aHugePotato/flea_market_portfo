@@ -110,43 +110,41 @@ export default async function ({
     }}>
       <Box sx={{
         display: "grid", justifyContent: "space-between", maxWidth: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1))",
-        alignItems: "center", gridTemplateAreas: { xs: "'a' 'b'", md: "'a b'" },
-        rowGap: "25px", columnGap: "20px", pb: "50px", pr: { md: "50px" }
+        gridTemplateAreas: { xs: "'a' 'c' 'd' 'b'", md: "'a b' 'c c' 'd d'" }, gridTemplateColumns: "auto 1fr",
+        columnGap: { md: "50px" }, pb: "50px", pr: { md: "50px" }
       }}>
-        <Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <Box sx={{ position: "relative", borderRadius: "50%", overflow: "hidden", width: "100px", height: "100px" }}>
-              <Image
-                src={pageUser!.prof_pic_oid ? process.env.R2_URL + pageUser!.prof_pic_oid : "/img/no_profile_pic.jpg"}
-                alt="プロフィール写真" fill loading="eager" style={{ objectFit: 'cover' }}
-                sizes="100px">
-              </Image>
-            </Box>
-            <Typography component="h1" variant="h6"
-              sx={{ maxWidth: "200px", maxHeight: "1lh", overflow: "hidden", wordBreak: "break-all" }}>
-              {pageUser!.name}
-            </Typography>
+        <Box sx={{ gridArea: "a", display: "flex", alignItems: "center", gap: "10px" }}>
+          <Box sx={{ position: "relative", borderRadius: "50%", overflow: "hidden", width: "100px", height: "100px" }}>
+            <Image
+              src={pageUser!.prof_pic_oid ? process.env.R2_URL + pageUser!.prof_pic_oid : "/img/no_profile_pic.jpg"}
+              alt="プロフィール写真" fill loading="eager" style={{ objectFit: 'cover' }}
+              sizes="100px">
+            </Image>
           </Box>
-          <Box sx={{ mt: "15px", display: "flex", alignItems: "center", gap: "20px" }}>
-            <Typography sx={{ color: grey[700], display: "flex", alignItems: "center" }}>
-              <RoundedRating value={pageUser.review_sum / (pageUser.review_count || 1)} readOnly sx={{ mt: "0.1em", fontSize: "1.3em" }} />
-              &nbsp;{`(${pageUser.review_count})`}
-            </Typography>
-            <Typography sx={{ color: grey[700] }}>
-              フォロワー&nbsp;&nbsp;
-              <Typography component="span" sx={{ fontWeight: "500", color: "black" }}>
-                {pageUser!._count.follow_follow_followingTouser}
-              </Typography>
-            </Typography>
-          </Box>
-          <Typography sx={{ mt: "10px", display: pageUser.description && pageUser.description !== "" ? "block" : "none" }}>
-            {pageUser.description}</Typography>
+          <Typography component="h1" variant="h6"
+            sx={{ maxWidth: "200px", maxHeight: "1lh", overflow: "hidden", wordBreak: "break-all" }}>
+            {pageUser!.name}
+          </Typography>
         </Box>
-        <Box component="form" sx={{ gridArea: "b", }} action={userFollowAction}>
+        <Box component="form" sx={{ gridArea: "b", height: { md: "100px" }, mt: { xs: "15px", md: 0 }, display: "flex", alignItems: "center" }} action={userFollowAction}>
           <FolUnfolButton following={!!userFollowId} IsUserSelf={pageUserId === thisUser?.id} />
           <input type="hidden" name="target_user_id" value={pageUserId ?? ""} />
           <input type="hidden" name="follow_id" value={userFollowId ?? ""} />
         </Box>
+        <Box sx={{ gridArea: "c", mt: "15px", display: "flex", alignItems: "center", gap: "20px" }}>
+          <Typography sx={{ color: grey[700], display: "flex", alignItems: "center" }}>
+            <RoundedRating value={pageUser.review_sum / (pageUser.review_count || 1)} readOnly sx={{ mt: "0.1em", fontSize: "1.3em" }} />
+            &nbsp;{`(${pageUser.review_count})`}
+          </Typography>
+          <Typography sx={{ color: grey[700] }}>
+            フォロワー&nbsp;&nbsp;
+            <Typography component="span" sx={{ fontWeight: "500", color: "black" }}>
+              {pageUser!._count.follow_follow_followingTouser}
+            </Typography>
+          </Typography>
+        </Box>
+        <Typography sx={{ gridArea: "d", mt: "10px", display: pageUser.description && pageUser.description !== "" ? "block" : "none" }}>
+          {pageUser.description}</Typography>
       </Box>
       <Divider />
       <Box sx={{

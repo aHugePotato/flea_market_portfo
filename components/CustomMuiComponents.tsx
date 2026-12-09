@@ -12,7 +12,7 @@ import Typography, { TypographyProps } from "@mui/material/Typography";
 import StarBorderRoundedIcon from "@mui/icons-material/StarBorderRounded";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import { alpha, styled } from "@mui/material/styles";
-import { red } from "@mui/material/colors";
+import { grey, red } from "@mui/material/colors";
 
 export const CustomIconButton = styled(IconButton)((theme) => ({
     borderRadius: "0.4em",
@@ -82,7 +82,7 @@ export function RoundedRating(props: RatingProps) {
     return <Rating
         {...props}
         icon={props.icon ?? <StarRoundedIcon sx={{ fontSize: "inherit" }} />}
-        emptyIcon={props.emptyIcon ?? <StarBorderRoundedIcon sx={{ fontSize: "inherit", ml: "-2px" }} />}
+        emptyIcon={props.emptyIcon ?? <StarBorderRoundedIcon sx={{fontSize: "inherit", ml: "-2px" }} />}
         sx={{pl:"2px", fontSize: "1.25em", ...props.sx }}
     />
 }
