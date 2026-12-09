@@ -1,20 +1,30 @@
-import Box from "@mui/material/Box";
-import { Children } from "react";
-import FilterPanel from "./FilterPanel";
 import prisma from "@/lib/prisma";
 import { auth } from "@/auth";
 import { connection } from "next/server";
-import { redirect } from "next/navigation";
-import Typography from "@mui/material/Typography";
-import ItemCard from "@/components/ItemCard";
-import Pagination from "@/components/Pagination";
-import redirectToLogin from "@/lib/redirectToLogin";
 import { item_status } from "@/generated/prisma/enums";
-import ItemCardWithFav from "@/components/ItemCardWithFav";
+import type { Prisma } from "@/generated/prisma/client";
+import z from "zod";
+import SearchClient from "./SearchClient";
 
 export const instant = false
 
-export default async function ({
+const integerString = z.string().trim().min(1).regex(/^-?\d+$/).transform(Number)
+const optionalInteger = integerString.optional()
+const sortSchema = z.enum(["latest", "price_asc", "price_desc", "likes"])
+const searchParamsSchema = z.object({
+    page: optionalInteger,
+    keyword: z.string().trim().optional(),
+    category: optionalInteger,
+    min_price: optionalInteger,
+    max_price: optionalInteger,
+    conditon: z.preprocess(
+        (value) => value === undefined ? [] : Array.isArray(value) ? value : [value],
+        z.array(integerString).catch([]),
+    ).default([]),
+    sort: sortSchema.default("latest"),
+})
+
+export default async function SearchPage({
     searchParams,
 }: {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
@@ -23,88 +33,83 @@ export default async function ({
     await connection()
     const session = await auth()
     const thisUser = session?.user ?? null
-    if (!thisUser)
-        await redirectToLogin()
-    const curPage: number = Number(awaitedSearchParams.page || 1)
-    const likeCount = await prisma.item_like.count({ where: { user_id: thisUser!.id } })
-    const pageCount = Math.ceil(likeCount / 24)
+    const parsedSearchParams = searchParamsSchema.parse(awaitedSearchParams)
+    const curPage = Math.max(1, parsedSearchParams.page ?? 1)
+    const { keyword, category, conditon: conditions, min_price: minPrice, max_price: maxPrice, sort } = parsedSearchParams
 
-
-
-    let query: {
-        skip: number,
-        take: number,
-        orderBy: { createdAt: "desc" | "asc" },
-        where: { status: item_status },
-        select: {
-            id: boolean,
-            name: boolean,
-            item_img: {
-                orderBy: { order: "desc" | "asc" },
-                take: number
+    const where: Prisma.itemWhereInput = {
+        status: item_status.listed,
+        ...(keyword ? { name: { contains: keyword, mode: "insensitive" } } : {}),
+        ...(category !== undefined ? { category_id: category } : {}),
+        ...(conditions.length ? { conditon_id: { in: conditions } } : {}),
+        ...((minPrice !== undefined || maxPrice !== undefined) ? {
+            price: {
+                ...(minPrice !== undefined ? { gte: minPrice } : {}),
+                ...(maxPrice !== undefined ? { lte: maxPrice } : {}),
             },
-            item_like?: { where: { user_id: string }, take: number }
-        }
+        } : {}),
     }
-    query = {
+
+    const orderBy = sort === "price_asc"
+        ? { price: "asc" as const }
+        : sort === "price_desc"
+            ? { price: "desc" as const }
+            : sort === "likes"
+                ? { item_like: { _count: "desc" as const } }
+                : { createdAt: "desc" as const }
+    const select = {
+        id: true,
+        name: true,
+        item_img: {
+            orderBy: { order: "asc" },
+            take: 1,
+        },
+        ...(thisUser?.id
+            ? { item_like: { where: { user_id: thisUser.id }, take: 1 } }
+            : {}),
+    } satisfies Prisma.itemFindManyArgs["select"]
+    const query = {
         skip: (curPage - 1) * 24,
         take: 24,
-        orderBy: { createdAt: "desc" },
-        where: { status: item_status.listed },
-        select: {
-            id: true,
-            name: true,
-            item_img: {
-                orderBy: { order: "asc" },
-                take: 1
-            },
-        }
-    }
-    if (thisUser)
-        query.select.item_like = { where: { user_id: thisUser!.id! }, take: 1 }
-    let items = await prisma.item.findMany(query)
+        orderBy,
+        where,
+        select,
+    } satisfies Prisma.itemFindManyArgs
+    const [itemCount, items, categories, itemConditions] = await Promise.all([
+        prisma.item.count({ where }),
+        prisma.item.findMany(query),
+        prisma.category.findMany({
+            orderBy: { id: "asc" },
+            select: { id: true, name: true },
+        }),
+        prisma.item_condition.findMany({
+            orderBy: { order: "asc" },
+            select: { id: true, name: true },
+        }),
+    ])
+    const pageCount = Math.ceil(itemCount / 24)
+    const searchItems = items.map((item) => ({
+        id: item.id,
+        name: item.name,
+        imgUrl: item.item_img.length
+            ? process.env.R2_URL! + item.item_img[0].object_id
+            : "/img/no_image.jpg",
+        userLikeId: item.item_like?.[0]?.id ?? "",
+    }))
 
     return (
-        <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, py: "50px", px: { xs: "10px", md: "15px" } }}>
-            <Box sx={{
-                display: "grid", gridTemplateColumns: { xs: "1fr", md: "auto 1fr" }, gridTemplateRows: "1fr",
-                minWidth: 0, width: "1080px"
-            }}>
-                <FilterPanel />
-                <Box sx={{
-                    pl: { md: "25px" },
-                    minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto", "--item-size": "200px",
-                    maxWidth: { xs: "100%", md: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1) + 25px * 2)" },
-                }}>
-                    <Box sx={{
-                        display: "grid", height: "fit-content",
-                        gridTemplateColumns: !items.length ? null : { xs: "repeat(2,1fr)", md: "repeat(auto-fill,var(--item-size))" },
-                        gap: "10px",
-                    }}>
-                        <Typography component="h1" variant="h6"
-                            sx={{ mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
-                            検索結果
-                        </Typography>
-                        {items.length ?
-                            items.map((a) => {
-                                let imgUrl = a.item_img.length ? process.env.R2_URL! + a.item_img[0].object_id : "/img/no_image.jpg"
-                                return (<ItemCardWithFav title={a.name} imgUrl={imgUrl} linkUrlPath={`/item/${a.id}`}
-                                    imageSizes="(min-width: 600px) 225px, 50vw"
-                                    itemId={a.id} userLikeId={a.item_like?.length ? a.item_like[0].id : ""}
-                                    sx={{ width: { xs: "100%", md: "var(--item-size)" } }} key={a.id} />)
-                            })
-                            :
-                            <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
-                                <Typography sx={{ color: "grey", py: "100px" }}>商品がありません。</Typography>
-                            </Box>
-                        }
-                    </Box>
-                    <Box sx={{ pt: "30px", display: "flex", justifyContent: "center" }}>
-                        <Pagination sx={{ display: items.length ? null : "none" }}
-                            color="primary" count={pageCount} page={curPage} basePath={"/mypage/favorite"} />
-                    </Box>
-                </Box>
-            </Box>
-        </Box>
+        <SearchClient
+            items={searchItems}
+            categories={categories}
+            itemConditions={itemConditions}
+            category={category}
+            minPrice={minPrice}
+            maxPrice={maxPrice}
+            conditions={conditions}
+            sort={sort}
+            pageCount={pageCount}
+            currentPage={curPage}
+            query={awaitedSearchParams}
+        />
     )
 }

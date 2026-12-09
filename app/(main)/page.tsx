@@ -17,9 +17,9 @@ export default async function Home({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
   const awaitedSearchParams = await searchParams
-  const curPage: number = Number(awaitedSearchParams.page || 1)
-  let pageCount = await prisma.item.count()
-  pageCount = Math.ceil(pageCount / 24)
+  const curPage: number = Number(awaitedSearchParams.page || 1), perPage = 24
+  let pageCount = await prisma.item.count({ where: { status: item_status.listed } })
+  pageCount = Math.ceil(pageCount / perPage)
   await connection()
   const session = await auth()
   const thisUser = session?.user ?? null
@@ -40,8 +40,8 @@ export default async function Home({
     }
   }
   query = {
-    skip: (curPage - 1) * 24,
-    take: 24,
+    skip: (curPage - 1) * perPage,
+    take: perPage,
     orderBy: { createdAt: "desc" },
     where: { status: item_status.listed },
     select: {
@@ -90,7 +90,7 @@ export default async function Home({
             }
           </Box>
 
-          <Box sx={{ mt: "20px", display: "flex", justifyContent: "center" }}>
+          <Box sx={{pt: "30px", pb: "50px", display: "flex", justifyContent: "center" }}>
             <Pagination color="primary" count={pageCount} page={curPage} basePath={"/"} />
           </Box>
         </Box>

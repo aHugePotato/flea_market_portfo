@@ -135,7 +135,7 @@ export default async function ({
                                 <Typography sx={{ color: "grey", pt: "50px", }}>出品がありません。</Typography>
                             </Box>}
                     </Box>
-                    <Box sx={{ pt: "30px", display: pageCount > 1 ? "flex" : "none", justifyContent: "center" }}>
+                    <Box sx={{ pt: "30px", pb: "10px", display: pageCount > 1 ? "flex" : "none", justifyContent: "center" }}>
                         <Pagination sx={{}}
                             color="primary" count={pageCount} page={curPage} basePath={"/mypage/published"} />
                     </Box>

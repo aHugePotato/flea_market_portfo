@@ -99,7 +99,7 @@ export default async function ({
                             </Box>
                         }
                     </Box>
-                    <Box sx={{ pt: "30px", display: "flex", justifyContent: "center" }}>
+                    <Box sx={{ pt: "30px", pb: "75px", display: "flex", justifyContent: "center" }}>
                         <Pagination sx={{ display: pageCount > 1 ? null : "none" }}
                             color="primary" count={pageCount} page={curPage} basePath={"/mypage/wallet"} />
                     </Box>

@@ -16,6 +16,7 @@ import userFollowAction from "@/lib/userFollowAction";
 import FolUnfolButton from "./FolUnfolButton";
 import type { Metadata } from "next";
 import { RoundedRating } from "@/components/CustomMuiComponents";
+import { item_status } from "@/generated/prisma/enums";
 
 export const instant = false
 
@@ -68,7 +69,7 @@ export default async function ({
       },
       item_like?: { where: { user_id: string }, take: number }
     },
-    where: { user_id: string }
+    where: { user_id: string, status: item_status }
   }
   query = {
     skip: (curPage - 1) * 24,
@@ -82,7 +83,7 @@ export default async function ({
         take: 1
       },
     },
-    where: { user_id: pageUserId }
+    where: { user_id: pageUserId, status: item_status.listed }
   }
   if (thisUser)
     query.select.item_like = { where: { user_id: thisUser!.id! }, take: 1 }
@@ -174,7 +175,7 @@ export default async function ({
           }
         </Box>
 
-        <Box sx={{ mt: "20px", display: "flex", justifyContent: "center" }}>
+        <Box sx={{ pt: "30px", pb: "50px", display: "flex", justifyContent: "center" }}>
           <Pagination sx={{ display: pageCount ? null : "none" }}
             color="primary" count={pageCount} page={curPage} basePath={`/user/${pageUserId}`} />
         </Box>

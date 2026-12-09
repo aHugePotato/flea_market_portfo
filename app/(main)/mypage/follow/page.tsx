@@ -24,8 +24,8 @@ export default async function ({
         await redirectToLogin()
 
     const curPage: number = Number(awaitedSearchParams.page || 1)
-    const likeCount = await prisma.follow.count({ where: { follower: sessionUser!.id } })
-    const pageCount = Math.ceil(likeCount / 15)
+    const folCount = await prisma.follow.count({ where: { follower: sessionUser!.id } })
+    const pageCount = Math.ceil(folCount / 15)
 
     const userFollowing = await prisma.follow.findMany({
         skip: (curPage - 1) * 15,
@@ -86,7 +86,7 @@ export default async function ({
                                 <Typography sx={{ color: "grey", py: "50px" }}>フォロワーがありません。</Typography>
                             </Box>}
                     </Box>
-                    <Box sx={{ pt: "30px", display: "flex", justifyContent: "center" }}>
+                    <Box sx={{ pt: "30px", pb: "75px", display: "flex", justifyContent: "center" }}>
                         <Pagination sx={{ display: pageCount > 1 ? null : "none" }}
                             color="primary" count={pageCount} page={curPage} basePath={"/mypage/follow"} />
                     </Box>

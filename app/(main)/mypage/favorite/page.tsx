@@ -52,7 +52,6 @@ export default async function ({
         },
         where: {
             user_id: thisUser!.id,
-            item: { status: item_status.listed }
         }
     })
     const likeItems = likes.map(a => a.item)
@@ -91,7 +90,7 @@ export default async function ({
                             </Box>
                         }
                     </Box>
-                    <Box sx={{ pt: "30px", display: "flex", justifyContent: "center" }}>
+                    <Box sx={{ pt: "30px", pb: "75px", display: "flex", justifyContent: "center" }}>
                         <Pagination sx={{ display: likes.length ? null : "none" }}
                             color="primary" count={pageCount} page={curPage} basePath={"/mypage/favorite"} />
                     </Box>

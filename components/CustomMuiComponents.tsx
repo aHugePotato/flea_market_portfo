@@ -37,6 +37,8 @@ export const OutlinedFormControlLabel = styled(FormControlLabel)<FormControlLabe
 
 export function GreySelect<Value = unknown>(props: SelectProps<Value>) {
     return <Select<Value> {...props} MenuProps={{
+        anchorOrigin: { vertical: 'bottom', horizontal: 'left', },
+        transformOrigin: { vertical: 'top', horizontal: 'left', },
         ...props.MenuProps,
         sx: {
             maxHeight: "300px",
@@ -82,8 +84,8 @@ export function RoundedRating(props: RatingProps) {
     return <Rating
         {...props}
         icon={props.icon ?? <StarRoundedIcon sx={{ fontSize: "inherit" }} />}
-        emptyIcon={props.emptyIcon ?? <StarBorderRoundedIcon sx={{fontSize: "inherit", ml: "-2px" }} />}
-        sx={{pl:"2px", fontSize: "1.25em", ...props.sx }}
+        emptyIcon={props.emptyIcon ?? <StarBorderRoundedIcon sx={{ fontSize: "inherit", ml: "-2px" }} />}
+        sx={{ pl: "2px", fontSize: "1.25em", ...props.sx }}
     />
 }
 
