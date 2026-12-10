@@ -8,6 +8,7 @@ import IconButton from "@mui/material/IconButton";
 import Paper, { PaperProps } from "@mui/material/Paper";
 import Rating, { RatingProps } from "@mui/material/Rating";
 import Select, { SelectProps } from "@mui/material/Select";
+import TextField from "@mui/material/TextField";
 import Typography, { TypographyProps } from "@mui/material/Typography";
 import StarBorderRoundedIcon from "@mui/icons-material/StarBorderRounded";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
@@ -22,6 +23,16 @@ export const FocusGreyFormControl = styled(FormControl)<FormControlProps>(({ the
     "& .MuiInputBase-root.Mui-focused .MuiOutlinedInput-notchedOutline, & .MuiInputBase-root:hover .MuiOutlinedInput-notchedOutline": {
         border: "1px solid",
         borderColor: theme.palette.borderGray.main,
+    },
+}));
+
+export const FormTextField = styled(TextField)(({ theme }) => ({
+    width: "100%",
+    "& label.Mui-focused": {
+        color: "grey",
+    },
+    "&:has(:user-invalid) .MuiInputBase-root::after": {
+        borderBottomColor: theme.palette.error.light,
     },
 }));
 
