@@ -39,6 +39,7 @@ export default function Navbar({ user, objectBaseUrl }: {
   const theme = useTheme()
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"))
   const [keyword, setKeyword] = useState<string>("")
+  const [recommendations, setRecommendations] = useState<{ categoryId: string, categoryName: string }[]>([])
 
   const handleSearch = () => {
     const params = pathname === "/search"
@@ -55,14 +56,17 @@ export default function Navbar({ user, objectBaseUrl }: {
     event.preventDefault()
     handleSearch()
   }
-  const handleSearchChange = function (event: React.ChangeEvent<HTMLInputElement>) {
+  const handleSearchChange = async function (event: React.ChangeEvent<HTMLInputElement>) {
     setKeyword(event.target.value)
+    try {
+      setRecommendations(await (await fetch(`/api/search/recommendation/?keyword=${keyword}`)).json())
+    } catch (e) { console.log(e) }
   }
 
   const profileImage = user?.image
     ? (objectBaseUrl as string) + user.image
     : "/img/no_profile_pic.jpg"
- //         <SearchBar sx={{ width: "100%", borderRadius: "100em" }} />
+  //         <SearchBar sx={{ width: "100%", borderRadius: "100em" }} />
   const mobileSearchMenu = !isDesktop && (
     <Box sx={{
       display: { xs: (mobileSearchMenuOpen ? "block" : "none"), md: "none" },
@@ -255,8 +259,8 @@ function SearchBar({ sx, handleSubmit, handleInputChange }:
       pl: "1em", height: "2.25em", border: "1px solid", borderColor: "borderGray.main", borderRadius: "0.4em",
       overflow: "hidden", display: "flex", backgroundColor: "#F4F4F4", ...sx
     }}>
-      <InputBase name="keyword" autoComplete="off" placeholder="何をお探しですか" inputProps={{ 'aria-label': '検索' }} sx={{ flexGrow: 1, }} 
-      onChange={handleInputChange}/>
+      <InputBase name="keyword" autoComplete="off" placeholder="何をお探しですか" inputProps={{ 'aria-label': '検索' }} sx={{ flexGrow: 1, }}
+        onChange={handleInputChange} />
       <CustomIconButton type="submit" sx={{ width: "1.5em", borderRadius: 0, ":hover": { backgroundColor: "transparent" } }}>
         <SearchIcon sx={{ color: "primary.dark", ":hover": { fontSize: "1.2em" } }} />
       </CustomIconButton>
