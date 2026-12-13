@@ -1,6 +1,7 @@
 "use client"
 import theme from "@/theme";
 import Button, { ButtonProps } from "@mui/material/Button";
+import ButtonBase, { ButtonBaseProps } from "@mui/material/ButtonBase";
 import Chip, { ChipProps } from "@mui/material/Chip";
 import FormControl, { FormControlProps } from "@mui/material/FormControl";
 import FormControlLabel, { FormControlLabelProps } from "@mui/material/FormControlLabel";
@@ -18,6 +19,11 @@ import { grey, red } from "@mui/material/colors";
 export const CustomIconButton = styled(IconButton)((theme) => ({
     borderRadius: "0.4em",
 })) as typeof IconButton
+
+export const NothingButtonBase = styled(ButtonBase)<ButtonBaseProps>({
+    fontSize: "inherit", lineHeight: "inherit",
+    display: "block", width: "auto", textAlign: "left"
+})
 
 export const FocusGreyFormControl = styled(FormControl)<FormControlProps>(({ theme }) => ({
     "& .MuiInputBase-root.Mui-focused .MuiOutlinedInput-notchedOutline, & .MuiInputBase-root:hover .MuiOutlinedInput-notchedOutline": {

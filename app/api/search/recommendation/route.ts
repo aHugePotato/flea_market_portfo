@@ -19,9 +19,11 @@ export async function GET(request: Request) {
     })
 
     return Response.json({
-        results: categories.map(({ id, name }) => ({
-            categoryId: id,
-            categoryName: name,
+        results: categories.splice(0,8).map(({ id, name }) => ({
+            category: {
+                id,
+                name
+            },
         })),
     })
 }
