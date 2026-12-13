@@ -9,10 +9,9 @@ import NLink from "@/components/NLink";
 import { LineClampTypography, StatusChip } from "@/components/CustomMuiComponents";
 import Pagination from "@/components/Pagination";
 import prisma from "@/lib/prisma";
-import redirectToLogin from "@/lib/redirectToLogin";
 import orderDeliveryStatusConfig from "@/lib/type-config/orderDeliveryStatusConfig";
 import orderStatusConfig from "@/lib/type-config/orderStatusConfig";
-import { dateToDateString } from "@/utils/helpers";
+import { dateToDateString, getValidUserOrRedirect } from "@/utils/helpers";
 
 import NavPanel from "../NavPanel";
 
@@ -28,9 +27,7 @@ export default async function BuyOrderPage({
     const awaitedSearchParams = await searchParams;
     await connection();
 
-    const session = await auth();
-    const sessionUser = session?.user ?? null;
-    if (!sessionUser) await redirectToLogin();
+    const sessionUser = await getValidUserOrRedirect(await auth());
 
     const curPage = Number(awaitedSearchParams.page || 1)
 

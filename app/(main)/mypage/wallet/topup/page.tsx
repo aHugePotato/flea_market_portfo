@@ -3,16 +3,12 @@ import Typography from "@mui/material/Typography";
 import Form from "./Form";
 import { connection } from "next/server";
 import { auth } from "@/auth";
-import { redirect } from "next/navigation";
-import redirectToLogin from "@/lib/redirectToLogin";
+import { getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false
 export default async function () {
     await connection()
-    const session = await auth()
-    const sessionUser = session?.user ?? null
-    if (!sessionUser)
-        await redirectToLogin()
+    await getValidUserOrRedirect(await auth())
 
     return (
         <Box sx={{ display: "flex", justifyContent: "center", alignContent: "center", p: "50px", px: { xs: "25px", md: "50px" } }}>

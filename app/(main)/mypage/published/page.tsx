@@ -5,7 +5,6 @@ import { auth } from "@/auth";
 import Typography from "@mui/material/Typography";
 import prisma from "@/lib/prisma";
 import NLink from "@/components/NLink"
-import redirectToLogin from "@/lib/redirectToLogin";
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Pagination from "@/components/Pagination";
 import Image from "next/image";
@@ -14,7 +13,7 @@ import { OutlinedDangerRedCardButton, OutlinedGrayCardButton, PrimaryCardButton,
 import Form from "next/form"
 import Chip from "@mui/material/Chip";
 import itemStatusConfig from "@/lib/type-config/itemStatusConfig";
-import { dateToDateString } from "@/utils/helpers";
+import { dateToDateString, getValidUserOrRedirect } from "@/utils/helpers";
 import { item_status, order_status } from "@/generated/prisma/enums";
 import { grey } from "@mui/material/colors";
 
@@ -26,26 +25,24 @@ export default async function ({
 }) {
     const awaitedSearchParams = await searchParams
     await connection()
-    const session = await auth()
-    const sessionUser = session?.user ?? null
-    if (!sessionUser)
-        await redirectToLogin()
+    const sessionUser = await getValidUserOrRedirect(await auth())
     const curPage: number = Number(awaitedSearchParams.page || 1)
-    const itemCount = await prisma.item.count({ where: { user_id: sessionUser!.id } })
-    const pageCount = Math.ceil(itemCount / 10)
-
-    const items = await prisma.item.findMany({
-        where: { user_id: sessionUser!.id! },
-        skip: (curPage - 1) * 10, take: 10,
-        orderBy: { createdAt: "desc" },
-        include: {
-            item_img: { take: 1 },
-            order: {//完成してない注文
-                where: { status: { in: [order_status.pending, order_status.paid] } },
-                select: { id: true },
+    const [itemCount, items] = await Promise.all([
+        prisma.item.count({ where: { user_id: sessionUser.id } }),
+        prisma.item.findMany({
+            where: { user_id: sessionUser.id },
+            skip: (curPage - 1) * 10, take: 10,
+            orderBy: { createdAt: "desc" },
+            include: {
+                item_img: { take: 1 },
+                order: {//完成してない注文
+                    where: { status: { in: [order_status.pending, order_status.paid] } },
+                    select: { id: true },
+                },
             },
-        }
-    })
+        }),
+    ])
+    const pageCount = Math.ceil(itemCount / 10)
 
     return (
         <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, p: { xs: "15px", md: "50px" } }}>
@@ -140,7 +137,7 @@ export default async function ({
                             color="primary" count={pageCount} page={curPage} basePath={"/mypage/published"} />
                     </Box>
                     <Box sx={{ pt: "0px", pb: "75px" }}>
-                        <NLink href="publish/add">
+                        <NLink href="published/add">
                             <Button variant="contained" disableElevation
                                 sx={{ mt: itemCount ? "40px" : "30px", height: "2.5em", minWidth: "150px", mx: "auto", display: "flex" }}>出品する</Button>
                         </NLink>

@@ -5,15 +5,11 @@ import prisma from "@/lib/prisma"
 import { order_status, Prisma } from "@/generated/prisma/client"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
-import redirectToLogin from "@/lib/redirectToLogin"
+import { getValidUserOrRedirect } from "@/utils/helpers"
 
 export default async function (formData: FormData) {
     const id = formData.get("id") as string
-    const session = await auth()
-    const thisUserId = session?.user?.id
-    if (!thisUserId) {
-        await redirectToLogin()
-    }
+    const thisUserId = (await getValidUserOrRedirect(await auth())).id
     if (!id)
         throw new ActionFormDataError()
 

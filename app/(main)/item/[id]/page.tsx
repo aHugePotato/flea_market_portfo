@@ -6,7 +6,7 @@ import Carousel from "./Carousel";
 import Typography from "@mui/material/Typography";
 import { grey, red } from '@mui/material/colors'
 import Button from "@mui/material/Button";
-import { dateToDateString } from "@/utils/helpers";
+import { dateToDateString, getValidUser } from "@/utils/helpers";
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Image from "next/image";
 import Divider from "@mui/material/Divider";
@@ -34,8 +34,7 @@ export default async function ({
     params: Promise<{ id: string }>
 }) {
     await connection()
-    const session = await auth()
-    const thisUser = session?.user ?? null
+    const thisUser = await getValidUser(await auth())
     const paramsSchema = z.object({ id: z.uuid() })
     const awaitedParams = await params
     if (!paramsSchema.validate(awaitedParams))

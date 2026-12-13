@@ -32,7 +32,7 @@ export default function ({ title, imgUrl, linkUrlPath, sx, imageSizes }: {
                     sizes={imageSizes}></Image>
             </Box>
             <LineClampTypography sx={{
-                pl: "0.5em", pr: "0.5em", minHeight: "1.5lh", maxHeight: "2lh"
+                pl: "0.5em", pr: "0.5em", minHeight: "1.25lh", maxHeight: "2lh"
             }}>{title}</LineClampTypography>
         </Box>
     )

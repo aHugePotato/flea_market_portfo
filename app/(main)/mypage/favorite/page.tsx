@@ -8,8 +8,8 @@ import { redirect } from "next/navigation";
 import Typography from "@mui/material/Typography";
 import ItemCard from "@/components/ItemCard";
 import Pagination from "@/components/Pagination";
-import redirectToLogin from "@/lib/redirectToLogin";
 import { item_status } from "@/generated/prisma/enums";
+import { getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false
 
@@ -20,44 +20,39 @@ export default async function ({
 }) {
     const awaitedSearchParams = await searchParams
     await connection()
-    const session = await auth()
-    const thisUser = session?.user ?? null
-    if (!thisUser)
-        await redirectToLogin()
+    const thisUser = await getValidUserOrRedirect(await auth())
     const curPage: number = Number(awaitedSearchParams.page || 1)
-    const likeCount = await prisma.item_like.count({ where: { user_id: thisUser!.id } })
+    const [likeCount, likes] = await Promise.all([
+        prisma.item_like.count({ where: { user_id: thisUser.id } }),
+        prisma.item_like.findMany({
+            skip: (curPage - 1) * 24,
+            take: 24,
+            orderBy: { createdAt: "desc" },
+            select: {
+                id: true,
+                user_id: true,
+                createdAt: true,
+                item: {
+                    select: {
+                        id: true,
+                        name: true,
+                        item_img: {
+                            select: { object_id: true, },
+                            orderBy: { order: "asc" },
+                            take: 1
+                        },
+                    }
+                },
+            },
+            where: { user_id: thisUser.id },
+        }),
+    ])
     const pageCount = Math.ceil(likeCount / 24)
 
-
-
-    const likes = await prisma.item_like.findMany({
-        skip: (curPage - 1) * 24,
-        take: 24,
-        orderBy: { createdAt: "desc" },
-        select: {
-            id: true,
-            user_id: true,
-            createdAt: true,
-            item: {
-                select: {
-                    id: true,
-                    name: true,
-                    item_img: {
-                        select: { object_id: true, },
-                        orderBy: { order: "asc" },
-                        take: 1
-                    },
-                }
-            },
-        },
-        where: {
-            user_id: thisUser!.id,
-        }
-    })
     const likeItems = likes.map(a => a.item)
 
     return (
-        <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, py: "50px", px: { xs: 0, md: "50px" } }}>
+        <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, py: { xs: "15px", md: "50px" }, px: { xs: 0, md: "50px" } }}>
             <Box sx={{
                 display: "grid", gridTemplateColumns: { xs: "1fr", md: "auto 1fr" }, gridTemplateRows: "1fr",
                 minWidth: 0, width: "1080px"
@@ -86,7 +81,7 @@ export default async function ({
                             })
                             :
                             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
-                                <Typography sx={{ color: "grey", pt:"100px", pb: "50px" }}>商品がありません。</Typography>
+                                <Typography sx={{ color: "grey", pt: "100px", pb: "50px" }}>商品がありません。</Typography>
                             </Box>
                         }
                     </Box>

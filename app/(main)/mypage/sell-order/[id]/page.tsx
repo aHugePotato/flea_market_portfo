@@ -10,10 +10,9 @@ import BackLink from "@/components/BackLink";
 import { LineClampTypography, OutlinedGrayCardButton, PrimaryCardButton, StatusChip } from "@/components/CustomMuiComponents";
 import NLink from "@/components/NLink";
 import prisma from "@/lib/prisma";
-import redirectToLogin from "@/lib/redirectToLogin";
 import orderDeliveryStatusConfig from "@/lib/type-config/orderDeliveryStatusConfig";
 import orderStatusConfig from "@/lib/type-config/orderStatusConfig";
-import { dateToDateString } from "@/utils/helpers";
+import { dateToDateString, getValidUserOrRedirect } from "@/utils/helpers";
 import { order_delivery_status } from "@/generated/prisma/enums";
 
 export const instant = false;
@@ -25,9 +24,7 @@ export default async function SellOrderDetailPage({
 }) {
     await connection();
 
-    const session = await auth();
-    const sessionUser = session?.user ?? null;
-    if (!sessionUser) await redirectToLogin();
+    const sessionUser = await getValidUserOrRedirect(await auth());
 
     const awaitedParams = await params;
     if (!z.object({ id: z.uuid() }).validate(awaitedParams)) notFound();

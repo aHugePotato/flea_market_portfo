@@ -6,7 +6,7 @@ import MenuItem from "@mui/material/MenuItem"
 import type { SelectChangeEvent } from "@mui/material/Select"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { FocusGreyFormControl, GreySelect } from "@/components/CustomMuiComponents"
-
+import SortIcon from '@mui/icons-material/Sort';
 export type SortSelectOption = {
     value: string
     text: string
@@ -40,10 +40,14 @@ export default function SortSelect({
                 size="small"
                 startAdornment={
                     <InputAdornment position="start">
-                        <SwapVertRoundedIcon />
+                        <SortIcon sx={{ color: "grey", position: "relative", pointerEvents: "none", ml: "0.25em" }} />
                     </InputAdornment>
                 }
-                sx={sx}
+                sx={{
+                    width: "fit-content", height: "2em", px: 0,
+                    "&>.MuiSelect-select:not(#specificityUp)": { pr: "0.5em", pl: "2.5em", ml: "-2.5em" },
+                    "&>.MuiSelect-icon": { display: "none" }, ...sx
+                }}
             >
                 {options.map((option) => (
                     <MenuItem value={option.value} key={option.value}>

@@ -17,6 +17,7 @@ import FolUnfolButton from "./FolUnfolButton";
 import type { Metadata } from "next";
 import { RoundedRating } from "@/components/CustomMuiComponents";
 import { item_status } from "@/generated/prisma/enums";
+import { getValidUser } from "@/utils/helpers";
 
 export const instant = false
 
@@ -39,22 +40,8 @@ export default async function ({
   const awaitedSearchParams = await searchParams
   const pageUserId = awaitedParams.id
   const curPage: number = Number(awaitedSearchParams.page || 1)
-  let pageCount = await prisma.item.count({ where: { user_id: pageUserId } })
-  pageCount = Math.ceil(pageCount / 24)
   await connection()
-  const session = await auth()
-  const thisUser = session?.user ?? null
-
-  const pageUser = await prisma.user.findUnique({
-    where: { id: pageUserId },
-    include: {
-      _count: {
-        select: { follow_follow_followingTouser: true }
-      }
-    }
-  })
-  if (!pageUser)
-    notFound()
+  const thisUser = await getValidUser(await auth())
 
   let query: {
     skip: number,
@@ -87,7 +74,21 @@ export default async function ({
   }
   if (thisUser)
     query.select.item_like = { where: { user_id: thisUser!.id! }, take: 1 }
-  const items = await prisma.item.findMany(query)
+  const [itemCount, items, pageUser] = await Promise.all([
+    prisma.item.count({ where: { user_id: pageUserId } }),
+    prisma.item.findMany(query),
+    prisma.user.findUnique({
+      where: { id: pageUserId },
+      include: {
+        _count: {
+          select: { follow_follow_followingTouser: true }
+        }
+      }
+    }),
+  ])
+  if (!pageUser)
+    notFound()
+  const pageCount = Math.ceil(itemCount / 24)
 
   let userFollowId: string | null | undefined
   if (thisUser?.id) {
@@ -112,7 +113,7 @@ export default async function ({
       <Box sx={{
         display: "grid", justifyContent: "space-between", maxWidth: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1))",
         gridTemplateAreas: { xs: "'a' 'c' 'd' 'b'", md: "'a b' 'c c' 'd d'" }, gridTemplateColumns: "auto 1fr",
-        columnGap: { md: "50px" }, pb: "50px", pr: { md: "50px" }
+        columnGap: { md: "50px" }, pb: "40px", pr: { md: "50px" }
       }}>
         <Box sx={{ gridArea: "a", display: "flex", alignItems: "center", gap: "10px" }}>
           <Box sx={{ position: "relative", borderRadius: "50%", overflow: "hidden", width: "100px", height: "100px" }}>
@@ -127,7 +128,10 @@ export default async function ({
             {pageUser!.name}
           </Typography>
         </Box>
-        <Box component="form" sx={{ gridArea: "b", height: { md: "100px" }, mt: { xs: "15px", md: 0 }, display: "flex", alignItems: "center" }} action={userFollowAction}>
+        <Box component="form" sx={{
+          gridArea: "b", height: { md: "100px" }, mt: { xs: "15px", md: 0 },
+          display: pageUserId === thisUser?.id ? "none" : "flex", alignItems: "center"
+        }} action={userFollowAction}>
           <FolUnfolButton following={!!userFollowId} IsUserSelf={pageUserId === thisUser?.id} />
           <input type="hidden" name="target_user_id" value={pageUserId ?? ""} />
           <input type="hidden" name="follow_id" value={userFollowId ?? ""} />

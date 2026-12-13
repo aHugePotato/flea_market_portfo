@@ -5,10 +5,10 @@ import { auth } from "@/auth";
 import Typography from "@mui/material/Typography";
 import prisma from "@/lib/prisma";
 import NLink from "@/components/NLink"
-import redirectToLogin from "@/lib/redirectToLogin";
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Pagination from "@/components/Pagination";
 import Image from "next/image";
+import { getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false
 export default async function ({
@@ -18,21 +18,19 @@ export default async function ({
 }) {
     const awaitedSearchParams = await searchParams
     await connection()
-    const session = await auth()
-    const sessionUser = session?.user ?? null
-    if (!sessionUser)
-        await redirectToLogin()
+    const sessionUser = await getValidUserOrRedirect(await auth())
 
     const curPage: number = Number(awaitedSearchParams.page || 1)
-    const folCount = await prisma.follow.count({ where: { follower: sessionUser!.id } })
+    const [folCount, userFollowing] = await Promise.all([
+        prisma.follow.count({ where: { follower: sessionUser.id } }),
+        prisma.follow.findMany({
+            skip: (curPage - 1) * 15,
+            take: 15,
+            where: { follower: sessionUser.id },
+            include: { user_follow_followingTouser: true }
+        }),
+    ])
     const pageCount = Math.ceil(folCount / 15)
-
-    const userFollowing = await prisma.follow.findMany({
-        skip: (curPage - 1) * 15,
-        take: 15,
-        where: { follower: sessionUser!.id! },
-        include: { user_follow_followingTouser: true }
-    })
 
 
     return (

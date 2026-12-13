@@ -10,9 +10,8 @@ import z from "zod";
 import { auth } from "@/auth";
 import BackLink from "@/components/BackLink";
 import prisma from "@/lib/prisma";
-import redirectToLogin from "@/lib/redirectToLogin";
 import orderDeliveryStatusConfig from "@/lib/type-config/orderDeliveryStatusConfig";
-import { dateToDateString } from "@/utils/helpers";
+import { dateToDateString, getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false;
 
@@ -23,9 +22,7 @@ export default async function SellOrderTrackingPage({
 }) {
     await connection();
 
-    const session = await auth();
-    const sessionUser = session?.user ?? null;
-    if (!sessionUser) await redirectToLogin();
+    const sessionUser = await getValidUserOrRedirect(await auth());
 
     const awaitedParams = await params;
     if (!z.object({ id: z.uuid() }).validate(awaitedParams)) notFound();

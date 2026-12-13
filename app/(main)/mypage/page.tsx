@@ -1,6 +1,5 @@
 import { auth } from "@/auth";
 import Box from "@mui/material/Box";
-import { redirect } from "next/navigation"
 import Image from "next/image";
 import { connection } from "next/server";
 import Typography from "@mui/material/Typography";
@@ -8,17 +7,14 @@ import NLink from "@/components/NLink"
 import { blue, lightBlue } from "@mui/material/colors";
 import LinkIcon from '@mui/icons-material/Link';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import redirectToLogin from "@/lib/redirectToLogin";
 import pathToNameObj from "./pathToNameObj";
+import { getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false
 
 export default async function () {
     await connection()
-    const session = await auth()
-    const thisUser = session?.user ?? null
-    if (!thisUser)
-        await redirectToLogin()
+    const thisUser = await getValidUserOrRedirect(await auth())
 
     return (
         <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, py: "50px", px: { xs: "25px", md: "50px" } }}>
@@ -30,7 +26,7 @@ export default async function () {
                             width: "120px", height: "120px", border: "1px solid", borderColor: "borderGray.main"
                         }}>
                             <Image
-                                src={thisUser!.image ? process.env.R2_URL + thisUser!.image : "/img/no_profile_pic.jpg"}
+                                src={thisUser.prof_pic_oid ? process.env.R2_URL + thisUser.prof_pic_oid : "/img/no_profile_pic.jpg"}
                                 alt="プロフィール写真" fill loading="eager"
                                 style={{ objectFit: 'cover' }}
                                 sizes="200px">

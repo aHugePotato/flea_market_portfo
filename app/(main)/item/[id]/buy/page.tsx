@@ -3,8 +3,7 @@ import Typography from "@mui/material/Typography";
 import Form from "./Form";
 import { connection } from "next/server";
 import { auth } from "@/auth";
-import { notFound, redirect } from "next/navigation";
-import redirectToLogin from "@/lib/redirectToLogin";
+import { notFound } from "next/navigation";
 import z from "zod"
 import prisma from "@/lib/prisma";
 import { item_status } from "@/generated/prisma/enums";
@@ -18,8 +17,7 @@ export default async function ({
     params: Promise<{ id: string }>
 }) {
     await connection()
-    const session = await auth()
-    const thisUser = await getValidUserOrRedirect(session)
+    const thisUser = await getValidUserOrRedirect(await auth())
     const awaitedParams = await params
     if (!z.object({ id: z.uuid() }).validate(awaitedParams))
         notFound()

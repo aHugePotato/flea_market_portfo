@@ -60,6 +60,7 @@ export function GreySelect<Value = unknown>(props: SelectProps<Value>) {
     }} />
 }
 
+/** variant ="outlined"が必要 */
 export const OutlinedGrayButton = styled(Button)<ButtonProps>(({ theme }) => ({
     color: "black",
     border: "1px solid", borderRadius: "4px", borderColor: "gray",

@@ -5,6 +5,7 @@ import { item_status } from "@/generated/prisma/enums";
 import type { Prisma } from "@/generated/prisma/client";
 import z from "zod";
 import SearchClient from "./SearchClient";
+import { getValidUser } from "@/utils/helpers";
 
 export const instant = false
 
@@ -31,8 +32,7 @@ export default async function SearchPage({
 }) {
     const awaitedSearchParams = await searchParams
     await connection()
-    const session = await auth()
-    const thisUser = session?.user ?? null
+    const thisUser = await getValidUser(await auth())
     const parsedSearchParams = searchParamsSchema.parse(awaitedSearchParams)
     const curPage = Math.max(1, parsedSearchParams.page ?? 1)
     const { keyword, category, conditon: conditions, min_price: minPrice, max_price: maxPrice, sort } = parsedSearchParams

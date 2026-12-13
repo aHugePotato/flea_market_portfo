@@ -5,7 +5,6 @@ import { auth } from "@/auth";
 import Typography from "@mui/material/Typography";
 import prisma from "@/lib/prisma";
 import NLink from "@/components/NLink"
-import redirectToLogin from "@/lib/redirectToLogin";
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Pagination from "@/components/Pagination";
 import Image from "next/image";
@@ -13,14 +12,12 @@ import Button from "@mui/material/Button";
 import { OutlinedDangerRedCardButton, OutlinedGrayCardButton } from "@/components/CustomMuiComponents";
 import Form from "next/form"
 import setDefaultAction from "./setDefaultAction";
+import { getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false
 export default async function () {
     await connection()
-    const session = await auth()
-    const thisUser = session?.user ?? null
-    if (!thisUser)
-        await redirectToLogin()
+    const thisUser = await getValidUserOrRedirect(await auth())
 
     const addresses = await prisma.address.findMany({
         where: { user_id: thisUser!.id! },
@@ -47,7 +44,7 @@ export default async function () {
                             addresses.map(
                                 (a) =>
                                     <Box component="li" key={a.id} sx={{
-                                        border: "1px solid", borderColor: "borderGray.dark", borderRadius: "8px"
+                                        border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px"
                                     }}>
                                         <Box sx={{
                                             borderBottom: "1px solid", borderColor: "borderGray.main",

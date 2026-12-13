@@ -10,8 +10,8 @@ import Divider from "@mui/material/Divider";
 import NLink from "@/components/NLink"
 import { balance_transac_type } from "@/generated/prisma/enums"
 import { green, red } from "@mui/material/colors";
-import redirectToLogin from "@/lib/redirectToLogin";
 import Pagination from "@/components/Pagination";
+import { getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false
 export default async function ({
@@ -21,23 +21,22 @@ export default async function ({
 }) {
     await connection()
     const awaitedSearchParams = await searchParams
-    const session = await auth()
-    const sessionUser = session?.user ?? null
-    if (!sessionUser)
-        await redirectToLogin()
-    const likeCount = await prisma.balance_transac.count({ where: { user_id: sessionUser!.id } })
+    const sessionUser = await getValidUserOrRedirect(await auth())
     const curPage: number = Number(awaitedSearchParams.page || 1)
-    const pageCount = Math.ceil(likeCount / 15)
-    let thisUser = await prisma.user.findUnique({
-        where: { id: sessionUser!.id! },
-        include: {
-            balance_transac: {
-                skip: (curPage - 1) * 15,
-                take: 15,
-                orderBy: {createdAt:"desc"}
+    const [likeCount, thisUser] = await Promise.all([
+        prisma.balance_transac.count({ where: { user_id: sessionUser.id } }),
+        prisma.user.findUnique({
+            where: { id: sessionUser.id },
+            include: {
+                balance_transac: {
+                    skip: (curPage - 1) * 15,
+                    take: 15,
+                    orderBy: {createdAt:"desc"}
+                },
             },
-        }
-    })
+        }),
+    ])
+    const pageCount = Math.ceil(likeCount / 15)
 
     return (
         <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, p: { xs: "25px", md: "50px" } }}>

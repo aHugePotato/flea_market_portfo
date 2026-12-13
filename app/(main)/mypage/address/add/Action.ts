@@ -2,6 +2,7 @@
 
 import { ActionFormDataError } from "@/lib/ActionErrors"
 import { auth } from "@/auth"
+import { getValidUserOrRedirect } from "@/utils/helpers"
 import prisma from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
@@ -21,10 +22,7 @@ const addressSchema = z.object({
 })
 
 export default async function (previousState: any, formData: FormData) {
-    const session = await auth()
-    const thisUserId = session?.user?.id
-    if (!thisUserId)
-        redirect("/login")
+    const thisUserId = (await getValidUserOrRedirect(await auth())).id
     let error: object | null = null
 
     try {

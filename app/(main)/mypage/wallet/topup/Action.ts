@@ -8,14 +8,12 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { Prisma } from "@/generated/prisma/client"
 import { headers } from "next/headers"
+import { getValidUserOrRedirect } from "@/utils/helpers"
 
 export default async function (formData: FormData) {
     let _amount = formData.get("amount") as string, payment_method = formData.get("payment_method") as string
     let amount: number
-    const session = await auth()
-    const thisUserId = session?.user?.id
-    if (!thisUserId)
-        redirect("/login")
+    const thisUserId = (await getValidUserOrRedirect(await auth())).id
     if ((amount = Number(_amount)) < 100)
         throw new ActionFormDataError("invalid amount")
 

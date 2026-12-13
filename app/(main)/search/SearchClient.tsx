@@ -1,18 +1,26 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { useState, type SubmitEvent } from "react"
 import Box from "@mui/material/Box"
+import Badge from "@mui/material/Badge"
 import Button from "@mui/material/Button"
 import Checkbox from "@mui/material/Checkbox"
+import Drawer from "@mui/material/Drawer"
 import FormControlLabel from "@mui/material/FormControlLabel"
 import MenuItem from "@mui/material/MenuItem"
 import TextField from "@mui/material/TextField"
 import Typography from "@mui/material/Typography"
+import useMediaQuery from "@mui/material/useMediaQuery"
+import { useTheme } from "@mui/material/styles"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import ItemCardWithFav from "@/components/ItemCardWithFav"
 import Pagination from "@/components/Pagination"
 import SortSelect from "@/components/SortSelect"
-import { FocusGreyFormControl, GreySelect } from "@/components/CustomMuiComponents"
+import { CustomIconButton, FocusGreyFormControl, GreySelect, OutlinedGrayButton } from "@/components/CustomMuiComponents"
+import TuneIcon from '@mui/icons-material/Tune';
+import InputAdornment from "@mui/material/InputAdornment"
+import CloseIcon from '@mui/icons-material/Close';
+import SwipeableDrawer from "@mui/material/SwipeableDrawer"
 
 type FilterOption = {
     id: number
@@ -27,6 +35,136 @@ type SearchItem = {
 }
 
 type SearchParams = Record<string, string | string[] | undefined>
+
+function SearchFilterPanel({
+    categories,
+    itemConditions,
+    category,
+    minPrice,
+    maxPrice,
+    conditions,
+    onSubmit,
+    onClear,
+}: {
+    categories: FilterOption[]
+    itemConditions: FilterOption[]
+    category?: number
+    minPrice?: number
+    maxPrice?: number
+    conditions: number[]
+    onSubmit: (event: SubmitEvent<HTMLFormElement>) => void
+    onClear: () => void
+}) {
+    const searchParams = useSearchParams()
+
+    return (
+        <Box sx={{ maxWidth: "225px", }}>
+            <Box sx={{ px: "10px", mb: "20px", display: "flex", justifyContent: "space-between", alignItems: "start" }}>
+                <Typography component="h2" sx={{ fontWeight: 500 }}>
+                    絞り込み
+                </Typography>
+                <OutlinedGrayButton
+                    type="button"
+                    onClick={onClear}
+                    sx={{ fontSize: "0.9em", fontWeight: "normal", height: "2em" }}
+                >
+                    クリア
+                </OutlinedGrayButton>
+            </Box>
+            <Box component="form" key={searchParams.toString()} onSubmit={onSubmit}
+                sx={{
+                    display: "grid",
+                    gap: "10px",
+                    "&>div": {
+                        borderTop: "1px solid",
+                        borderColor: "borderGray.main",
+                        p: "10px",
+                        py: "15px",
+                    },
+                }}>
+                <Box>
+                    <Typography component="h3" sx={{ mb: "8px", fontWeight: 500 }}>
+                        カテゴリー
+                    </Typography>
+                    <FocusGreyFormControl fullWidth size="small">
+                        <GreySelect
+                            name="category"
+                            defaultValue={category?.toString() ?? ""}
+                            displayEmpty
+                            inputProps={{ "aria-label": "カテゴリー" }}
+                        >
+                            <MenuItem value="">すべて</MenuItem>
+                            {categories.map((option) => (
+                                <MenuItem value={option.id} key={option.id}>
+                                    {option.name}
+                                </MenuItem>
+                            ))}
+                        </GreySelect>
+                    </FocusGreyFormControl>
+                </Box>
+
+                <Box>
+                    <Typography component="h3" sx={{ mb: "8px", fontWeight: 500 }}>
+                        価格
+                    </Typography>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                        <TextField
+                            name="min_price" type="number" size="small"
+                            defaultValue={minPrice ?? ""} placeholder="0"
+                            slotProps={{
+                                htmlInput: { min: 0, "aria-label": "最低価格" },
+                                input: {
+                                    startAdornment: <InputAdornment position="start" sx={{ mx: 0 }}>￥</InputAdornment>,
+                                },
+                            }}
+                            sx={{ minWidth: 0, flex: 1, "&>.MuiInputBase-root": { pl: "5px" } }}
+                        />
+                        <Typography component="span">-</Typography>
+                        <TextField
+                            name="max_price"
+                            type="number" size="small"
+                            defaultValue={maxPrice ?? ""}
+                            slotProps={{
+                                htmlInput: { min: 0, "aria-label": "最低価格" },
+                                input: {
+                                    startAdornment: <InputAdornment position="start" sx={{ mx: 0 }}>￥</InputAdornment>,
+                                },
+                            }}
+                            sx={{ minWidth: 0, flex: 1, "&>.MuiInputBase-root": { pl: "5px" } }}
+                        />
+                    </Box>
+                </Box>
+
+                <Box>
+                    <Typography component="h3" sx={{ mb: "8px", fontWeight: 500 }}>
+                        商品の状態
+                    </Typography>
+                    <Box sx={{ display: "grid" }}>
+                        {itemConditions.map((option) => (
+                            <FormControlLabel
+                                key={option.id}
+                                control={
+                                    <Checkbox
+                                        name="conditon"
+                                        value={option.id}
+                                        defaultChecked={conditions.includes(option.id)}
+                                        size="small"
+                                    />
+                                }
+                                label={option.name}
+                                sx={{}}
+                            />
+                        ))}
+                    </Box>
+                </Box>
+
+                <Button type="submit" variant="contained" disableElevation fullWidth sx={{ mt: "20px" }}>
+                    絞り込む
+                </Button>
+            </Box>
+        </Box>
+    )
+}
 
 export default function SearchClient({
     items,
@@ -53,12 +191,18 @@ export default function SearchClient({
     currentPage: number
     query: SearchParams
 }) {
-    const [showMobileFilters, setShowMobileFilters] = useState(false)
+    const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
     const router = useRouter()
     const pathname = usePathname()
     const searchParams = useSearchParams()
+    const theme = useTheme()
+    const isDesktop = useMediaQuery(theme.breakpoints.up("md"))
+    const activeFilterCount =
+        Number(category !== undefined) +
+        Number(minPrice !== undefined || maxPrice !== undefined) +
+        Number(conditions.length > 0)
 
-    const handleFilterSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const handleFilterSubmit = (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault()
 
         const formData = new FormData(event.currentTarget)
@@ -79,146 +223,107 @@ export default function SearchClient({
 
         const queryString = params.toString()
         router.push(queryString ? `${pathname}?${queryString}` : pathname)
-        setShowMobileFilters(false)
+        setMobileFiltersOpen(false)
+    }
+
+    const handleClearFilters = () => {
+        const params = new URLSearchParams()
+        const keyword = searchParams.get("keyword")
+        if (keyword !== null) params.set("keyword", keyword)
+
+        const queryString = params.toString()
+        router.push(queryString ? `${pathname}?${queryString}` : pathname)
     }
 
     return (
         <Box sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "200px minmax(0, 1fr)" },
-            columnGap: { md: "40px" },
+            gridTemplateColumns: isDesktop ? "200px 1fr" : "1fr",
+            columnGap: "50px",
             rowGap: "20px",
             width: "100%",
             maxWidth: "1080px",
             mx: "auto",
-            py: "50px",
+            py: "25px",
             px: { xs: "10px", md: "15px" },
         }}>
-            <Box id="search-filter-panel" sx={{ display: { xs: showMobileFilters ? "block" : "none", md: "block" } }}>
-                <Typography component="h2" sx={{ mb: "20px", fontWeight: 500 }}>
-                    絞り込み
-                </Typography>
-                <Box component="form" key={searchParams.toString()} onSubmit={handleFilterSubmit}
-                    sx={{
-                        display: "grid",
-                        gap: "10px",
-                        "&>div": {
-                            borderTop: "1px solid",
-                            borderColor: "borderGray.main",
-                            p: "10px",
-                            py: "15px",
-                        },
-                    }}>
-                    <Box>
-                        <Typography component="h3" sx={{ mb: "8px", fontWeight: 500 }}>
-                            カテゴリー
-                        </Typography>
-                        <FocusGreyFormControl fullWidth size="small">
-                            <GreySelect
-                                name="category"
-                                defaultValue={category?.toString() ?? ""}
-                                displayEmpty
-                                inputProps={{ "aria-label": "カテゴリー" }}
-                            >
-                                <MenuItem value="">すべて</MenuItem>
-                                {categories.map((option) => (
-                                    <MenuItem value={option.id} key={option.id}>
-                                        {option.name}
-                                    </MenuItem>
-                                ))}
-                            </GreySelect>
-                        </FocusGreyFormControl>
-                    </Box>
+            {isDesktop ? (
+                <SearchFilterPanel
+                    categories={categories}
+                    itemConditions={itemConditions}
+                    category={category}
+                    minPrice={minPrice}
+                    maxPrice={maxPrice}
+                    conditions={conditions}
+                    onSubmit={handleFilterSubmit}
+                    onClear={handleClearFilters}
+                />
+            ) : (
+                <SwipeableDrawer
+                    anchor="left"
+                    open={mobileFiltersOpen}
+                    disableSwipeToOpen
+                    onClose={() => setMobileFiltersOpen(false)}
+                    onOpen={() => setMobileFiltersOpen(true)}
+                    slotProps={{ paper: { sx: { width: "min(calc(100vw - 40px), 245px)", p: "20px", px: "10px", overflowY: "auto" } } }}
+                >
+                    <SearchFilterPanel
+                        categories={categories}
+                        itemConditions={itemConditions}
+                        category={category}
+                        minPrice={minPrice}
+                        maxPrice={maxPrice}
+                        conditions={conditions}
+                        onSubmit={handleFilterSubmit}
+                        onClear={handleClearFilters}
+                    />
+                </SwipeableDrawer>
+            )}
 
-                    <Box>
-                        <Typography component="h3" sx={{ mb: "8px", fontWeight: 500 }}>
-                            価格
-                        </Typography>
-                        <Box sx={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                            <TextField
-                                name="min_price"
-                                type="number"
-                                size="small"
-                                defaultValue={minPrice ?? ""}
-                                slotProps={{ htmlInput: { min: 0, "aria-label": "最低価格" } }}
-                                sx={{ minWidth: 0, flex: 1 }}
-                            />
-                            <Typography component="span">-</Typography>
-                            <TextField
-                                name="max_price"
-                                type="number"
-                                size="small"
-                                defaultValue={maxPrice ?? ""}
-                                slotProps={{ htmlInput: { min: 0, "aria-label": "最高価格" } }}
-                                sx={{ minWidth: 0, flex: 1 }}
-                            />
-                        </Box>
-                    </Box>
-
-                    <Box>
-                        <Typography component="h3" sx={{ mb: "8px", fontWeight: 500 }}>
-                            商品の状態
-                        </Typography>
-                        <Box sx={{ display: "grid" }}>
-                            {itemConditions.map((option) => (
-                                <FormControlLabel
-                                    key={option.id}
-                                    control={
-                                        <Checkbox
-                                            name="conditon"
-                                            value={option.id}
-                                            defaultChecked={conditions.includes(option.id)}
-                                            size="small"
-                                        />
-                                    }
-                                    label={option.name}
-                                    sx={{ mx: 0 }}
-                                />
-                            ))}
-                        </Box>
-                    </Box>
-
-                    <Button type="submit" variant="contained" disableElevation fullWidth sx={{ mt: "20px" }}>
-                        絞り込む
-                    </Button>
-                </Box>
-            </Box>
-
-            <Box sx={{ minWidth: 0 }}>
+            <Box sx={{ minWidth: 0, display: "grid", gridTemplateRows: "auto auto 1fr auto" }}>
                 <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                     <Typography component="h1" variant="h6" sx={{ mt: 0, fontSize: "1.4em" }}>
                         検索結果
                     </Typography>
-                    <Button
-                        type="button"
-                        variant="outlined"
-                        onClick={() => setShowMobileFilters((isOpen) => !isOpen)}
-                        aria-expanded={showMobileFilters}
-                        aria-controls="search-filter-panel"
-                        sx={{ display: { xs: "inline-flex", md: "none" } }}
-                    >
-                        絞り込み
-                    </Button>
                 </Box>
-                <SortSelect
-                    value={sort}
-                    options={[
-                        { value: "latest", text: "新しい順" },
-                        { value: "price_asc", text: "安い順" },
-                        { value: "price_desc", text: "高い順" },
-                        { value: "likes", text: "いいね順" },
-                    ]}
-                    sx={{ mt: "1em", width: "fit-content", px: "0.5em", height: "2em" }}
-                />
-
+                <Box sx={{
+                    mt: "10px", display: "flex", justifyContent: "end", gap: "12px",
+                    alignItems: "center"
+                }}>
+                    <Badge badgeContent={activeFilterCount} color="primary" overlap="rectangular" sx={{ display: isDesktop ? "none" : "flex", }}>
+                        <OutlinedGrayButton
+                            type="button"
+                            variant="outlined"
+                            onClick={() => setMobileFiltersOpen(true)}
+                            startIcon={<TuneIcon sx={{ color: "grey" }} />}
+                            sx={{
+                                display: "flex", height: "2em", px: "0.5em",
+                                borderColor: "borderGray.main", fontSize: "inherit", fontWeight: "normal"
+                            }}
+                        >
+                            絞り込み
+                        </OutlinedGrayButton>
+                    </Badge>
+                    <SortSelect
+                        value={sort}
+                        options={[
+                            { value: "latest", text: "新しい順" },
+                            { value: "price_asc", text: "安い順" },
+                            { value: "price_desc", text: "高い順" },
+                            { value: "likes", text: "いいね順" },
+                        ]}
+                        sx={{
+                        }}
+                    />
+                </Box>
                 <Box sx={{
                     display: "grid",
                     height: "fit-content",
-                    mt: "1em",
+                    mt: "15px",
                     gridTemplateColumns: !items.length ? null : {
-                        xs: "repeat(2, minmax(0, 1fr))",
-                        sm: "repeat(3, minmax(0, 1fr))",
-                        md: "repeat(4, minmax(0, 1fr))",
+                        xs: "repeat(2, 1fr)",
+                        sm: "repeat(3, 1fr)",
+                        md: "repeat(4, 1fr)",
                     },
                     gap: "10px",
                 }}>
@@ -241,7 +346,7 @@ export default function SearchClient({
                         </Box>
                     )}
                 </Box>
-                <Box sx={{ pt: "30px", pb: "50px", display: "flex", justifyContent: "center" }}>
+                <Box sx={{ pt: "30px", pb: "75px", display: "flex", justifyContent: "center" }}>
                     <Pagination
                         sx={{ display: items.length ? null : "none" }}
                         color="primary"

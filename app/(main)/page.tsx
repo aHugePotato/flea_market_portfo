@@ -8,6 +8,7 @@ import ItemCardWithFav from "@/components/ItemCardWithFav";
 import { connection } from "next/server";
 import { auth } from "@/auth";
 import { item_status } from "@/generated/prisma/enums";
+import { getValidUser } from "@/utils/helpers";
 
 export const instant = false
 
@@ -18,11 +19,8 @@ export default async function Home({
 }) {
   const awaitedSearchParams = await searchParams
   const curPage: number = Number(awaitedSearchParams.page || 1), perPage = 24
-  let pageCount = await prisma.item.count({ where: { status: item_status.listed } })
-  pageCount = Math.ceil(pageCount / perPage)
   await connection()
-  const session = await auth()
-  const thisUser = session?.user ?? null
+  const thisUser = await getValidUser(await auth())
 
   let query: {
     skip: number,
@@ -55,7 +53,11 @@ export default async function Home({
   }
   if (thisUser)
     query.select.item_like = { where: { user_id: thisUser!.id! }, take: 1 }
-  let items = await prisma.item.findMany(query)
+  const [itemCount, items] = await Promise.all([
+    prisma.item.count({ where: { status: item_status.listed } }),
+    prisma.item.findMany(query),
+  ])
+  const pageCount = Math.ceil(itemCount / perPage)
 
   return (
     <>

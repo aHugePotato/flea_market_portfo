@@ -5,15 +5,11 @@ import prisma from "./prisma"
 import { Prisma } from "../generated/prisma/client"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
-import redirectToLogin from "./redirectToLogin"
+import { getValidUserOrRedirect } from "@/utils/helpers"
 
 export default async function (formData: FormData) {
     let item_id = formData.get("item_id") as string, item_like_id = formData.get("item_like_id") as string
-    const session = await auth()
-    const thisUserId = session?.user?.id
-    if (!thisUserId) {
-        await redirectToLogin()
-    }
+    const thisUserId = (await getValidUserOrRedirect(await auth())).id
     if (item_like_id)
         try {
             await prisma.item_like.delete({
