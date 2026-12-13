@@ -37,14 +37,8 @@ type SearchItem = {
 type SearchParams = Record<string, string | string[] | undefined>
 
 function SearchFilterPanel({
-    categories,
-    itemConditions,
-    category,
-    minPrice,
-    maxPrice,
-    conditions,
-    onSubmit,
-    onClear,
+    categories, itemConditions, category, minPrice, maxPrice, conditions, sx,
+    onSubmit, onClear,
 }: {
     categories: FilterOption[]
     itemConditions: FilterOption[]
@@ -52,13 +46,14 @@ function SearchFilterPanel({
     minPrice?: number
     maxPrice?: number
     conditions: number[]
+    sx?: object
     onSubmit: (event: SubmitEvent<HTMLFormElement>) => void
     onClear: () => void
 }) {
     const searchParams = useSearchParams()
 
     return (
-        <Box sx={{ maxWidth: "225px", }}>
+        <Box sx={{ maxWidth: "225px", ...sx }}>
             <Box sx={{ px: "10px", mb: "20px", display: "flex", justifyContent: "space-between", alignItems: "start" }}>
                 <Typography component="h2" sx={{ fontWeight: 500 }}>
                     絞り込み
@@ -167,17 +162,8 @@ function SearchFilterPanel({
 }
 
 export default function SearchClient({
-    items,
-    categories,
-    itemConditions,
-    category,
-    minPrice,
-    maxPrice,
-    conditions,
-    sort,
-    pageCount,
-    currentPage,
-    query,
+    items, categories, itemConditions, category, minPrice, maxPrice, conditions, sort,
+    pageCount, currentPage, query,
 }: {
     items: SearchItem[]
     categories: FilterOption[]
@@ -238,7 +224,7 @@ export default function SearchClient({
     return (
         <Box sx={{
             display: "grid",
-            gridTemplateColumns: isDesktop ? "200px 1fr" : "1fr",
+            gridTemplateColumns: { xs: "1fr", md: "200px 1fr" },
             columnGap: "50px",
             rowGap: "20px",
             width: "100%",
@@ -247,18 +233,14 @@ export default function SearchClient({
             py: "25px",
             px: { xs: "10px", md: "15px" },
         }}>
-            {isDesktop ? (
-                <SearchFilterPanel
-                    categories={categories}
-                    itemConditions={itemConditions}
-                    category={category}
-                    minPrice={minPrice}
-                    maxPrice={maxPrice}
-                    conditions={conditions}
-                    onSubmit={handleFilterSubmit}
-                    onClear={handleClearFilters}
-                />
-            ) : (
+            <SearchFilterPanel
+                categories={categories} itemConditions={itemConditions} category={category}
+                minPrice={minPrice} maxPrice={maxPrice} conditions={conditions}
+                sx={{ display: { xs: "none", md: "block" } }}
+                onSubmit={handleFilterSubmit}
+                onClear={handleClearFilters}
+            />
+            {!isDesktop &&
                 <SwipeableDrawer
                     anchor="left"
                     open={mobileFiltersOpen}
@@ -278,7 +260,7 @@ export default function SearchClient({
                         onClear={handleClearFilters}
                     />
                 </SwipeableDrawer>
-            )}
+            }
 
             <Box sx={{ minWidth: 0, display: "grid", gridTemplateRows: "auto auto 1fr auto" }}>
                 <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -287,22 +269,13 @@ export default function SearchClient({
                     </Typography>
                 </Box>
                 <Box sx={{
-                    mt: "10px", display: "flex", justifyContent: "end", gap: "12px",
+                    mt: "10px", display: "flex", justifyContent: "end", gap: "15px",
                     alignItems: "center"
                 }}>
-                    <Badge badgeContent={activeFilterCount} color="primary" overlap="rectangular" sx={{ display: isDesktop ? "none" : "flex", }}>
-                        <OutlinedGrayButton
-                            type="button"
-                            variant="outlined"
-                            onClick={() => setMobileFiltersOpen(true)}
-                            startIcon={<TuneIcon sx={{ color: "grey" }} />}
-                            sx={{
-                                display: "flex", height: "2em", px: "0.5em",
-                                borderColor: "borderGray.main", fontSize: "inherit", fontWeight: "normal"
-                            }}
-                        >
-                            絞り込み
-                        </OutlinedGrayButton>
+                    <Badge badgeContent={activeFilterCount} color="primary" overlap="rectangular" sx={{ display: { xs: "flex", md: "none" }, }}>
+                        <CustomIconButton size="small" sx={{ p: "0.2em" }} onClick={() => setMobileFiltersOpen(true)}>
+                            <TuneIcon sx={{ color: "grey" }} />
+                        </CustomIconButton>
                     </Badge>
                     <SortSelect
                         value={sort}
@@ -357,6 +330,6 @@ export default function SearchClient({
                     />
                 </Box>
             </Box>
-        </Box>
+        </Box >
     )
 }

@@ -7,11 +7,10 @@ import Box from "@mui/material/Box";
 import InputBase from "@mui/material/InputBase";
 import SearchIcon from '@mui/icons-material/Search';
 import Button from "@mui/material/Button";
-import Drawer from "@mui/material/Drawer";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import CloseIcon from '@mui/icons-material/Close';
-import React, { useCallback, useEffect, useRef, useState, type MouseEvent, type SubmitEvent } from "react";
+import React, { useEffect, useState, type MouseEvent, type SubmitEvent } from "react";
 import Paper from "@mui/material/Paper";
 import Image from "next/image";
 import { User } from "next-auth";
@@ -42,8 +41,10 @@ export default function Navbar({ user, objectBaseUrl }: {
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"))
   const [keyword, setKeyword] = useState<string>(searchParams.get("keyword") ?? "")
   const [recommendations, setRecommendations] = useState<recommendation[]>([])
+  const [activeRecom, setActiveRecom] = useState<number | null>(null)
+  useEffect(() => { _fetchRecom(keyword) }, [])
 
-  const handleSearch = (recomIndex?: number) => {
+  const handleSearch = (recomIndex = activeRecom ? activeRecom - 1 : null) => {
     let params = pathname === "/search"
       ? new URLSearchParams(searchParams.toString())
       : new URLSearchParams()
@@ -60,22 +61,52 @@ export default function Navbar({ user, objectBaseUrl }: {
   }
   const handleSubmit = function (event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
+    setmobileSearchMenuOpen(false)
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+    setActiveRecom(null)
     handleSearch()
   }
-  const fetchRecom = useDebouncedCallback(async () => {
+  const _fetchRecom = async (keyword: string) => {
     try {
-      setRecommendations((await (await fetch(`/api/search/recommendation/?keyword=${keyword.trim()}`)).json()).results)
+      const res = await fetch(`/api/search/recommendation/?${new URLSearchParams({ keyword: keyword.trim() })}`)
+      if (!res.ok) return
+      setRecommendations((await res.json()).results)
     } catch (e) { console.log(e) }
-  }, 300)
+  }
+  const fetchRecom = useDebouncedCallback(_fetchRecom, 300)
   const handleSearchChange = async function (event: React.ChangeEvent<HTMLInputElement>) {
     setKeyword(event.target.value)
-    fetchRecom()
+    setActiveRecom(null)
+    fetchRecom(keyword)
+  }
+  const handleKeyDown = function (e: React.KeyboardEvent) {
+    if (e.key == "Escape") setActiveRecom(null)
+    else if (e.key == "ArrowUp") {
+      if (activeRecom === 0)
+        setActiveRecom(null)
+      else if (!activeRecom) return
+      else setActiveRecom(activeRecom - 1)
+      e.preventDefault()
+    }
+    else if (e.key == "ArrowDown") {
+      if (activeRecom === recommendations.length) return
+      else if (activeRecom === null) setActiveRecom(0)
+      else if (activeRecom === 0)
+        if (!recommendations.length) return
+        else setActiveRecom(1)
+      else setActiveRecom(activeRecom + 1)
+      e.preventDefault()
+    }
+  }
+  const handleBlur = function (e: React.FocusEvent<HTMLFormElement>) {
+    setDesktopSearchOpen(false)
+    setActiveRecom(null)
   }
 
   const profileImage = user?.image
     ? (objectBaseUrl as string) + user.image
     : "/img/no_profile_pic.jpg"
-  //         <SearchBar sx={{ width: "100%", borderRadius: "100em" }} />
+
   const mobileSearchMenu = !isDesktop && (
     <Box sx={{
       display: { xs: (mobileSearchMenuOpen ? "block" : "none"), md: "none" },
@@ -86,14 +117,34 @@ export default function Navbar({ user, objectBaseUrl }: {
       onClick={e => { if (e.target === e.currentTarget) setmobileSearchMenuOpen(false) }
       }
     >
-      <Paper sx={
-        {
-          width: "100%",
-          borderRadius: 0,
-          boxShadow: "none"
-        }}>
-        <Box sx={{ px: "2em", py: "0.5em" }}>
+      <Paper sx={{
+        width: "100%", borderRadius: 0, boxShadow: "none", minHeight: "4.5em"
+      }}>
+        <Box component="form"
+          onSubmit={handleSubmit}
+          onKeyDown={handleKeyDown}
+          sx={{ px: "1em", py: "0.5em", display: "flex", alignItems: "center", gap: "0.5em" }}>
+          <SearchBar
+            sx={{ flexGrow: 1, minWidth: 0, borderRadius: "100em" }}
+            keyword={keyword}
+            onInputChange={handleSearchChange}
+            autoFocus
+          />
+          <CustomIconButton type="button" size="small"
+            sx={{ borderRadius: "50%", flexShrink: 0 }}
+            aria-label="検索を閉じる" onClick={() => setmobileSearchMenuOpen(false)}
+          >
+            <CloseIcon />
+          </CustomIconButton>
         </Box>
+        {keyword !== "" &&
+          <RecomList
+            keyword={keyword}
+            recommendations={recommendations}
+            activeRecom={activeRecom}
+            onClick={handleSearch}
+            sx={{ pt: "0.5em", pb: "0.5em", px: "0.5em" }}
+          />}
       </Paper>
     </Box >
   )
@@ -160,16 +211,16 @@ export default function Navbar({ user, objectBaseUrl }: {
         <HomeIcon sx={{ color: "primary.dark", }} />
       </CustomIconButton>
       <Box component="form" sx={{ display: { xs: "none", md: "block" }, }} onFocus={() => setDesktopSearchOpen(true)}
-        onBlur={(e) => { if (e.relatedTarget instanceof HTMLElement) e.relatedTarget.click(); setDesktopSearchOpen(false) }}
-        onSubmit={handleSubmit} >
+        onBlur={handleBlur}
+        onSubmit={handleSubmit} onKeyDown={handleKeyDown}>
         <SearchBar sx={{ width: "450px" }} keyword={keyword} onInputChange={(handleSearchChange)} />
         {isDesktop &&
           <Box sx={{ position: "relative" }}>
             <Box sx={{
               position: "absolute", top: 0, left: 0, display: desktopSearchOpen && keyword !== "" ? "flex" : "none", width: "100%",
-              backgroundColor: "white", borderRadius: "8px", boxShadow: 8
+              backgroundColor: "white", borderRadius: "8px", boxShadow: 4
             }}>
-              <RecomList keyword={keyword} recommendations={recommendations} onClick={(index) => handleSearch(index)} />
+              <RecomList keyword={keyword} recommendations={recommendations} activeRecom={activeRecom} onClick={handleSearch} />
             </Box >
           </Box>}
       </Box>
@@ -267,10 +318,11 @@ export default function Navbar({ user, objectBaseUrl }: {
   );
 }
 
-function SearchBar({ sx, onInputChange, keyword }:
+function SearchBar({ sx, onInputChange, keyword = "", autoFocus = false }:
   {
-    sx?: object, keyword: string,
-    onInputChange: (event: React.ChangeEvent<HTMLInputElement>) => void
+    sx?: object, keyword?: string,
+    onInputChange?: (event: React.ChangeEvent<HTMLInputElement>) => void,
+    autoFocus?: boolean
   }
 ) {
 
@@ -280,7 +332,8 @@ function SearchBar({ sx, onInputChange, keyword }:
       overflow: "hidden", display: "flex", backgroundColor: "#F4F4F4",
       "&:has(input:not(:placeholder-shown))": { backgroundColor: "#F8F8F8" }, ...sx
     }}>
-      <InputBase name="keyword" autoComplete="off" placeholder="何をお探しですか" inputProps={{ 'aria-label': '検索' }} sx={{ flexGrow: 1, }}
+      <InputBase name="keyword" autoComplete="off" placeholder="何をお探しですか"
+        inputProps={{ autoFocus: autoFocus, 'aria-label': '検索' }} sx={{ flexGrow: 1, }}
         value={keyword} onChange={onInputChange} />
       <CustomIconButton type="submit" sx={{ width: "1.5em", borderRadius: 0, ":hover": { backgroundColor: "transparent" } }}>
         <SearchIcon sx={{ color: "primary.dark", ":hover": { fontSize: "1.2em" } }} />
@@ -289,29 +342,30 @@ function SearchBar({ sx, onInputChange, keyword }:
   )
 }
 
-function RecomList({ keyword, recommendations, onClick }: {
-  keyword: string, recommendations: recommendation[]
-  onClick: (recomIndex?: number) => void
+function RecomList({ sx, keyword, recommendations, activeRecom, onClick }: {
+  sx?: object, keyword: string, recommendations: recommendation[], activeRecom: number | null,
+  onClick: (recomIndex?: number | null) => void
 }) {
   return (
     <Box component="ul" sx={{
       listStyle: "none", m: 0, p: 0, width: "100%", py: "4px",
       "&>li": { width: "100%" },
       "&>li>button": {
-        display: "flex", alignItems: "center", justifyContent: "start", gap: "5px", height: "40px", px: "0.5em",
+        display: "flex", alignItems: "center", justifyContent: "start", gap: "5px", height: "40px", px: "0.75em",
         "&:hover": { backgroundColor: "#F4F4F4" }
-      }
+      },
+      ...sx
     }}>
-      <Box component="li">
-        <NothingButtonBase disableRipple onClick={() => onClick()}
+      <Box component="li" sx={{ backgroundColor: activeRecom === 0 ? "#F4F4F4" : null }}>
+        <NothingButtonBase disableRipple onMouseDown={() => onClick(null)}
           sx={{ width: "100%" }}>
           <SearchIcon sx={{ fontSize: "1.25em", color: "grey" }} /><Box>{keyword}</Box>
         </NothingButtonBase>
       </Box>
       {recommendations.map((val, index) =>
-        <Box component="li" key={index}>
+        <Box component="li" key={index} sx={{ backgroundColor: index + 1 == activeRecom ? "#F4F4F4" : null }}>
           {val.category ?
-            <NothingButtonBase disableRipple onClick={() => onClick(index)}
+            <NothingButtonBase disableRipple onMouseDown={() => onClick(index)}
               sx={{ width: "100%" }}>
               <SearchIcon sx={{ fontSize: "1.25em", color: "grey" }} /><Box>カテゴリー : {val.category.name}</Box>
             </NothingButtonBase>
