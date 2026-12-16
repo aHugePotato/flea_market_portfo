@@ -18,7 +18,7 @@ import { item_status, order_status } from "@/generated/prisma/enums";
 import { grey } from "@mui/material/colors";
 
 export const instant = false
-export default async function ({
+export default async function PublishedPage({
     searchParams,
 }: {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
@@ -112,16 +112,13 @@ export default async function ({
                                                 }
                                             }}>
                                                 {(a.status === item_status.listed || a.status === item_status.unlisted) &&
-                                                    <Form action="published/list">
-                                                        <input type="hidden" name="item_id" value={a.id} />
-                                                        <input type="hidden" name="action" value={a.status === item_status.unlisted ? "list" : "unlist"} />
+                                                    <Form action={`/mypage/published/${a.id}/list/${a.status === item_status.unlisted ? "list" : "unlist"}`}>
                                                         <PrimaryCardButton type="submit">{a.status === item_status.listed ? "出品停止" : "出品開始"}</PrimaryCardButton>
                                                     </Form>}
                                                 <NLink href={`/item/${a.id}`} style={{ display: "block" }}>
                                                     <OutlinedGrayCardButton type="submit">商品ページ</OutlinedGrayCardButton>
                                                 </NLink>
-                                                {!a.order.length && <Form action="published/delete">
-                                                    <input type="hidden" name="item_id" value={a.id} />
+                                                {!a.order.length && <Form action={`/mypage/published/${a.id}/delete`}>
                                                     <OutlinedGrayCardButton type="submit">削除</OutlinedGrayCardButton>
                                                 </Form>}
                                             </Box>
@@ -137,7 +134,7 @@ export default async function ({
                             color="primary" count={pageCount} page={curPage} basePath={"/mypage/published"} />
                     </Box>
                     <Box sx={{ pt: "0px", pb: "75px" }}>
-                        <NLink href="published/add">
+                        <NLink href="/mypage/published/add">
                             <Button variant="contained" disableElevation
                                 sx={{ mt: itemCount ? "40px" : "30px", height: "2.5em", minWidth: "150px", mx: "auto", display: "flex" }}>出品する</Button>
                         </NLink>

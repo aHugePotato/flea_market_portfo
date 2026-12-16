@@ -22,6 +22,7 @@ import LogoutFrom from "@/components/LogoutFrom";
 import SwipeableDrawer from "@mui/material/SwipeableDrawer";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from 'use-debounce'
+import Typography from "@mui/material/Typography";
 
 interface recommendation { category?: { id: string, name: string } }
 
@@ -45,10 +46,13 @@ export default function Navbar({ user, objectBaseUrl }: {
   useEffect(() => { _fetchRecom(keyword) }, [])
 
   const handleSearch = (recomIndex = activeRecom ? activeRecom - 1 : null) => {
+    setmobileSearchMenuOpen(false)
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+    setActiveRecom(null)
+
     let params = pathname === "/search"
       ? new URLSearchParams(searchParams.toString())
       : new URLSearchParams()
-
     if (keyword) params.set("keyword", keyword.trim())
     else params.delete("keyword")
     if (typeof recomIndex == "number") {
@@ -61,9 +65,6 @@ export default function Navbar({ user, objectBaseUrl }: {
   }
   const handleSubmit = function (event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
-    setmobileSearchMenuOpen(false)
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
-    setActiveRecom(null)
     handleSearch()
   }
   const _fetchRecom = async (keyword: string) => {
@@ -77,7 +78,7 @@ export default function Navbar({ user, objectBaseUrl }: {
   const handleSearchChange = async function (event: React.ChangeEvent<HTMLInputElement>) {
     setKeyword(event.target.value)
     setActiveRecom(null)
-    fetchRecom(keyword)
+    fetchRecom(event.target.value)
   }
   const handleKeyDown = function (e: React.KeyboardEvent) {
     if (e.key == "Escape") setActiveRecom(null)
@@ -364,10 +365,14 @@ function RecomList({ sx, keyword, recommendations, activeRecom, onClick }: {
       </Box>
       {recommendations.map((val, index) =>
         <Box component="li" key={index} sx={{ backgroundColor: index + 1 == activeRecom ? "#F4F4F4" : null }}>
-          {val.category ?
+          {val.category && Object.keys(val).length == 1 ?
             <NothingButtonBase disableRipple onMouseDown={() => onClick(index)}
               sx={{ width: "100%" }}>
-              <SearchIcon sx={{ fontSize: "1.25em", color: "grey" }} /><Box>カテゴリー : {val.category.name}</Box>
+              <SearchIcon sx={{ fontSize: "1.25em", color: "grey" }} />
+              <Box sx={{ display: "flex", alignItems:"center"}}>
+                <Typography component="span" sx={{fontWeight:"500",fontSize:"0.9em"}}>カテゴリー :&nbsp;&nbsp;</Typography>
+                <Typography component="span">{val.category.name}</Typography>
+              </Box>
             </NothingButtonBase>
             : null}
         </Box>)}

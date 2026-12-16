@@ -51,7 +51,7 @@ export default function ConfirmScreen({
                         if (window.history.length > 1) {
                             window.history.go(-1)
                         } else {
-                            router.push("mypage/item")
+                            router.push("/mypage/published")
                         }
                     }}
                 >

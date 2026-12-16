@@ -15,6 +15,7 @@ import StarBorderRoundedIcon from "@mui/icons-material/StarBorderRounded";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import { alpha, styled } from "@mui/material/styles";
 import { grey, red } from "@mui/material/colors";
+import Alert, { AlertProps } from "@mui/material/Alert";
 
 export const CustomIconButton = styled(IconButton)((theme) => ({
     borderRadius: "0.4em",
@@ -116,13 +117,16 @@ export const LineClampTypography = styled(Typography)<TypographyProps>({
     textOverflow: "ellipsis",
 })
 
-const StyledErrorMsgPaper_ = styled(Paper)<PaperProps>({
-    padding: "5px",
-    fontSize: "0.8em",
-    color: red[900],
-    backgroundColor: "#ffdbdb",
+const StyledErrorMsgPaper_ = styled(Alert)<AlertProps>({
+    padding: "0.5em",
+    paddingRight: "0.75em",
+    paddingTop: "0.7em",
+    paddingBottom: "0.75em",
+    paddingLeft: "0.75em",
+    "&>.MuiAlert-icon": { padding: 0, marginRight: "0.3em" },
+    "&>.MuiAlert-message": { padding: "0" }
 })
 
-export function ErrorMsgPaper(props: PaperProps) {
-    return <StyledErrorMsgPaper_ {...props} variant={props.variant ?? "outlined"} />
+export function ErrorMsgPaper(props: AlertProps) {
+    return <StyledErrorMsgPaper_ {...props} severity={props.severity ?? "error"} sx={{textAlign:"left", ...props.sx}} />
 }
