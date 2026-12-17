@@ -1,0 +1,88 @@
+import { auth } from "@/auth";
+import Image from "next/image";
+import { connection } from "next/server";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import EditRoundedIcon from "@mui/icons-material/EditRounded";
+import NavPanel from "../NavPanel";
+import { getValidUserOrRedirect } from "@/utils/helpers";
+import { GreyContainedButton } from "@/components/CustomMuiComponents";
+
+export const instant = false;
+
+export default async function BasicInfoPage() {
+    await connection();
+    const thisUser = await getValidUserOrRedirect(await auth());
+
+    return (
+        <Box sx={{
+            display: "flex", justifyContent: "center", minWidth: 0,
+            p: { xs: "20px", md: "50px" }, pb: { xs: "100px", md: "100px" }
+        }}>
+            <Box sx={{
+                minWidth: 0, width: "1080px",
+                display: "grid", gridTemplateColumns: { xs: "1fr", md: "auto 1fr" }, gridTemplateRows: "1fr"
+            }}>
+                <NavPanel currentPage="account" sx={{ display: { xs: "none", md: "grid" } }} />
+                <Box sx={{ minWidth: 0, px: { md: "50px" } }}>
+                    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                        <Typography component="h1" variant="h6" sx={{}}>
+                            基本情報
+                        </Typography>
+                        <GreyContainedButton startIcon={<EditRoundedIcon />}>
+                            編集する
+                        </GreyContainedButton>
+                    </Box>
+                    <Box sx={{
+                        display: "flex", alignItems: "center", mt: "32px", mb: "25px"
+                    }}>
+                        <Box sx={{
+                            position: "relative", borderRadius: "50%", overflow: "hidden",
+                            width: "100px", height: "100px", border: "1px solid", borderColor: "borderGray.main"
+                        }}>
+                            <Image
+                                src={thisUser.prof_pic_oid ? process.env.R2_URL + thisUser.prof_pic_oid : "/img/no_profile_pic.jpg"}
+                                alt="プロフィール写真" fill loading="eager" style={{ objectFit: "cover" }}
+                                sizes="120px"
+                            />
+                        </Box>
+                    </Box>
+                    <Box component="dl" sx={{
+                        m: 0,
+                        "&>div": {
+                            px: "0.25em", display: "grid", gridTemplateColumns: { xs: "auto 1fr" },
+                            columnGap: "5%", py: "14px", borderTop: "1px solid", borderColor: "borderGray.main",
+                        },
+                        "&>div:last-child": { borderBottom: "1px solid", borderColor: "borderGray.main" },
+                        "& dt": { fontWeight: 500, overflowWrap: "anywhere" },
+                        "& dd": { textAlign: "right", overflowWrap: "anywhere", whiteSpace: "pre-wrap" },
+                    }}>
+                        <Box component="div">
+                            <Typography component="dt">ユーザー名</Typography>
+                            <Typography component="dd">{thisUser.name}</Typography>
+                        </Box>
+                        <Box component="div">
+                            <Typography component="dt">ユーザーID</Typography>
+                            <Typography component="dd">{thisUser.id}</Typography>
+                        </Box>
+                        <Box component="div" sx={{
+                            "&:not(.specificityup)": {
+                                gridTemplateColumns: "auto auto",
+                                justifyContent: "space-between"
+                            }
+                        }}>
+                            <Typography component="dt">自己紹介</Typography>
+                            <Typography component="dd" >
+                                {thisUser.description || "なし"}
+                            </Typography>
+                        </Box>
+                        <Box component="div">
+                            <Typography component="dt">メールアドレス</Typography>
+                            <Typography component="dd">{thisUser.email}</Typography>
+                        </Box>
+                    </Box>
+                </Box>
+            </Box>
+        </Box>
+    );
+}

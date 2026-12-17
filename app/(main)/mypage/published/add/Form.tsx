@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, type ChangeEvent, type SubmitEvent } from "react";
+import { useActionState, useCallback, useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import FormControl from "@mui/material/FormControl";
@@ -9,11 +9,10 @@ import MenuItem from "@mui/material/MenuItem";
 import Typography from "@mui/material/Typography";
 import AddPhotoAlternateOutlinedIcon from "@mui/icons-material/AddPhotoAlternateOutlined";
 import { ErrorMsgPaper, FormTextField, GreySelect, NothingButtonBase } from "@/components/CustomMuiComponents";
-import { FileRejection, useDropzone } from "react-dropzone";
-import IconButton from "@mui/material/IconButton";
+import { FileRejection, useDropzone, FileError, ErrorCode, FileWithPath } from "react-dropzone";
 import CloseIcon from '@mui/icons-material/Close';
 import { grey } from "@mui/material/colors";
-import Alert from "@mui/material/Alert";
+import createItemAction from "./action";
 
 type Option = {
     id: number;
@@ -38,7 +37,9 @@ export default function PublishedAddForm({
             objectUrl?: string;
         }>
     >([]);
-    const [errorMsg, setErrorMsg] = useState("")
+    const [imgErrorMsg, setImgErrorMsg] = useState("")
+    const [actionState, formAction, pending] = useActionState(createItemAction, null)
+    //    useEffect(() => { if (actionState || imgErrorMsg != "") window.scrollTo({ top: 0, behavior: "instant" }) }, [imgErrorMsg, actionState])
 
     function removeFile(fileId: string) {
         try {
@@ -68,6 +69,7 @@ export default function PublishedAddForm({
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
+                    uploadType: "item",
                     extension: file.name.split('.').pop()!.toLowerCase(),
                     contentType: file.type,
                     size: file.size,
@@ -87,7 +89,7 @@ export default function PublishedAddForm({
                         setFiles((prevFiles) =>
                             prevFiles.map((f) =>
                                 f.file === file
-                                    ? { ...f, progress: Math.round(percentComplete), key: key }
+                                    ? { ...f, progress: Math.round(percentComplete), key }
                                     : f
                             )
                         );
@@ -100,7 +102,7 @@ export default function PublishedAddForm({
                         setFiles((prevFiles) =>
                             prevFiles.map((f) =>
                                 f.file === file
-                                    ? { ...f, progress: 100, uploading: false, error: false }
+                                    ? { ...f, key, progress: 100, uploading: false, error: false }
                                     : f
                             )
                         );
@@ -127,12 +129,40 @@ export default function PublishedAddForm({
         }
     };
 
-    const onDrop = useCallback((acceptedFiles: File[]) => {
-        if (acceptedFiles.length) {
-            setErrorMsg("")
+    const rejectedFiles = useCallback((fileRejection: FileRejection[]) => {
+        if (fileRejection.length) {
+            let message = ""
+            for (let rejection of fileRejection) {
+                console.log(rejection.errors[0].code)
+                if (rejection.errors[0].code === "too-many-files")
+                    message += "枚数上限を超えました。"
+                if (rejection.errors[0].code === "file-too-large")
+                    message += "ファイルサイズが上限を超えました。"
+                if (rejection.errors[0].code === "file-invalid-type")
+                    message += "タイプが違うファイルが選択されました。"
+            }
+            setImgErrorMsg(message)
+        }
+    }, []);
+
+    const onDrop = useCallback((acceptedFiles: File[], fileRejections: FileRejection[]) => {
+
+        const remainingSlots = 10 - files.length
+        const validFiles = acceptedFiles.slice(0, Math.max(0, remainingSlots))
+        const overflowFiles: FileRejection[] = acceptedFiles
+            .slice(Math.max(0, remainingSlots))
+            .map((file) => ({
+                file: file as FileWithPath,
+                errors: [{ code: 'too-many-files', message: 'limit exceeded' }],
+            }))
+        const allRejections = [...fileRejections, ...overflowFiles];
+        if (allRejections.length > 0) rejectedFiles(allRejections)
+        else setImgErrorMsg("")
+
+        if (validFiles.length) {
             setFiles((prevFiles) => [
                 ...prevFiles,
-                ...acceptedFiles.map((file) => ({
+                ...validFiles.map((file) => ({
                     id: crypto.randomUUID(),
                     file,
                     uploading: false,
@@ -141,31 +171,12 @@ export default function PublishedAddForm({
                     objectUrl: URL.createObjectURL(file),
                 })),
             ]);
-            acceptedFiles.forEach(uploadFile);
+            validFiles.forEach(uploadFile);
         }
-    }, []);
-
-    const rejectedFiles = useCallback((fileRejection: FileRejection[]) => {
-        if (fileRejection.length) {
-            let message = ""
-            if (fileRejection.find(
-                (rejection) => rejection.errors[0].code === "too-many-files"
-            )) message += "枚数上限を超えました。"
-
-            if (fileRejection.find(
-                (rejection) => rejection.errors[0].code === "file-too-large"
-            )) message += "ファイルサイズが上限を超えました。"
-
-            if (fileRejection.find(
-                (rejection) => rejection.errors[0].code === "file-invalid-type"
-            )) message += "タイプが違うファイルが選択されました。"
-            setErrorMsg(message)
-        }
-    }, []);
+    }, [files.length, rejectedFiles]);
 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({
         onDrop,
-        onDropRejected: rejectedFiles,
         maxFiles: 10,
         maxSize: 1024 * 1024 * 24, // 24mb
         accept: {
@@ -173,19 +184,15 @@ export default function PublishedAddForm({
         },
     })
 
-    const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
-        console.log((new FormData(event.currentTarget)).getAll("image"))
-        event.preventDefault();
-    }
-
     return (
-        <Box component="form" onSubmit={handleSubmit} sx={{
+        <Box component="form" action={formAction} sx={{
             mt: "50px",
             "&>*:not(:first-child)": { mt: "30px" },
         }}>
+            {actionState?.error && <ErrorMsgPaper severity="error">{actionState.error}</ErrorMsgPaper>}
             <Box>
                 <Typography component="label" htmlFor="mypage/published/add-images" sx={{ display: "block", mb: "15px" }}>商品画像</Typography>
-                {errorMsg != "" && <ErrorMsgPaper severity="error" sx={{ mt: "5px", mb: "10px" }}>{errorMsg}</ErrorMsgPaper>}
+                {imgErrorMsg != "" && <ErrorMsgPaper severity="error" sx={{ mt: "5px", mb: "10px" }}>{imgErrorMsg}</ErrorMsgPaper>}
                 <Box sx={{
                     display: "grid",
                     gridTemplateColumns: "repeat(3, 1fr)",
@@ -233,7 +240,7 @@ export default function PublishedAddForm({
                                         display: { xs: "none", md: "block" },
                                         color: grey[500], fontSize: "0.8em", textAlign: "center"
                                     }}>
-                                        ドラッグ・ドロップ、<br/>またはクリックして選択
+                                        ドラッグまたは選択
                                     </Box>
                                 </Box>
                             </Button>
@@ -276,7 +283,7 @@ export default function PublishedAddForm({
             <Box>
                 <Typography component="label">カテゴリー</Typography>
                 <FormControl fullWidth sx={{ mt: "5px" }}>
-                    <GreySelect name="category" defaultValue="" displayEmpty>
+                    <GreySelect name="category" defaultValue="" required displayEmpty>
                         <MenuItem value="">選択してください</MenuItem>
                         {categories.map((category) => (
                             <MenuItem key={category.id} value={category.id}>{category.name}</MenuItem>
@@ -316,10 +323,12 @@ export default function PublishedAddForm({
                 />
             </Box>
 
-            <Button type="submit" variant="contained" disableElevation sx={{
-                "&.MuiButtonBase-root": { display: "flex", width: "100%", mt: "50px", mb: "80px" },
-            }}>
-                出品する
+            <Button type="submit" variant="contained" disableElevation
+                disabled={pending || files.some((file) => file.uploading || file.error)}
+                sx={{
+                    "&.MuiButtonBase-root": { display: "flex", width: "100%", mt: "50px", mb: "80px" },
+                }}>
+                {pending ? "送信中..." : "出品する"}
             </Button>
         </Box>
     );

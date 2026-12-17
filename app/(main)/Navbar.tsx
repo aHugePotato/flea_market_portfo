@@ -370,7 +370,7 @@ function RecomList({ sx, keyword, recommendations, activeRecom, onClick }: {
               sx={{ width: "100%" }}>
               <SearchIcon sx={{ fontSize: "1.25em", color: "grey" }} />
               <Box sx={{ display: "flex", alignItems:"center"}}>
-                <Typography component="span" sx={{fontWeight:"500",fontSize:"0.9em"}}>カテゴリー :&nbsp;&nbsp;</Typography>
+                <Typography component="span" sx={{fontWeight:"600",fontSize:"0.9em"}}>カテゴリー&nbsp;&nbsp;:&nbsp;&nbsp;</Typography>
                 <Typography component="span">{val.category.name}</Typography>
               </Box>
             </NothingButtonBase>

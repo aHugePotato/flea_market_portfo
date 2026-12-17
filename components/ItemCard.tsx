@@ -24,7 +24,7 @@ export default function ({ title, imgUrl, linkUrlPath, sx, imageSizes }: {
             </Box>
             <Box sx={{
                 width: "100%", aspectRatio: "1 / 1", position: "relative",
-                border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px", overflow: "hidden"
+                border: "1px solid", borderColor: "borderGray.light", borderRadius: "8px", overflow: "hidden"
             }} >
                 <Image
                     src={imgUrl} alt="アイテム写真" fill loading="eager"

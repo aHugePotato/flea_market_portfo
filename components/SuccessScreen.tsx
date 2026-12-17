@@ -6,6 +6,7 @@ import Button from "@mui/material/Button";
 import { useRouter } from "next/navigation";
 
 export const instant = false
+/**backStep = -1: router.back使わず */
 export default function ({ msg, buttonMsg, backUrl, backStep }: { msg: string, buttonMsg?: string, backUrl: string, backStep?: number }) {
     const router = useRouter()
 
@@ -27,7 +28,10 @@ export default function ({ msg, buttonMsg, backUrl, backStep }: { msg: string, b
                 </Typography>
                 <Button variant="contained" disableElevation
                     sx={{ height: "2.5em", minWidth: "150px", mt: "40px", display: "flex", mx: "auto" }}
-                    onClick={e => { window.history.length > (backStep ?? 2) ? window.history.go(-(backStep ?? 2)) : router.push(backUrl) }}>
+                    onClick={e => {
+                        window.history.length > (backStep ?? 2) && backStep != -1 ?
+                        window.history.go(-(backStep ?? 2)) : router.push(backUrl)
+                    }}>
                     {buttonMsg ?? "戻る"}
                 </Button>
             </Box>
