@@ -6,7 +6,8 @@ import Typography from "@mui/material/Typography";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
 import NavPanel from "../NavPanel";
 import { getValidUserOrRedirect } from "@/utils/helpers";
-import { GreyContainedButton } from "@/components/CustomMuiComponents";
+import { ContainedGreyButton } from "@/components/CustomMuiComponents";
+import NLink from "@/components/NLink"
 
 export const instant = false;
 
@@ -25,16 +26,18 @@ export default async function BasicInfoPage() {
             }}>
                 <NavPanel currentPage="account" sx={{ display: { xs: "none", md: "grid" } }} />
                 <Box sx={{ minWidth: 0, px: { md: "50px" } }}>
-                    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <Typography component="h1" variant="h6" sx={{}}>
+                    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "start" }}>
+                        <Typography component="h1" variant="h6" >
                             基本情報
                         </Typography>
-                        <GreyContainedButton startIcon={<EditRoundedIcon />}>
-                            編集する
-                        </GreyContainedButton>
+                        <NLink href="/mypage/account/edit">
+                            <ContainedGreyButton sx={{py:"0.3em"}} startIcon={<EditRoundedIcon />}>
+                                編集する
+                            </ContainedGreyButton>
+                        </NLink>
                     </Box>
                     <Box sx={{
-                        display: "flex", alignItems: "center", mt: "32px", mb: "25px"
+                        display: "flex", alignItems: "center", mt: "32px", mb: "20px"
                     }}>
                         <Box sx={{
                             position: "relative", borderRadius: "50%", overflow: "hidden",
@@ -43,7 +46,7 @@ export default async function BasicInfoPage() {
                             <Image
                                 src={thisUser.prof_pic_oid ? process.env.R2_URL + thisUser.prof_pic_oid : "/img/no_profile_pic.jpg"}
                                 alt="プロフィール写真" fill loading="eager" style={{ objectFit: "cover" }}
-                                sizes="120px"
+                                sizes="100px"
                             />
                         </Box>
                     </Box>
@@ -65,6 +68,10 @@ export default async function BasicInfoPage() {
                             <Typography component="dt">ユーザーID</Typography>
                             <Typography component="dd">{thisUser.id}</Typography>
                         </Box>
+                        <Box component="div">
+                            <Typography component="dt">メールアドレス</Typography>
+                            <Typography component="dd">{thisUser.email}</Typography>
+                        </Box>
                         <Box component="div" sx={{
                             "&:not(.specificityup)": {
                                 gridTemplateColumns: "auto auto",
@@ -75,10 +82,6 @@ export default async function BasicInfoPage() {
                             <Typography component="dd" >
                                 {thisUser.description || "なし"}
                             </Typography>
-                        </Box>
-                        <Box component="div">
-                            <Typography component="dt">メールアドレス</Typography>
-                            <Typography component="dd">{thisUser.email}</Typography>
                         </Box>
                     </Box>
                 </Box>

@@ -30,6 +30,7 @@ export default async function Home({
     select: {
       id: boolean,
       name: boolean,
+      price: boolean,
       item_img: {
         orderBy: { order: "desc" | "asc" },
         take: number
@@ -45,6 +46,7 @@ export default async function Home({
     select: {
       id: true,
       name: true,
+      price: true,
       item_img: {
         orderBy: { order: "asc" },
         take: 1
@@ -75,15 +77,16 @@ export default async function Home({
           }}>
             <Typography component="h1" variant="h6"
               sx={{ mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
-              新着商品
+              おすすめ
             </Typography>
             {items.length ?
               items.map((a) => {
                 let imgUrl = a.item_img.length ? process.env.R2_URL! + a.item_img[0].object_id : "/img/no_image.jpg"
-                return (<ItemCardWithFav title={a.name} imgUrl={imgUrl} linkUrlPath={`/item/${a.id}`}
+                return (<ItemCardWithFav title={a.name} price={a.price} imgUrl={imgUrl} linkUrlPath={`/item/${a.id}`}
                   imageSizes="(min-width: 600px) 225px, 50vw"
                   itemId={a.id} userLikeId={a.item_like?.length ? a.item_like[0].id : ""}
-                  sx={{ width: { xs: "100%", md: "var(--item-size)" } }} key={a.id} />)
+                  sx={{ width: { xs: "100%", md: "var(--item-size)" } }} key={a.id} />
+                )
               })
               :
               <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
@@ -92,7 +95,7 @@ export default async function Home({
             }
           </Box>
 
-          <Box sx={{pt: "30px", pb: "50px", display: "flex", justifyContent: "center" }}>
+          <Box sx={{ pt: "30px", pb: "50px", display: "flex", justifyContent: "center" }}>
             <Pagination color="primary" count={pageCount} page={curPage} basePath={"/"} />
           </Box>
         </Box>

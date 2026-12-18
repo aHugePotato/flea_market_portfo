@@ -93,7 +93,7 @@ export function PrimaryCardButton(props: ButtonProps) {
         sx={{ borderRadius: "1000px", height: "2.25em", ...(props.sx) }}></Button>
 }
 
-export function GreyContainedButton(props: ButtonProps) {
+export function ContainedGreyButton(props: ButtonProps & { htmlFor?: string }) {
     return <Button variant="contained" {...props} disableElevation
         sx={{ bgcolor: grey[100], color: "text.primary", "&:hover": { bgcolor: grey[300] }, ...(props.sx) }} />
 }

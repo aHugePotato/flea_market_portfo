@@ -4,12 +4,13 @@ import NLink from "./NLink"
 import Typography from "@mui/material/Typography"
 import { LineClampTypography } from "./CustomMuiComponents"
 
-export default function ({ title, imgUrl, linkUrlPath, sx, imageSizes }: {
+export default function ({ title, imgUrl, linkUrlPath, sx, imageSizes, price }: {
     title: string,
     imgUrl: string,
     linkUrlPath: string
     sx?: object
     imageSizes: string
+    price: number
 }) {
     return (
         <Box
@@ -30,6 +31,13 @@ export default function ({ title, imgUrl, linkUrlPath, sx, imageSizes }: {
                     src={imgUrl} alt="アイテム写真" fill loading="eager"
                     style={{ objectFit: 'cover' }}
                     sizes={imageSizes}></Image>
+                <Box sx={{
+                    position: "absolute", bottom: "5px", left: "5px", px: "0.5em", py: "0.1em",
+                    color: "white", fontWeight: "bold",
+                    backgroundColor: "rgb(0 0 0 / 0.4)", borderRadius: "10em"
+                }}>
+                    ￥{price}
+                </Box>
             </Box>
             <LineClampTypography sx={{
                 pl: "0.5em", pr: "0.5em", minHeight: "1.25lh", maxHeight: "2lh"

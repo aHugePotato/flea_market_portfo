@@ -33,19 +33,19 @@ export default async function () {
                             </Image>
                         </Box>
                         <Typography variant="h6" sx={{
-                            mt: "15px", maxWidth: "225px", overflow: "hidden", overflowWrap: "anywhere",
+                            mt: "10px", maxWidth: "225px", overflow: "hidden", overflowWrap: "anywhere",
                             textAlign: "center", wordBreak: "break-all",
                         }}>
                             {thisUser!.name}
                         </Typography>
                         <NLink href={`/user/${thisUser!.id}`} style={{
-                            marginTop: "20px", display: "block"
+                            marginTop: "15px", display: "block"
                         }}>
                             <Box sx={{
                                 display: "flex", justifyContent: "center", alignItems: "center", gap: "2px",
                                 color: "linkBlue.main", textDecoration: "underline", textAlign: "center",
                             }
-                            }><LinkIcon />出品者ページ</Box>
+                            }>出品者ページ</Box>
                         </NLink>
                     </Box>
                 </Box>

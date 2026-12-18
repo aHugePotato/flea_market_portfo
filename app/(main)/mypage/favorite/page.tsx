@@ -36,6 +36,7 @@ export default async function ({
                     select: {
                         id: true,
                         name: true,
+                        price: true,
                         item_img: {
                             select: { object_id: true, },
                             orderBy: { order: "asc" },
@@ -60,12 +61,11 @@ export default async function ({
                 <NavPanel currentPage="favorite" sx={{ display: { xs: "none", md: "grid" } }} />
                 <Box sx={{
                     px: { xs: "10px", md: "25px" },
-                    minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto", "--item-size": "200px",
-                    maxWidth: { xs: "100%", md: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1) + 25px * 2)" },
+                    minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto", "--item-size": "180px",
                 }}>
                     <Box sx={{
                         display: "grid", height: "fit-content",
-                        gridTemplateColumns: { xs: "repeat(2,1fr)", md: "repeat(auto-fill,var(--item-size))" },
+                        gridTemplateColumns: { xs: "repeat(2,1fr)", md: "repeat(auto-fill,minmax(var(--item-size),1fr))" },
                         gap: "10px", justifyContent: "flex-start",
                     }}>
                         <Typography component="h1" variant="h6"
@@ -75,9 +75,9 @@ export default async function ({
                         {likeItems.length ?
                             likeItems.map((a) => {
                                 let imgUrl = a.item_img.length ? process.env.R2_URL! + a.item_img[0].object_id : "/img/no_image.jpg"
-                                return (<ItemCard title={a.name} imgUrl={imgUrl} linkUrlPath={`/item/${a.id}`}
+                                return (<ItemCard title={a.name} price={a.price} imgUrl={imgUrl} linkUrlPath={`/item/${a.id}`}
                                     imageSizes="(min-width: 600px) 150px, 50vw"
-                                    sx={{ width: { xs: "100%", md: "var(--item-size)" } }} key={a.id} />)
+                                    sx={{ width: "100%", }} key={a.id} />)
                             })
                             :
                             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>

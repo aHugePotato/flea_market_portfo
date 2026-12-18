@@ -60,6 +60,7 @@ export default async function SearchPage({
     const select = {
         id: true,
         name: true,
+        price: true,
         item_img: {
             orderBy: { order: "asc" },
             take: 1,
@@ -91,6 +92,7 @@ export default async function SearchPage({
     const searchItems = items.map((item) => ({
         id: item.id,
         name: item.name,
+        price: item.price,
         imgUrl: item.item_img.length
             ? process.env.R2_URL! + item.item_img[0].object_id
             : "/img/no_image.jpg",

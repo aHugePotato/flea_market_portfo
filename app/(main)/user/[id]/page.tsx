@@ -50,6 +50,7 @@ export default async function ({
     select: {
       id: boolean,
       name: boolean,
+      price: boolean,
       item_img: {
         orderBy: { order: "desc" | "asc" },
         take: number
@@ -65,6 +66,7 @@ export default async function ({
     select: {
       id: true,
       name: true,
+      price: true,
       item_img: {
         orderBy: { order: "asc" },
         take: 1
@@ -107,11 +109,11 @@ export default async function ({
   return (
     <Box sx={{
       minHeight: "100%", py: "50px", px: { xs: "10px", sm: "50px" },
-      minWidth: 0, "--item-size": "210px",
+      minWidth: 0, "--item-size": "180px",
       "&>*": { minWidth: 0, width: "100%", mx: "auto" }
     }}>
       <Box sx={{
-        display: "grid", justifyContent: "space-between", maxWidth: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1))",
+        display: "grid", justifyContent: "space-between", maxWidth: "850px",
         gridTemplateAreas: { xs: "'a' 'c' 'd' 'b'", md: "'a b' 'c c' 'd d'" }, gridTemplateColumns: "auto 1fr",
         columnGap: { md: "50px" }, pb: "40px", pr: { md: "50px" }
       }}>
@@ -154,10 +156,10 @@ export default async function ({
       <Divider />
       <Box sx={{
         display: "grid", gridTemplateRows: "1fr auto",
-        maxWidth: { xs: "100%", md: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1))" },
+        maxWidth: "850px",
       }}>
         <Box sx={{
-          display: "grid", gridTemplateColumns: { xs: "repeat(2,1fr)", md: "repeat(auto-fill,var(--item-size))" },
+          display: "grid", gridTemplateColumns: { xs: "repeat(2,1fr)", md: "repeat(auto-fill, minmax(var(--item-size),1fr))" },
           height: "fit-content", gap: "10px",
         }}>
           <Typography component="h2"
@@ -167,10 +169,10 @@ export default async function ({
           {items.length ?
             items.map((a) => {
               let imgUrl = a.item_img.length ? process.env.R2_URL! + a.item_img[0].object_id : "/img/no_image.jpg"
-              return (<ItemCardWithFav title={a.name} imgUrl={imgUrl} linkUrlPath={`/item/${a.id}`}
+              return (<ItemCardWithFav title={a.name} price={a.price} imgUrl={imgUrl} linkUrlPath={`/item/${a.id}`}
                 imageSizes="(min-width: 600px) 225px, 50vw"
                 itemId={a.id} userLikeId={a.item_like?.length ? a.item_like[0].id : ""}
-                sx={{ width: { xs: "100%", md: "var(--item-size)" } }} key={a.id} />)
+                sx={{}} key={a.id} />)
             })
             :
             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
