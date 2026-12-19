@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { deleteAccountAction } from "./action";
 import { ConfirmButton, ConfirmCancelButton } from "@/components/CustomMuiComponents";
+import canGoBackTo from "@/lib/canGoBackTo";
 
 async function deleteAccountAndSignOut(): Promise<void> {
     await deleteAccountAction();
@@ -49,11 +50,8 @@ export default function DeleteClient() {
                     disableElevation
                     sx={{ minWidth: "150px", mt: "10px", mx: "auto" }}
                     onClick={() => {
-                        if (window.history.length > 1) {
-                            window.history.go(-1);
-                        } else {
-                            router.push("/mypage/account");
-                        }
+                        if (canGoBackTo("/mypage/account")) router.back();
+                        else router.push("/mypage/account");
                     }}
                 >
                     キャンセル

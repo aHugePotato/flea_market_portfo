@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography"
 import { useRouter } from "next/navigation"
 import listUnlistAction from "./listUnlistAction"
 import { ConfirmButton, ConfirmCancelButton } from "@/components/CustomMuiComponents"
+import canGoBackTo from "@/lib/canGoBackTo"
 
 export default function ConfirmScreen({
     item_id,
@@ -43,11 +44,8 @@ export default function ConfirmScreen({
                     disableElevation
                     sx={{ minWidth: "150px", mt: "10px", mx: "auto" }}
                     onClick={() => {
-                        if (window.history.length > 1) {
-                            window.history.go(-1)
-                        } else {
-                            router.push("/mypage/published")
-                        }
+                        if (canGoBackTo("/mypage/published")) router.back()
+                        else router.push("/mypage/published")
                     }}
                 >
                     キャンセル

@@ -4,10 +4,11 @@ import Typography from "@mui/material/Typography";
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
 import { useRouter } from "next/navigation";
 import { ConfirmButton } from "@/components/CustomMuiComponents";
+import canGoBackTo from "@/lib/canGoBackTo";
 
 export const instant = false
 /**backStep = -1: router.back使わず */
-export default function ({ msg, buttonMsg, backUrl, backStep }: { msg: string, buttonMsg?: string, backUrl: string, backStep?: number }) {
+export default function SuccessScreen({ msg, buttonMsg, backUrl, backStep }: { msg: string, buttonMsg?: string, backUrl: string, backStep?: number }) {
     const router = useRouter()
 
     return (
@@ -28,9 +29,13 @@ export default function ({ msg, buttonMsg, backUrl, backStep }: { msg: string, b
                 </Typography>
                 <ConfirmButton variant="contained" disableElevation
                     sx={{ minWidth: "150px", mt: "30px", mx: "auto" }}
-                    onClick={e => {
-                        window.history.length > (backStep ?? 2) && backStep != -1 ?
-                        window.history.go(-(backStep ?? 2)) : router.push(backUrl)
+                    onClick={() => {
+                        const steps = backStep ?? 2;
+                        if (backStep !== -1 && canGoBackTo(backUrl, steps)) {
+                            window.history.go(-steps);
+                        } else {
+                            router.push(backUrl);
+                        }
                     }}>
                     {buttonMsg ?? "戻る"}
                 </ConfirmButton>

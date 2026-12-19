@@ -4,6 +4,7 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import Link from "next/link";
 import { ComponentProps, MouseEvent, ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import canGoBackTo from "@/lib/canGoBackTo";
 
 type BackLinkProps = Omit<ComponentProps<typeof Link>, "onClick"> & {
     children?: ReactNode;
@@ -17,7 +18,8 @@ export default function BackLink({ href, children = "戻る", hideLabel = false,
     function handleClick(event: MouseEvent<HTMLAnchorElement>) {
         onClick?.(event);
         if (event.defaultPrevented) return;
-        if (window.history.length > 1) {
+
+        if (typeof href === "string" && canGoBackTo(href)) {
             event.preventDefault();
             router.back();
         }

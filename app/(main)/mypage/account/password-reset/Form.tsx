@@ -8,6 +8,7 @@ import { ConfirmButton, ConfirmCancelButton, ErrorMsgPaper, FormTextField, Nothi
 import NLink from "@/components/NLink";
 import passwordResetAction from "./action";
 import { useRouter } from "next/navigation";
+import canGoBackTo from "@/lib/canGoBackTo";
 
 export default function PasswordResetForm() {
     const [result, formAction, pending] = useActionState(passwordResetAction, null);
@@ -103,9 +104,8 @@ export default function PasswordResetForm() {
                         <NothingButtonBase
                             sx={{ minWidth: "150px", textAlign: "center", mt: "30px", mx: "auto", color: "linkBlue.main" }}
                             onClick={() => {
-                                if (window.history.length > 1) {
-                                    window.history.go(-1)
-                                } else router.push("/mypage/account")
+                                if (canGoBackTo("/mypage/account")) router.back()
+                                else router.push("/mypage/account")
                             }}
                         >
                             キャンセル

@@ -5,6 +5,7 @@ import Box from "@mui/material/Box"
 import Typography from "@mui/material/Typography"
 import { useRouter } from "next/navigation"
 import { ConfirmButton, ConfirmCancelButton } from "@/components/CustomMuiComponents"
+import canGoBackTo from "@/lib/canGoBackTo"
 
 type ConfirmScreenProps = {
     name: string
@@ -50,9 +51,8 @@ export default function ConfirmScreen({
                     disableElevation
                     sx={{ minWidth: "150px", mt: "10px", mx: "auto" }}
                     onClick={() => {
-                        if (window.history.length > 1) {
-                            window.history.go(-1)
-                        } else router.push(cancelUrl)
+                        if (canGoBackTo(cancelUrl)) router.back()
+                        else router.push(cancelUrl)
                     }}
                 >
                     キャンセル
