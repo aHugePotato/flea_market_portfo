@@ -7,14 +7,14 @@ import FormGroup from "@mui/material/FormGroup";
 import Typography from "@mui/material/Typography";
 import { ErrorMsgPaper, FormTextField } from "@/components/CustomMuiComponents";
 import { loginAction } from "./action";
+import NLink from "@/components/NLink"
 
 export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
     const [result, formAction, pending] = useActionState(loginAction, null)
     const errorMessage = typeof result === "string" ? result : null
 
     useEffect(() => {
-        if (result !== true)
-            return
+        if (result !== true) return
 
         const destination = new URL(callbackUrl, window.location.origin)
         window.location.assign(
@@ -44,9 +44,12 @@ export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
                     <FormTextField label="メール" variant="filled" name="email" type="email" required />
                     <FormTextField label="パスワード" variant="filled" name="password" type="password" required
                         sx={{ mt: "20px" }} />
-                    <FormGroup sx={{ mt: "50px" }}>
-                        <Button type="submit" variant="contained" disableElevation disabled={pending}>ログイン</Button>
-                    </FormGroup>
+                    <Box sx={{ mt: "30px" }}>
+                        <Button fullWidth type="submit" variant="contained" disableElevation disabled={pending}>ログイン</Button>
+                    </Box>
+                    <Box sx={{ mt: "30px", color: "linkBlue.main", display: "flex", justifyContent: "center" }}>
+                        <NLink href="/signup">アカウントを作成する</NLink>
+                    </Box>
                 </form>
             </Box>
         </Box>

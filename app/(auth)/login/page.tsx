@@ -3,6 +3,7 @@ import LoginForm from "./LoginForm";
 import { getValidUser } from "@/utils/helpers";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
 export const metadata: Metadata = {
     title: "ログイン",
@@ -16,6 +17,7 @@ export default async function LoginPage({
 }: {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }) {
+    await connection()
     if(await getValidUser(await auth())) redirect("/mypage")
     const awaitedSearchParams = await searchParams
     const callback = awaitedSearchParams.callback
