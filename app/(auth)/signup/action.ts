@@ -10,10 +10,7 @@ import { AuthError } from "next-auth"
 const signupSchema = z.object({
     email: z.string().trim().max(512).pipe(z.email()),
     name: z.string().trim().min(1).max(64),
-    password: z.string().min(8),
-    confirmPassword: z.string(),
-}).refine((data) => data.password === data.confirmPassword, {
-    path: ["confirmPassword"],
+    password: z.string().min(6),
 })
 
 export default async function signupAction(

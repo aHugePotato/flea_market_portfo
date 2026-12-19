@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
@@ -10,6 +10,11 @@ import action from "./action";
 
 export default function SignupForm() {
     const [result, formAction, pending] = useActionState(action, null)
+    const [email, setEmail] = useState("")
+    const [name, setName] = useState("")
+    const [password, setPassword] = useState("")
+    const [confirmPassword, setConfirmPassword] = useState("")
+    const confirmPasswordError = confirmPassword.length > 0 && password !== confirmPassword
     const errorMessage = typeof result === "string" ? result : null
 
     useEffect(() => {
@@ -31,69 +36,76 @@ export default function SignupForm() {
                 <Typography variant="h5" component="h1" sx={{
                     fontWeight: "500"
                 }}>会員登録</Typography>
-                {errorMessage && <ErrorMsgPaper sx={{ mt: "30px" }}>
+                {errorMessage && <ErrorMsgPaper sx={{ mt: "40px" }}>
                     {errorMessage}
                 </ErrorMsgPaper>}
-                <form style={{ marginTop: errorMessage ? "20px" : "50px" }} action={formAction}>
-                    <Box sx={{ textAlign: "left", "&>*:not(:first-child)": { mt: "20px" } }}>
+                <form
+                    style={{ marginTop: errorMessage ? "20px" : "50px" }}
+                    action={formAction}
+                    onSubmit={(event) => { if (confirmPasswordError) event.preventDefault() }}
+                >
+                    <Box sx={{ textAlign: "left", "&>*:not(:first-child)": { mt: "30px" } }}>
                         <Box>
                             <Typography component="label" htmlFor="signup-email">メール</Typography>
                             <FormTextField
-                                id="signup-email"
-                                name="email"
-                                type="email"
+                                id="signup-email" name="email" type="email"
                                 variant="standard"
-                                required
+                                required placeholder="email@abcd.com"
                                 autoComplete="email"
+                                value={email}
+                                onChange={(event) => setEmail(event.target.value)}
                                 slotProps={{ htmlInput: { maxLength: 512 } }}
-                                sx={{ mt: "10px" }}
+                                sx={{ mt: "15px" }}
                             />
                         </Box>
                         <Box>
                             <Typography component="label" htmlFor="signup-name">ユーザー名</Typography>
                             <FormTextField
-                                id="signup-name"
-                                name="name"
+                                id="signup-name" name="name"
                                 variant="standard"
-                                required
+                                required placeholder="あなたのユーザー名"
                                 autoComplete="username"
+                                value={name}
+                                onChange={(event) => setName(event.target.value)}
                                 slotProps={{ htmlInput: { minLength: 1, maxLength: 64 } }}
-                                sx={{ mt: "10px" }}
+                                sx={{ mt: "5px" }}
                             />
                         </Box>
                         <Box>
                             <Typography component="label" htmlFor="signup-password">パスワード</Typography>
                             <FormTextField
-                                id="signup-password"
-                                name="password"
-                                type="password"
+                                id="signup-password" name="password" type="password"
                                 variant="standard"
-                                required
+                                required placeholder="6文字以上"
                                 autoComplete="new-password"
-                                slotProps={{ htmlInput: { minLength: 8, maxLength: 512 } }}
-                                sx={{ mt: "10px" }}
+                                value={password}
+                                onChange={(event) => setPassword(event.target.value)}
+                                slotProps={{ htmlInput: { minLength: 6, maxLength: 512 } }}
+                                sx={{ mt: "5px" }}
                             />
                         </Box>
                         <Box>
                             <Typography component="label" htmlFor="signup-confirm-password">パスワード（確認）</Typography>
                             <FormTextField
-                                id="signup-confirm-password"
-                                name="confirmPassword"
-                                type="password"
+                                id="signup-confirm-password" type="password"
                                 variant="standard"
-                                required
+                                required placeholder="もう一度入力"
                                 autoComplete="new-password"
-                                slotProps={{ htmlInput: { minLength: 8, maxLength: 512 } }}
-                                sx={{ mt: "10px" }}
+                                value={confirmPassword}
+                                onChange={(event) => setConfirmPassword(event.target.value)}
+                                error={confirmPasswordError}
+                                helperText={confirmPasswordError ? "パスワードが一致しません。" : undefined}
+                                slotProps={{ htmlInput: { minLength: 6, maxLength: 512 } }}
+                                sx={{ mt: "5px" }}
                             />
                         </Box>
                     </Box>
-                    <Box sx={{ mt: "30px" }}>
+                    <Box sx={{ mt: "40px" }}>
                         <Button fullWidth type="submit" variant="contained" disableElevation disabled={pending}>
                             {pending ? "登録中..." : "登録する"}
                         </Button>
                     </Box>
-                    <Box sx={{ mt: "30px", color: "linkBlue.main", display: "flex", justifyContent: "center" }}>
+                    <Box sx={{ mt: "40px", color: "linkBlue.main", display: "flex", justifyContent: "center" }}>
                         <NLink href="/login">ログインはこちら</NLink>
                     </Box>
                 </form>

@@ -38,8 +38,9 @@ export const FormTextField = styled(TextField)(({ theme }) => ({
     "& label.Mui-focused": {
         color: "grey",
     },
-    "&:has(:user-invalid) .MuiInputBase-root::after": {
-        borderBottomColor: theme.palette.error.light,
+    "&:has(:user-invalid,.Mui-error)": {
+        "& .MuiInputBase-root::after,& .MuiInputBase-root::before":
+            { borderBottomColor: theme.palette.error.light, }
     },
 }));
 
@@ -133,5 +134,5 @@ const StyledErrorMsgPaper_ = styled(Alert)<AlertProps>({
 })
 
 export function ErrorMsgPaper(props: AlertProps) {
-    return <StyledErrorMsgPaper_ {...props} severity={props.severity ?? "error"} sx={{textAlign:"left", ...props.sx}} />
+    return <StyledErrorMsgPaper_ {...props} severity={props.severity ?? "error"} sx={{ textAlign: "left", ...props.sx }} />
 }
