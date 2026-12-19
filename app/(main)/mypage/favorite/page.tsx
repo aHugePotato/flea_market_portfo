@@ -65,7 +65,7 @@ export default async function ({
                 }}>
                     <Box sx={{
                         display: "grid", height: "fit-content",
-                        gridTemplateColumns: { xs: "repeat(2,1fr)", md: "repeat(auto-fill,minmax(var(--item-size),1fr))" },
+                        gridTemplateColumns: { xs: "repeat(2,1fr)", sm: "repeat(3,1fr)", md: "repeat(auto-fill,minmax(var(--item-size),1fr))" },
                         gap: "10px", justifyContent: "flex-start",
                     }}>
                         <Typography component="h1" variant="h6"

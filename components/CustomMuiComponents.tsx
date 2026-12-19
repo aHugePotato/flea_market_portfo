@@ -75,6 +75,26 @@ export const OutlinedGrayButton = styled(Button)<ButtonProps>(({ theme }) => ({
     "&:hover": { backgroundColor: alpha("#000000", 0.04) }
 }))
 
+export const ConfirmButton = styled(Button)<ButtonProps>({
+    height: "2.5em",
+    display: "flex",
+})
+
+export const ConfirmCancelButton = styled(Button)<ButtonProps>({
+    height: "2.5em",
+    display: "flex",
+    color: "black",
+    border: "1px solid",
+    borderRadius: "4px",
+    borderColor: "gray",
+    "&:hover": { backgroundColor: alpha("#000000", 0.04) },
+})
+
+export function PrimaryCardButton(props: ButtonProps) {
+    return <Button variant="contained" {...props} disableElevation
+        sx={{ borderRadius: "1000px", height: "2.25em", ...(props.sx) }}></Button>
+}
+
 export const OutlinedGrayCardButton = styled(Button)<ButtonProps>(({ theme }) => ({
     color: "black",
     border: "1px solid", borderRadius: "1000px", borderColor: "gray",
@@ -88,11 +108,6 @@ export const OutlinedDangerRedCardButton = styled(Button)<ButtonProps>(({ theme 
     height: "2.25em",
     "&:hover": { backgroundColor: alpha(theme.palette.dangerRed.main, 0.08) }
 }))
-
-export function PrimaryCardButton(props: ButtonProps) {
-    return <Button variant="contained" {...props} disableElevation
-        sx={{ borderRadius: "1000px", height: "2.25em", ...(props.sx) }}></Button>
-}
 
 export function ContainedGreyButton(props: ButtonProps & { htmlFor?: string }) {
     return <Button variant="contained" {...props} disableElevation

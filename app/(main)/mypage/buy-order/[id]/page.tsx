@@ -64,7 +64,7 @@ export default async function BuyOrderDetailPage({
     return (
         <Box sx={{
             display: "flex", justifyContent: "center", minWidth: 0,
-            pt: "10px", pb: "25px", px: { xs: "15px", md: "50px" }
+            pt: "10px", pb: "25px", px: { xs: "5px", md: "50px" }
         }}>
             <Box sx={{ width: "100%", maxWidth: "900px", minWidth: 0 }}>
                 <Box sx={{ display: "flex", justifyContent: "center", position: "relative", mt: "0px", }}>
@@ -75,13 +75,11 @@ export default async function BuyOrderDetailPage({
                         注文
                     </Typography>
                 </Box>
-                <Box sx={{
-                    mt: "20px", p: { xs: "15px", md: "20px" },
-                    border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px",
-                }}>
+                <Box sx={{ px: "10px" }}>
                     <Box sx={{
-                        display: "grid",
-                        gridTemplateColumns: { xs: "1fr", md: "1fr auto" },
+                        mt: "20px", p: { xs: "15px", md: "20px" },
+                        border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px",
+                        display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr auto" },
                         gap: "15px",
                     }}>
                         <Box>
@@ -137,49 +135,49 @@ export default async function BuyOrderDetailPage({
                                 </NLink>}
                         </Box>
                     </Box>
-                </Box>
 
-                <Box sx={{
-                    mt: "20px",
-                    borderRadius: "8px",
-                    p: { xs: "10px", md: "15px" },
-                }}>
-                    <Typography component="h2" sx={{ fontWeight: "500", fontSize: "1.1em", mb: "5px" }}>
-                        出品者
-                    </Typography>
-                    {seller ?
-                        <Box sx={{ color: "linkBlue.main", width: "fit-content" }}>
-                            <NLink href={`/user/${seller.id}`} style={{ color: "inherit" }}>
-                                {seller.name}
-                            </NLink>
-                        </Box> :
-                        <Typography sx={{ color: "grey" }}>削除されました</Typography>}
-                    <Typography component="h2" sx={{ fontWeight: "500", mt: "20px", mb: "15px", fontSize: "1.1em" }}>
-                        注文情報
-                    </Typography>
                     <Box sx={{
-                        display: "grid",
-                        gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
-                        gap: { xs: "15px", md: "30px" },
+                        mt: "20px",
+                        borderRadius: "8px",
+                        p: { xs: "10px", md: "15px" },
                     }}>
-                        <Box>
-                            <Typography sx={{ fontWeight: "600", mb: "5px" }}>配送先</Typography>
-                            <Typography>{order.last_name} {order.first_name}</Typography>
-                            <Typography>〒{order.address_postal}</Typography>
-                            <Typography>{order.address1}{order.address2}{order.address3}</Typography>
-                            <Typography>電話番号: {order.phone}</Typography>
-                        </Box>
-                        <Box>
-                            <Typography sx={{ fontWeight: "600", mb: "5px" }}>お支払い方法</Typography>
-                            {order.balance_pay_amount > 0 && <Typography>残高: ￥{order.balance_pay_amount}</Typography>}
-                            {order.extern_pay_amount > 0 && <Typography>外部決済: ￥{order.extern_pay_amount}</Typography>}
-                        </Box>
-                        <Box>
-                            <Typography sx={{ fontWeight: "600", mb: "5px" }}>金額明細</Typography>
-                            <Box sx={{ display: "flex", justifyContent: "space-between", gap: "15px" }}><Typography>商品代金</Typography><Typography>￥{order.total}</Typography></Box>
-                            <Box sx={{ display: "flex", justifyContent: "space-between", gap: "15px", fontWeight: "600" }}>
-                                <Typography sx={{ fontWeight: "600" }}>合計</Typography>
-                                <Typography sx={{ fontWeight: "600" }}>￥{order.total}</Typography>
+                        <Typography component="h2" sx={{ fontWeight: "500", fontSize: "1.1em", mb: "5px" }}>
+                            出品者
+                        </Typography>
+                        {seller ?
+                            <Box sx={{ color: "linkBlue.main", width: "fit-content" }}>
+                                <NLink href={`/user/${seller.id}`} style={{ color: "inherit" }}>
+                                    {seller.name}
+                                </NLink>
+                            </Box> :
+                            <Typography sx={{ color: "grey" }}>削除されました</Typography>}
+                        <Typography component="h2" sx={{ fontWeight: "500", mt: "20px", mb: "15px", fontSize: "1.1em" }}>
+                            注文情報
+                        </Typography>
+                        <Box sx={{
+                            display: "grid",
+                            gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" },
+                            gap: { xs: "15px", md: "30px" },
+                        }}>
+                            <Box>
+                                <Typography sx={{ fontWeight: "600", mb: "5px" }}>配送先</Typography>
+                                <Typography>{order.last_name} {order.first_name}</Typography>
+                                <Typography>〒{order.address_postal}</Typography>
+                                <Typography>{order.address1}{order.address2}{order.address3}</Typography>
+                                <Typography>電話番号: {order.phone}</Typography>
+                            </Box>
+                            <Box>
+                                <Typography sx={{ fontWeight: "600", mb: "5px" }}>お支払い方法</Typography>
+                                {order.balance_pay_amount > 0 && <Typography>残高: ￥{order.balance_pay_amount}</Typography>}
+                                {order.extern_pay_amount > 0 && <Typography>外部決済: ￥{order.extern_pay_amount}</Typography>}
+                            </Box>
+                            <Box>
+                                <Typography sx={{ fontWeight: "600", mb: "5px" }}>金額明細</Typography>
+                                <Box sx={{ display: "flex", justifyContent: "space-between", gap: "15px" }}><Typography>商品代金</Typography><Typography>￥{order.total}</Typography></Box>
+                                <Box sx={{ display: "flex", justifyContent: "space-between", gap: "15px", fontWeight: "600" }}>
+                                    <Typography sx={{ fontWeight: "600" }}>合計</Typography>
+                                    <Typography sx={{ fontWeight: "600" }}>￥{order.total}</Typography>
+                                </Box>
                             </Box>
                         </Box>
                     </Box>

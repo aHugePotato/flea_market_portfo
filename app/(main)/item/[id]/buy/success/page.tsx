@@ -2,9 +2,8 @@ import SuccessScreen from "@/components/SuccessScreen"
 import Box from "@mui/material/Box"
 import Typography from "@mui/material/Typography";
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
-import Button from "@mui/material/Button";
 import NLink from "@/components/NLink"
-import { alpha } from "@mui/material/styles"
+import { ConfirmButton, ConfirmCancelButton } from "@/components/CustomMuiComponents"
 export const instant = false
 
 export default function () {
@@ -23,22 +22,18 @@ export default function () {
                     購入が完了しました。
                 </Typography>
                 <NLink href="/mypage/buy-order">
-                    <Button variant="contained" disableElevation
-                        sx={{ height: "2.5em", minWidth: "150px", mt: "40px", display: "flex", mx: "auto" }}>
+                    <ConfirmButton variant="contained" disableElevation
+                        sx={{ minWidth: "150px", mt: "40px", mx: "auto" }}>
                         注文を見る
-                    </Button>
+                    </ConfirmButton>
                 </NLink>
                 <NLink href="/">
-                    <Button
+                    <ConfirmCancelButton
                         variant="outlined"
                         disableElevation
-                        sx={{
-                            height: "2.5em", minWidth: "150px", mt: "10px", display: "flex", mx: "auto",
-                            color: "black", border: "1px solid", borderRadius: "4px", borderColor: "gray",
-                            "&:hover": { backgroundColor: alpha("#000000", 0.04) },
-                        }}>
+                        sx={{ minWidth: "150px", mt: "10px", mx: "auto" }}>
                         買い物を続ける
-                    </Button>
+                    </ConfirmCancelButton>
                 </NLink>
             </Box>
         </Box >

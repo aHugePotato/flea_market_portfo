@@ -64,7 +64,7 @@ export default async function SellOrderDetailPage({
     return (
         <Box sx={{
             display: "flex", justifyContent: "center", minWidth: 0,
-            pt: "10px", pb: "25px", px: { xs: "15px", md: "50px" }
+            pt: "10px", pb: "25px", px: { xs: "5px", md: "50px" }
         }}>
             <Box sx={{ width: "100%", maxWidth: "900px", minWidth: 0 }}>
                 <Box sx={{ display: "flex", justifyContent: "center", position: "relative", mt: "0px" }}>
@@ -76,11 +76,10 @@ export default async function SellOrderDetailPage({
                     </Typography>
                 </Box>
 
-                <Box sx={{
-                    mt: "20px", p: { xs: "15px", md: "20px" },
-                    border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px",
-                }}>
+                <Box sx={{ px: "10px" }}>
                     <Box sx={{
+                        mt: "20px", p: { xs: "15px", md: "20px" },
+                        border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px",
                         display: "grid",
                         gridTemplateColumns: { xs: "1fr", md: "1fr auto" },
                         gap: "15px",
@@ -134,13 +133,12 @@ export default async function SellOrderDetailPage({
                                 </NLink>}
                         </Box>
                     </Box>
-                </Box>
 
-                <Box sx={{
-                    mt: "20px",
-                    borderRadius: "8px",
-                    p: { xs: "10px", md: "15px" },
-                }}>
+                    <Box sx={{
+                        mt: "20px",
+                        borderRadius: "8px",
+                        p: { xs: "10px", md: "15px" },
+                    }}>
                     <Typography component="h2" sx={{ fontWeight: "500", fontSize: "1.1em", mb: "5px" }}>
                         購入者
                     </Typography>
@@ -179,6 +177,7 @@ export default async function SellOrderDetailPage({
                                 <Typography sx={{ fontWeight: "600" }}>￥{order.total}</Typography>
                             </Box>
                         </Box>
+                    </Box>
                     </Box>
                 </Box>
             </Box>

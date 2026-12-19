@@ -15,7 +15,7 @@ export default async function AccountEditPage() {
     return (
         <Box sx={{
             display: "flex", justifyContent: "center", minWidth: 0,
-            pt: "10px", pb: "25px", px: { xs: "15px", md: "50px" }
+            pt: "10px", pb: "25px", px: "5px"
         }}>
             <Box sx={{ width: "100%", maxWidth: "550px" }}>
                 <Box sx={{ display: "flex", justifyContent: "center", position: "relative" }}>

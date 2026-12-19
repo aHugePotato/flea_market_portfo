@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import EditRoundedIcon from "@mui/icons-material/EditRounded";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import NavPanel from "../NavPanel";
 import { getValidUserOrRedirect } from "@/utils/helpers";
 import { ContainedGreyButton } from "@/components/CustomMuiComponents";
@@ -27,11 +28,11 @@ export default async function BasicInfoPage() {
                 <NavPanel currentPage="account" sx={{ display: { xs: "none", md: "grid" } }} />
                 <Box sx={{ minWidth: 0, px: { md: "50px" } }}>
                     <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "start" }}>
-                        <Typography component="h1" variant="h6" >
+                        <Typography component="h2" variant="h6" >
                             基本情報
                         </Typography>
                         <NLink href="/mypage/account/edit">
-                            <ContainedGreyButton sx={{py:"0.3em"}} startIcon={<EditRoundedIcon />}>
+                            <ContainedGreyButton sx={{ py: "0.3em" }} startIcon={<EditRoundedIcon />}>
                                 編集する
                             </ContainedGreyButton>
                         </NLink>
@@ -82,6 +83,33 @@ export default async function BasicInfoPage() {
                             <Typography component="dd" >
                                 {thisUser.description || "なし"}
                             </Typography>
+                        </Box>
+                    </Box>
+                    <Typography component="h2" variant="h6" sx={{ mt: "40px", }}>
+                        ログイン・セキュリティ
+                    </Typography>
+                    <Box component="ul" sx={{
+                        listStyle: "none", p: 0, m: 0, mt: "20px",
+                        "& li": {
+                            borderTop: "1px solid", borderColor: "borderGray.main",
+                            "&:last-child": { borderBottom: "1px solid", borderColor: "borderGray.main" },
+                            "&:hover": { backgroundColor: "rgb(0 0 0 / 0.02)" },
+                            "&>a": {
+                                width: "100%", height: "100%",
+                                display: "flex", alignItems: "center", justifyContent: "space-between",
+                                px: "10px", py: "14px",
+                            }
+                        },
+                    }}>
+                        <Box component="li">
+                            <NLink href="/mypage/account/password-reset">
+                                パスワード変更<ChevronRightIcon />
+                            </NLink>
+                        </Box>
+                        <Box component="li" sx={{ color: "dangerRed.main", }}>
+                            <NLink href="/mypage/account/delete">
+                                アカウントを削除する<ChevronRightIcon sx={{ color: "black" }} />
+                            </NLink>
                         </Box>
                     </Box>
                 </Box>

@@ -107,7 +107,7 @@ export default async function PublishedPage({
                                                 mt: { xs: "8px", md: 0 }, py: { md: "4px" },
                                                 "&>*:not(:first-child)": { mt: { md: "5px" }, },
                                                 "& .MuiButtonBase-root": {
-                                                    minWidth: "75px", width: { md: "100%" }, height: { md: "1.8em" },
+                                                    minWidth: "75px", width: { md: "100%" }, height: { md: "2em" },
                                                     fontWeight: "normal"
                                                 }
                                             }}>

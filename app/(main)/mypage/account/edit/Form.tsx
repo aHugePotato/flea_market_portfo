@@ -76,7 +76,7 @@ export default function AccountEditForm({
             setCurrentProfilePictureObjectId(profilePictureObjectId ?? "");
             setUploadError("");
         }} sx={{
-            mt: "50px", px: "10px",
+            mt: "50px", px: { xs: "10px", md: "50px" },
             "&>*:not(:first-child)": { mt: "30px" },
         }}>
             {(actionState?.error || uploadError) && (

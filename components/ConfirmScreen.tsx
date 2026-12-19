@@ -2,10 +2,9 @@
 
 import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded"
 import Box from "@mui/material/Box"
-import Button from "@mui/material/Button"
 import Typography from "@mui/material/Typography"
-import { alpha } from "@mui/material/styles"
 import { useRouter } from "next/navigation"
+import { ConfirmButton, ConfirmCancelButton } from "@/components/CustomMuiComponents"
 
 type ConfirmScreenProps = {
     name: string
@@ -37,33 +36,27 @@ export default function ConfirmScreen({
                 </Typography>
                 <Box component="form" action={deleteAction}>
                     <input type="hidden" name="id" value={id} />
-                    <Button
+                    <ConfirmButton
                         type="submit"
                         variant="contained"
                         disableElevation
-                        sx={{ height: "2.5em", minWidth: "150px", mt: "40px", display: "flex", mx: "auto" }}
+                        sx={{ minWidth: "150px", mt: "40px", mx: "auto" }}
                     >
                         削除する
-                    </Button>
+                    </ConfirmButton>
                 </Box>
-                <Button
+                <ConfirmCancelButton
                     variant="outlined"
                     disableElevation
-                    sx={{
-                        height: "2.5em", minWidth: "150px", mt: "10px", display: "flex", mx: "auto",
-                        color: "black", border: "1px solid", borderRadius: "4px", borderColor: "gray",
-                        "&:hover": { backgroundColor: alpha("#000000", 0.04) },
-                    }}
+                    sx={{ minWidth: "150px", mt: "10px", mx: "auto" }}
                     onClick={() => {
                         if (window.history.length > 1) {
                             window.history.go(-1)
-                        } else {
-                            router.push(cancelUrl)
-                        }
+                        } else router.push(cancelUrl)
                     }}
                 >
                     キャンセル
-                </Button>
+                </ConfirmCancelButton>
             </Box>
         </Box>
     )
