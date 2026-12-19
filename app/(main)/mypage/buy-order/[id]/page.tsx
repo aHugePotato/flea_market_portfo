@@ -116,23 +116,17 @@ export default async function BuyOrderDetailPage({
                                 </Typography> :
                                 <>
                                     {canReview &&
-                                        <NLink href={`/mypage/buy-order/${order.id}/review`} style={{ display: "block" }}>
-                                            <PrimaryCardButton type="button" sx={{ width: "100%" }}>
-                                                受け取りと評価
-                                            </PrimaryCardButton>
-                                        </NLink>}
-                                    <NLink href={`/mypage/buy-order/${order.id}/tracking`} style={{ display: "block" }}>
-                                        <OutlinedGrayCardButton type="button" sx={{ width: "100%" }}>
-                                            配達状況を見る
-                                        </OutlinedGrayCardButton>
-                                    </NLink>
+                                        <PrimaryCardButton LinkComponent={NLink} href={`/mypage/buy-order/${order.id}/review`}>
+                                            受け取りと評価
+                                        </PrimaryCardButton>}
+                                    <OutlinedGrayCardButton LinkComponent={NLink} href={`/mypage/buy-order/${order.id}/tracking`}>
+                                        配達状況を見る
+                                    </OutlinedGrayCardButton>
                                 </>}
                             {item &&
-                                <NLink href={`/item/${item.id}`} style={{ display: "block" }}>
-                                    <OutlinedGrayCardButton type="button" sx={{ width: "100%", whiteSpace: "nowrap" }}>
-                                        商品ページ
-                                    </OutlinedGrayCardButton>
-                                </NLink>}
+                                <OutlinedGrayCardButton LinkComponent={NLink} href={`/item/${item.id}`} sx={{ whiteSpace: "nowrap" }}>
+                                    商品ページ
+                                </OutlinedGrayCardButton>}
                         </Box>
                     </Box>
 

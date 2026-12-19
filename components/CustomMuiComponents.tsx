@@ -21,7 +21,7 @@ export const CustomIconButton = styled(IconButton)((theme) => ({
     borderRadius: "0.4em",
 })) as typeof IconButton
 
-export const NothingButtonBase = styled(ButtonBase)<ButtonBaseProps>({
+export const NothingButtonBase = styled(ButtonBase)<ButtonBaseProps & { href?: string }>({
     fontSize: "inherit", lineHeight: "inherit",
     display: "block", width: "auto", textAlign: "left"
 })

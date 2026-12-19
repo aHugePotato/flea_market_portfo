@@ -48,7 +48,7 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                 {errState.message}
             </ErrorMsgPaper>}
             <Box sx={{
-                border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px", overflow: "hidden",
+                border: "1px solid", borderColor: "borderGray.dark", borderRadius: "8px", overflow: "hidden",
                 p: { xs: "15px", md: "20px" }, pb: { xs: "8px", md: "8px" }
             }}>
                 <Box sx={{

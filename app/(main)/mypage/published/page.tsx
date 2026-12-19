@@ -128,9 +128,9 @@ export default async function PublishedPage({
                                                         <Form action={`/mypage/published/${a.id}/list/${a.status === item_status.unlisted ? "list" : "unlist"}`}>
                                                             <PrimaryCardButton type="submit">{a.status === item_status.listed ? "出品停止" : "出品開始"}</PrimaryCardButton>
                                                         </Form>}
-                                                    <NLink href={`/item/${a.id}`} style={{ display: "block" }}>
-                                                        <OutlinedGrayCardButton type="submit">商品ページ</OutlinedGrayCardButton>
-                                                    </NLink>
+                                                    <OutlinedGrayCardButton LinkComponent={NLink} href={`/item/${a.id}`}>
+                                                        商品ページ
+                                                    </OutlinedGrayCardButton>
                                                     {!a.order.length && <Form action={`/mypage/published/${a.id}/delete`}>
                                                         <OutlinedGrayCardButton type="submit">削除</OutlinedGrayCardButton>
                                                     </Form>}
@@ -147,10 +147,13 @@ export default async function PublishedPage({
                                 color="primary" count={pageCount} page={curPage} basePath={"/mypage/published"} />
                         </Box>
                         <Box sx={{ pt: "0px", pb: "75px" }}>
-                            <NLink href="/mypage/published/add">
-                                <Button variant="contained" disableElevation
-                                    sx={{ mt: itemCount ? "40px" : "30px", height: "2.5em", minWidth: "150px", mx: "auto", display: "flex" }}>出品する</Button>
-                            </NLink>
+                            <Button variant="contained" disableElevation LinkComponent={NLink} href="/mypage/published/add"
+                                sx={{
+                                    mt: itemCount ? "40px" : "30px", height: "2.5em",
+                                    width: "fit-content", minWidth: "150px", mx: "auto", display: "flex"
+                                }}>
+                                出品する
+                            </Button>
                         </Box>
                     </Box>
                 </Box>

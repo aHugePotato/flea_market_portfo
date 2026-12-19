@@ -39,16 +39,15 @@ export default async function BasicInfoPage() {
                             アカウント
                         </Typography>
                     </Box>
-                    <Box sx={{ px: { xs: "10px", md: 0 } }}>
+                    <Box sx={{ px: { xs: "15px", md: 0 } }}>
                         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "start" }}>
                             <Typography component="h2" variant="h6" sx={{ fontSize: "1.15em" }}>
                                 基本情報
                             </Typography>
-                            <NLink href="/mypage/account/edit">
-                                <ContainedGreyButton sx={{ py: "0.3em" }} startIcon={<EditRoundedIcon />}>
-                                    編集する
-                                </ContainedGreyButton>
-                            </NLink>
+                            <ContainedGreyButton LinkComponent={NLink} href="/mypage/account/edit"
+                                sx={{ py: "0.3em" }} startIcon={<EditRoundedIcon />}>
+                                編集
+                            </ContainedGreyButton>
                         </Box>
                         <Box sx={{
                             display: "flex", alignItems: "center", mt: "20px", mb: "20px"

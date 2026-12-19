@@ -106,9 +106,10 @@ export default async function () {
                                 </Box>}
                         </Box>
                         <Box sx={{ pt: addresses.length ? "40px" : "30px", "&>*": { mx: "auto", display: "block" } }}>
-                            <NLink href="address/add">
-                                <Button variant="contained" disableElevation sx={{ height: "2.5em", mx: "auto", display: "flex" }} disabled={addresses.length >= 10}>新しい住所を登録する</Button>
-                            </NLink>
+                            <Button variant="contained" disableElevation sx={{width:"fit-content", height: "2.5em", mx: "auto", display: "flex" }}
+                                disabled={addresses.length >= 10} LinkComponent={NLink} href="address/add">
+                                新しい住所を登録する
+                            </Button>
                             <Typography sx={{ mt: "5px", textAlign: "center", color: "gray", fontSize: "0.8em" }}>※最大10つ追加できます</Typography>
                         </Box>
                     </Box>

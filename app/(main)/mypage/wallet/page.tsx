@@ -31,7 +31,7 @@ export default async function ({
                 balance_transac: {
                     skip: (curPage - 1) * 15,
                     take: 15,
-                    orderBy: {createdAt:"desc"}
+                    orderBy: { createdAt: "desc" }
                 },
             },
         }),
@@ -62,9 +62,11 @@ export default async function ({
                             }} >
                                 ￥{thisUser!.balance}
                             </Typography>
-                            <NLink href="/mypage/wallet/topup" aria-label="チャージ" style={{ width: "fit-content" }}>
-                                <Button variant="contained" disableElevation sx={{ mt: "30px", height: "2.25em" }}>+ チャージ</Button>
-                            </NLink>
+                            <Button variant="contained" disableElevation aria-label="チャージ"
+                                sx={{ mt: "30px", mx: "auto", display: "flex", height: "2.25em", width: "fit-content" }}
+                                LinkComponent={NLink} href="/mypage/wallet/topup">
+                                + チャージ
+                            </Button>
                         </Box>
                     </Box>
                     <Divider />

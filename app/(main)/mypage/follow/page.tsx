@@ -94,7 +94,7 @@ export default async function ({
                                     </Box>
                                 ) :
                                 <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
-                                    <Typography sx={{ color: "grey", py: "50px" }}>フォロワーがありません。</Typography>
+                                    <Typography sx={{ color: "grey", py: "50px" }}>フォローがありません。</Typography>
                                 </Box>}
                         </Box>
                         <Box sx={{ pt: "30px", pb: "75px", display: "flex", justifyContent: "center" }}>

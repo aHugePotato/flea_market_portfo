@@ -184,15 +184,11 @@ export default function Navbar({ user, objectBaseUrl }: {
             </Box>
           </NLink>
         ))}
-        <NLink
-          href={"/mypage/published/add"}
-          onClick={() => setProfileMenuOpen(false)}
-          style={{}}
-        >
-          <Button disableElevation type="button" variant="contained" fullWidth sx={{ mt: "25px" }}>
-            出品する
-          </Button>
-        </NLink>
+        <Button disableElevation variant="contained" fullWidth sx={{ mt: "25px" }}
+          LinkComponent={NLink} href="/mypage/published/add"
+          onClick={() => setProfileMenuOpen(false)}>
+          出品する
+        </Button>
         <LogoutFrom>
           <OutlinedGrayButton type="submit" variant="outlined" fullWidth sx={{ mt: "5px" }}>
             ログアウト
@@ -206,7 +202,7 @@ export default function Navbar({ user, objectBaseUrl }: {
     <Box component="nav" sx={{
       width: "100%", height: "3.2em", top: "0px", px: "0.5em", position: "sticky", zIndex: 2,
       display: "flex", alignItems: "center", justifyContent: "space-between",
-      backgroundColor: "white", borderBottom: "1px solid", borderColor: "borderGray.main"
+      backgroundColor: "white", borderBottom: "1px solid", borderColor: "borderGray.dark"
     }}>
       <CustomIconButton href="/" component={NLink} size="small" sx={{ borderRadius: "0.4em" }} aria-label="ホームボタン">
         <HomeIcon sx={{ color: "primary.dark", }} />
@@ -257,15 +253,11 @@ export default function Navbar({ user, objectBaseUrl }: {
               </LineClampTypography>
             </NothingButtonBase>
             <Box sx={{ display: { xs: "none", md: "block" } }}>
-              <NLink
-                href={"/mypage/published/add"}
-                onClick={() => setProfileMenuOpen(false)}
-                style={{}}
-              >
-                <Button disableElevation type="button" variant="contained" sx={{ height: "2.2rem", px: "0.9em", }}>
-                  出品
-                </Button>
-              </NLink>
+              <Button disableElevation variant="contained" sx={{ height: "2.2rem", px: "0.9em", }}
+                LinkComponent={NLink} href="/mypage/published/add"
+                onClick={() => setProfileMenuOpen(false)}>
+                出品
+              </Button>
             </Box>
           </Box>
         }

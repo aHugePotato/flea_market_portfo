@@ -1,9 +1,10 @@
 a {
   color: inherit;
-  text-decoration: inherit; 
+  text-decoration: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
-*{
+* {
   overflow-wrap: break-word;
-  
+
 }

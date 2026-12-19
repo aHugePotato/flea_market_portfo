@@ -21,20 +21,14 @@ export default function () {
                 }}>
                     購入が完了しました。
                 </Typography>
-                <NLink href="/mypage/buy-order">
-                    <ConfirmButton variant="contained" disableElevation
-                        sx={{ minWidth: "150px", mt: "40px", mx: "auto" }}>
-                        注文を見る
-                    </ConfirmButton>
-                </NLink>
-                <NLink href="/">
-                    <ConfirmCancelButton
-                        variant="outlined"
-                        disableElevation
-                        sx={{ minWidth: "150px", mt: "10px", mx: "auto" }}>
-                        買い物を続ける
-                    </ConfirmCancelButton>
-                </NLink>
+                <ConfirmButton variant="contained" disableElevation LinkComponent={NLink} href="/mypage/buy-order"
+                    sx={{ minWidth: "150px", mt: "40px", mx: "auto" }}>
+                    注文を見る
+                </ConfirmButton>
+                <ConfirmCancelButton variant="outlined" disableElevation LinkComponent={NLink} href="/"
+                    sx={{ minWidth: "150px", mt: "10px", mx: "auto" }}>
+                    買い物を続ける
+                </ConfirmCancelButton>
             </Box>
         </Box >
     )

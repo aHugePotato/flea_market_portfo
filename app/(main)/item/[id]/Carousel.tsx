@@ -44,14 +44,16 @@ function CarouselInner({ sx, imgUrlPaths, mainImgSizes }: Props) {
                                     width: "100%", aspectRatio: "1 / 1", position: "relative",
                                 }} >
                                     <Image
-                                        src={elem} alt="アイテム写真" fill loading="eager"
+                                        src={elem} alt="アイテム写真" fill loading={index===0?"eager":"lazy"}
                                         style={{ objectFit: 'cover' }}
                                         sizes={mainImgSizes}>
                                     </Image>
-                                    <a href={elem} target="_blank" style={{
-                                        display: "block", width: "100%", height: "100%",
-                                        position: "absolute", top: 0, left: 0, zIndex: 1
-                                    }}></a>
+                                    <a href={elem} target="_blank" rel="noopener noreferrer"
+                                        aria-label={`画像 ${index + 1} を新しいタブで開く`}
+                                        style={{
+                                            display: "block", width: "100%", height: "100%",
+                                            position: "absolute", top: 0, left: 0, zIndex: 1
+                                        }}></a>
                                 </Box>
                             </Slide>
                         )
