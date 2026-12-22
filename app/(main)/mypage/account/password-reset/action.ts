@@ -8,7 +8,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 const passwordResetSchema = z.object({
-    currentPassword: z.string().min(1).max(512),
+    currentPassword: z.string().max(512),
     newPassword: z.string().min(6).max(512),
 })
 
@@ -20,7 +20,7 @@ export default async function passwordResetAction(
     const parsed = passwordResetSchema.safeParse(Object.fromEntries(formData));
     if (!parsed.success) return "入力内容を確認してください。"
 
-    if (!(await bcrypt.compare(parsed.data.currentPassword, user.pwd_hash))) {
+    if (user.pwd_hash && !(await bcrypt.compare(parsed.data.currentPassword, user.pwd_hash))) {
         return "現在のパスワードが正しくありません。"
     }
 

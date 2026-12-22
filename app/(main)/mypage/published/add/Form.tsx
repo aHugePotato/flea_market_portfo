@@ -133,7 +133,6 @@ export default function PublishedAddForm({
         if (fileRejection.length) {
             let message = ""
             for (let rejection of fileRejection) {
-                console.log(rejection.errors[0].code)
                 if (rejection.errors[0].code === "too-many-files")
                     message += "枚数上限を超えました。"
                 if (rejection.errors[0].code === "file-too-large")

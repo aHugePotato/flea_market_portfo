@@ -3,11 +3,12 @@
 import { useActionState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import FormGroup from "@mui/material/FormGroup";
 import Typography from "@mui/material/Typography";
 import { ErrorMsgPaper, FormTextField } from "@/components/CustomMuiComponents";
-import { loginAction } from "./action";
+import loginAction from "./action";
 import NLink from "@/components/NLink"
+import { NothingButtonBase } from "@/components/CustomMuiComponents";
+import Divider from "@mui/material/Divider";
 
 export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
     const [result, formAction, pending] = useActionState(loginAction, null)
@@ -41,15 +42,30 @@ export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
                 </ErrorMsgPaper>
                 }
                 <form style={{ marginTop: errorMessage ? "20px" : "80px" }} action={formAction}>
+                    <input type="hidden" name="provider_id" value={"credentials"} />
                     <FormTextField label="メール" variant="filled" name="email" type="email" required />
                     <FormTextField label="パスワード" variant="filled" name="password" type="password" required
                         sx={{ mt: "20px" }} />
                     <Box sx={{ mt: "30px" }}>
                         <Button fullWidth type="submit" variant="contained" disableElevation disabled={pending}>ログイン</Button>
                     </Box>
-                    <Box sx={{ mt: "30px", color: "linkBlue.main", display: "flex", justifyContent: "center" }}>
-                        <NLink href="/signup">アカウントを作成する</NLink>
-                    </Box>
+                </form>
+                <Box sx={{ mt: "15px", color: "linkBlue.main", display: "flex", justifyContent: "center" }}>
+                    <NLink href="/signup">アカウントを作成する</NLink>
+                </Box>
+                <Divider sx={{mt:"30px"}}/>
+                <form action={formAction}>
+                    <input type="hidden" name="provider_id" value="google" />
+                    <input type="hidden" name="callbackUrl" value={callbackUrl} />
+                    <NothingButtonBase type="submit" sx={{
+                        mt: "20px", width: "100%", px: "20px", py: "10px",
+                        display: "flex", columnGap: "15px",
+                        border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px",
+                        "&:hover": { backgroundColor: "" }
+                    }}>
+                        <img src="/img/Google_Favicon_2025.svg" style={{ width: "1.8em", height: "1.8em" }} />
+                        <span>Googleでログインする</span>
+                    </NothingButtonBase>
                 </form>
             </Box>
         </Box>

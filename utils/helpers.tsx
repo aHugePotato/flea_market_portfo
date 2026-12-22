@@ -21,7 +21,7 @@ export async function getValidUser(session?: Session | null | undefined) {
     const sessionUser = session?.user
     if (!sessionUser)
         return null
-    const thisUser = await prisma.user.findUnique({ where: { id: sessionUser!.id } })
+    const thisUser = await prisma.user.findUnique({ where: { id: sessionUser.id } })
     if (!thisUser) 
         return null
     return thisUser!

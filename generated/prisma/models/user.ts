@@ -217,7 +217,7 @@ export type UserGroupByOutputType = {
   description: string | null
   prof_pic_oid: string | null
   balance: number
-  pwd_hash: string
+  pwd_hash: string | null
   email: string
   review_sum: number
   review_count: number
@@ -252,7 +252,7 @@ export type userWhereInput = {
   description?: Prisma.StringNullableFilter<"user"> | string | null
   prof_pic_oid?: Prisma.StringNullableFilter<"user"> | string | null
   balance?: Prisma.IntFilter<"user"> | number
-  pwd_hash?: Prisma.StringFilter<"user"> | string
+  pwd_hash?: Prisma.StringNullableFilter<"user"> | string | null
   email?: Prisma.StringFilter<"user"> | string
   review_sum?: Prisma.IntFilter<"user"> | number
   review_count?: Prisma.IntFilter<"user"> | number
@@ -272,7 +272,7 @@ export type userOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   prof_pic_oid?: Prisma.SortOrderInput | Prisma.SortOrder
   balance?: Prisma.SortOrder
-  pwd_hash?: Prisma.SortOrder
+  pwd_hash?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
   review_sum?: Prisma.SortOrder
   review_count?: Prisma.SortOrder
@@ -296,7 +296,7 @@ export type userWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"user"> | string | null
   prof_pic_oid?: Prisma.StringNullableFilter<"user"> | string | null
   balance?: Prisma.IntFilter<"user"> | number
-  pwd_hash?: Prisma.StringFilter<"user"> | string
+  pwd_hash?: Prisma.StringNullableFilter<"user"> | string | null
   review_sum?: Prisma.IntFilter<"user"> | number
   review_count?: Prisma.IntFilter<"user"> | number
   address?: Prisma.AddressListRelationFilter
@@ -315,7 +315,7 @@ export type userOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   prof_pic_oid?: Prisma.SortOrderInput | Prisma.SortOrder
   balance?: Prisma.SortOrder
-  pwd_hash?: Prisma.SortOrder
+  pwd_hash?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
   review_sum?: Prisma.SortOrder
   review_count?: Prisma.SortOrder
@@ -335,7 +335,7 @@ export type userScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"user"> | string | null
   prof_pic_oid?: Prisma.StringNullableWithAggregatesFilter<"user"> | string | null
   balance?: Prisma.IntWithAggregatesFilter<"user"> | number
-  pwd_hash?: Prisma.StringWithAggregatesFilter<"user"> | string
+  pwd_hash?: Prisma.StringNullableWithAggregatesFilter<"user"> | string | null
   email?: Prisma.StringWithAggregatesFilter<"user"> | string
   review_sum?: Prisma.IntWithAggregatesFilter<"user"> | number
   review_count?: Prisma.IntWithAggregatesFilter<"user"> | number
@@ -347,7 +347,7 @@ export type userCreateInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -367,7 +367,7 @@ export type userUncheckedCreateInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -387,7 +387,7 @@ export type userUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -407,7 +407,7 @@ export type userUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -427,7 +427,7 @@ export type userCreateManyInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -439,7 +439,7 @@ export type userUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -451,7 +451,7 @@ export type userUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -637,7 +637,7 @@ export type userCreateWithoutItemInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -656,7 +656,7 @@ export type userUncheckedCreateWithoutItemInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -691,7 +691,7 @@ export type userUpdateWithoutItemInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -710,7 +710,7 @@ export type userUncheckedUpdateWithoutItemInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -729,7 +729,7 @@ export type userCreateWithoutItem_likeInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -748,7 +748,7 @@ export type userUncheckedCreateWithoutItem_likeInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -783,7 +783,7 @@ export type userUpdateWithoutItem_likeInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -802,7 +802,7 @@ export type userUncheckedUpdateWithoutItem_likeInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -821,7 +821,7 @@ export type userCreateWithoutBalance_transacInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -840,7 +840,7 @@ export type userUncheckedCreateWithoutBalance_transacInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -875,7 +875,7 @@ export type userUpdateWithoutBalance_transacInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -894,7 +894,7 @@ export type userUncheckedUpdateWithoutBalance_transacInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -913,7 +913,7 @@ export type userCreateWithoutFollow_follow_followerTouserInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -932,7 +932,7 @@ export type userUncheckedCreateWithoutFollow_follow_followerTouserInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -956,7 +956,7 @@ export type userCreateWithoutFollow_follow_followingTouserInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -975,7 +975,7 @@ export type userUncheckedCreateWithoutFollow_follow_followingTouserInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -1010,7 +1010,7 @@ export type userUpdateWithoutFollow_follow_followerTouserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1029,7 +1029,7 @@ export type userUncheckedUpdateWithoutFollow_follow_followerTouserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1059,7 +1059,7 @@ export type userUpdateWithoutFollow_follow_followingTouserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1078,7 +1078,7 @@ export type userUncheckedUpdateWithoutFollow_follow_followingTouserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1097,7 +1097,7 @@ export type userCreateWithoutAddressInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -1116,7 +1116,7 @@ export type userUncheckedCreateWithoutAddressInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -1151,7 +1151,7 @@ export type userUpdateWithoutAddressInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1170,7 +1170,7 @@ export type userUncheckedUpdateWithoutAddressInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1189,7 +1189,7 @@ export type userCreateWithoutOrder_order_seller_idTouserInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -1208,7 +1208,7 @@ export type userUncheckedCreateWithoutOrder_order_seller_idTouserInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -1232,7 +1232,7 @@ export type userCreateWithoutOrderInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -1251,7 +1251,7 @@ export type userUncheckedCreateWithoutOrderInput = {
   description?: string | null
   prof_pic_oid?: string | null
   balance?: number
-  pwd_hash: string
+  pwd_hash?: string | null
   email?: string
   review_sum?: number
   review_count?: number
@@ -1286,7 +1286,7 @@ export type userUpdateWithoutOrder_order_seller_idTouserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1305,7 +1305,7 @@ export type userUncheckedUpdateWithoutOrder_order_seller_idTouserInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1335,7 +1335,7 @@ export type userUpdateWithoutOrderInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1354,7 +1354,7 @@ export type userUncheckedUpdateWithoutOrderInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   prof_pic_oid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   balance?: Prisma.IntFieldUpdateOperationsInput | number
-  pwd_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  pwd_hash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
   review_sum?: Prisma.IntFieldUpdateOperationsInput | number
   review_count?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1551,7 +1551,7 @@ export type $userPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     description: string | null
     prof_pic_oid: string | null
     balance: number
-    pwd_hash: string
+    pwd_hash: string | null
     email: string
     review_sum: number
     review_count: number

@@ -49,7 +49,7 @@ export default function PasswordResetForm() {
                                 name="currentPassword"
                                 type="password"
                                 variant="standard"
-                                required placeholder="今使われているパスワード"
+                                placeholder="今使われているパスワード"
                                 autoComplete="current-password"
                                 slotProps={{ htmlInput: { maxLength: 512 } }}
                                 sx={{ mt: "5px" }}
@@ -94,7 +94,7 @@ export default function PasswordResetForm() {
                             />
                         </Box>
                     </Box>
-                    <Box sx={{ mt: "40px" }}>
+                    <Box sx={{ mt: "45px" }}>
                         <ConfirmButton
                             type="submit" variant="contained" disableElevation
                             sx={{ width: "100%", mx: "auto" }}
@@ -102,7 +102,7 @@ export default function PasswordResetForm() {
                             {pending ? "変更中..." : "変更する"}
                         </ConfirmButton>
                         <NothingButtonBase
-                            sx={{ minWidth: "150px", textAlign: "center", mt: "30px", mx: "auto", color: "linkBlue.main" }}
+                            sx={{ minWidth: "150px", textAlign: "center", mt: "25px", mx: "auto", color: "linkBlue.main" }}
                             onClick={() => {
                                 if (canGoBackTo("/mypage/account")) router.back()
                                 else router.push("/mypage/account")
