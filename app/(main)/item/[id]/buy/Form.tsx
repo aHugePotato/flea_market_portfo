@@ -11,7 +11,7 @@ import Radio from "@mui/material/Radio";
 import Typography from "@mui/material/Typography";
 import RadioGroup from "@mui/material/RadioGroup";
 import action from "./action";
-import { ErrorMsgPaper, FocusGreyFormControl, GreySelect, OutlinedFormControlLabel, OutlinedGrayButton } from "@/components/CustomMuiComponents";
+import { ErrorMsgPaper, FocusGreyFormControl, GreySelect, OutlinedFormControlLabel} from "@/components/CustomMuiComponents";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import prefectures from "@/lib/prefectures";
@@ -38,6 +38,7 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
     balance: number
 }) {
     const [errState, dispatchAction, pending] = useActionState(action, null)
+    const orderTotal = thisItem.price + thisItem.shipping_fee
     const [currentAddressId, setCurrentAddressId] = useState<string | null>()
     useEffect(() => { setCurrentAddressId(addresses.length ? addresses[0].id : null) }, [addresses])
     const [currentPayment, setCurrentPayment] = useState<string | null>(null)
@@ -49,7 +50,7 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
             </ErrorMsgPaper>}
             <Box sx={{
                 border: "1px solid", borderColor: "borderGray.dark", borderRadius: "8px", overflow: "hidden",
-                p: { xs: "15px", md: "20px" }, pb: { xs: "8px", md: "8px" }
+                p: { xs: "15px", md: "20px" },
             }}>
                 <Box sx={{
                     display: "grid", gridTemplateColumns: "auto 1fr", gap: "15px",
@@ -63,13 +64,22 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                     </Box>
                     <Box>
                         <LineClampTypography sx={{ fontSize: { md: "1.1em" }, fontWeight: "600" }}>{thisItem.name}</LineClampTypography>
-                        <Typography sx={{ color: "priceRed.main", mt: "4px", fontSize: "1.2em" }}>￥{thisItem.price}</Typography>
-                        <Typography sx={{ pl: "0.2em", fontSize: "0.9em" }}>送料無料</Typography>
+                        <Typography sx={{ color: "priceRed.main", ml: "-0.15em", mt: "4px", fontSize: "1.1em", fontWeight: "500" }}>
+                            ￥{thisItem.price}
+                        </Typography>
                     </Box>
                 </Box>
-                <Box sx={{ mt: "25px", display: "flex", alignItems: "center" }}>
-                    <Typography>合計：</Typography>
-                    <Typography sx={{ color: "priceRed.main", fontWeight: "600", fontSize: "1.2em" }}>￥{thisItem.price}</Typography>
+                <Typography sx={{ mt: "25px", }}>
+                    送料&nbsp;:&nbsp;
+                    <Typography component="span" sx={{ fontSize: "1.05em", }}>
+                        {thisItem.shipping_fee ? `￥${thisItem.shipping_fee}` : "無料"}
+                    </Typography>
+                </Typography>
+                <Box sx={{ display: "flex", alignItems: "center", fontSize: "1.1em" }}>
+                    合計&nbsp;:&nbsp;
+                    <Typography sx={{ color: "priceRed.main", fontWeight: "600", fontSize: "1.05em" }}>
+                        ￥{orderTotal}
+                    </Typography>
                 </Box>
             </Box>
             <Box sx={{ mt: "45px", px: { md: "15px" } }}>
@@ -113,12 +123,12 @@ export default function ({ thisItem, imgUrlBase, addresses, balance }: {
                             value={currentPayment}
                             onChange={e => setCurrentPayment(e.target.value)}
                         >
-                            <OutlinedFormControlLabel value="balance" control={<Radio />} disabled={thisItem.price > balance} label={
+                            <OutlinedFormControlLabel value="balance" control={<Radio />} disabled={orderTotal > balance} label={
                                 <Box>
                                     <Typography sx={{ fontSize: "1.1em" }}>残高</Typography>
                                     <Box sx={{ display: "flex", columnGap: "15px", flexWrap: "wrap" }}>
                                         <Typography sx={{ fontSize: "0.9em" }}>使える残高：&#32;￥{balance}</Typography>
-                                        {thisItem.price > balance && <Typography sx={{ fontSize: "0.9em", color: "error.main" }}>残高が足りません</Typography>}
+                                        {orderTotal > balance && <Typography sx={{ fontSize: "0.9em", color: "error.main" }}>残高が足りません</Typography>}
                                     </Box>
                                     <Typography sx={{ fontSize: "0.9em", color: "linkBlue.main", textDecoration: "underline" }}>
                                         <NLink href={`/mypage/wallet/topup?callback=${encodeURIComponent(`/item/${thisItem.id}/buy`)}`}>

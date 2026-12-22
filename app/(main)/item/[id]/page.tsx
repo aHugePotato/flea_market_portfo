@@ -101,25 +101,30 @@ export default async function ({
                     overflow: "auto", pl: { xs: 0, md: "50px" }, pt: { xs: "50px", md: 0 }
                 }}>
                     <Typography variant="h5" component="h1" >{thisItem.name}</Typography>
-                    <Box sx={{ mt: "10px", pr: "15px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <Box sx={{ mt: "10px", pr: "15px", pb: "1em", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <Typography sx={{ color: grey[800] }}>
                             {dateToDateString(thisItem.createdAt!)}
                         </Typography>
                         <Box sx={{ textAlign: "center", gap: 0 }}>
                             <form action={itemLikeAction}>
-                                <IconButton type="submit" size="small" sx={{ color: "gold" }} >
+                                <IconButton type="submit" size="small" sx={{ p: 0, color: "gold" }} >
                                     {userLikeId ? <StarRoundedIcon fontSize="large" /> : <StarBorderRoundedIcon fontSize="large" />}
                                 </IconButton>
                                 <input type="hidden" name="item_id" value={thisItem.id ?? ""} />
                                 <input type="hidden" name="item_like_id" value={userLikeId ?? ""} />
                             </form>
-                            <Box sx={{ fontSize: "0.8em", color: grey[600], lineHeight: "1em" }}>
+                            <Box sx={{ fontSize: "0.8em", color: grey[600], lineHeight: "1em", mb: "-1em" }}>
                                 {thisItem._count.item_like}
                             </Box>
                         </Box>
                     </Box>
-                    <Typography variant="h4" component="p" sx={{ mt: "40px", color: "priceRed.main" }} >￥{thisItem.price}
-                        <span style={{ color: "gray", fontSize: "0.5em" }}>&nbsp;税込</span>
+                    <Typography variant="h4" sx={{ mt: "40px", color: "priceRed.main" }}>
+                        ￥{thisItem.price}
+                        <span style={{ color: "gray", fontSize: "0.45em" }}>&nbsp;税込</span>
+                    </Typography>
+                    <Typography sx={{ display: "flex", mt: "2px", pl: "0.35em" }}>
+                        送料&nbsp;:&nbsp;
+                        <Typography component="span">{thisItem.shipping_fee ? `￥${thisItem.shipping_fee}` : "無料"}</Typography>
                     </Typography>
                     <Button disabled={thisUser?.id === thisItem.user_id || thisItem.status !== item_status.listed}
                         variant="contained" disableElevation sx={{ mt: "20px", width: "100%" }}
@@ -129,7 +134,7 @@ export default async function ({
                     <NLink href={`/user/${thisItem.user!.id}`}
                         aria-label={`${thisItem.user!.name}のプロフィール`}>
                         <Box sx={{
-                            height: "80px", mt: "50px", borderRadius: "8px", border: "1px solid",
+                            height: "80px", mt: "40px", borderRadius: "8px", border: "1px solid",
                             borderColor: "borderGray.main", p: "8px",
                             backgroundColor: "white", "&:hover": { filter: areaHoverGray },
                             display: "flex", justifyContent: "space-between", alignItems: "center",
@@ -153,9 +158,9 @@ export default async function ({
                             <ChevronRightIcon />
                         </Box>
                     </NLink>
-                    <Divider sx={{ mt: "40px" }} />
+                    <Divider sx={{ mt: "30px" }} />
                     <Typography variant="h6" component="h3" sx={{ mt: "10px" }}>商品の情報</Typography>
-                    <Box sx={{ mt: "20px", px: "10px", display: "grid", gridTemplateColumns: "auto auto", columnGap: "35px" }}>
+                    <Box sx={{ mt: "20px", px: "5px", display: "grid", gridTemplateColumns: "auto auto", columnGap: "35px" }}>
                         <Typography>商品の状態</Typography><Typography sx={{ color: grey[600] }}>
                             {thisItem.item_condition.name}
                         </Typography>

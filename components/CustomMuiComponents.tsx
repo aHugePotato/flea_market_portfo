@@ -70,7 +70,7 @@ export function GreySelect<Value = unknown>(props: SelectProps<Value>) {
 
 /** variant ="outlined"が必要 */
 export const OutlinedGrayButton = styled(Button)<ButtonProps>(({ theme }) => ({
-    color: "black",
+    color: theme.palette.text.primary,
     border: "1px solid", borderRadius: "4px", borderColor: "gray",
     "&:hover": { backgroundColor: alpha("#000000", 0.04) }
 }))
@@ -84,29 +84,30 @@ export const ConfirmCancelButton = styled(Button)<ButtonProps>({
     height: "2.5em",
     display: "flex",
     color: "black",
-    border: "1px solid",
     borderRadius: "4px",
-    borderColor: "gray",
-    "&:hover": { backgroundColor: alpha("#000000", 0.04) },
+    backgroundColor: grey[100],
+    "&:hover": { backgroundColor: "#00000020" }
 })
 
 export function PrimaryCardButton(props: ButtonProps) {
     return <Button variant="contained" {...props} disableElevation
-        sx={{ borderRadius: "1000px", height: "2.25em", ...(props.sx) }}></Button>
+        sx={{ borderRadius: "8px", height: "2.25em", ...(props.sx) }}></Button>
 }
 
-export const OutlinedGrayCardButton = styled(Button)<ButtonProps>(({ theme }) => ({
-    color: "black",
-    border: "1px solid", borderRadius: "1000px", borderColor: "gray",
+export const GrayCardButton = styled(Button)<ButtonProps>(({ theme }) => ({
+    color: theme.palette.text.primary,
+    borderRadius:"8px",
     height: "2.25em",
-    "&:hover": { backgroundColor: alpha("#000000", 0.04) }
+    backgroundColor: grey[100],
+    "&:hover": { backgroundColor: "#00000020" }
 }))
 
-export const OutlinedDangerRedCardButton = styled(Button)<ButtonProps>(({ theme }) => ({
-    color: theme.palette.dangerRed.main,
-    border: "1px solid", borderRadius: "1000px", borderColor: theme.palette.dangerRed.main,
+export const DangerRedCardButton = styled(Button)<ButtonProps>(({ theme }) => ({
+    color: red[700],
+    borderRadius: "8px",
     height: "2.25em",
-    "&:hover": { backgroundColor: alpha(theme.palette.dangerRed.main, 0.08) }
+    backgroundColor: "#FF000010",
+    "&:hover": { backgroundColor: "#FF000020" }
 }))
 
 export function ContainedGreyButton(props: ButtonProps & { htmlFor?: string }) {

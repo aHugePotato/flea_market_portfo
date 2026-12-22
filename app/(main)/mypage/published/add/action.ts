@@ -16,6 +16,7 @@ const itemSchema = z.object({
     category: z.coerce.number().int(),
     condition: z.coerce.number().int(),
     price: z.coerce.number().int().min(0).max(99999999),
+    shipping_fee: z.coerce.number().int().min(0).max(99999999),
     images: z.array(z.string().min(1).max(64)).max(10).optional(),
 })
 
@@ -37,7 +38,7 @@ export default async function createItemAction(
     if (!parsed.success)
         return { error: "入力内容を確認してください。" }
 
-    const { name, description, category, condition, price, images } = parsed.data
+    const { name, description, category, condition, price, shipping_fee, images } = parsed.data
     const [itemCondition, itemCategory] = await Promise.all([
         prisma.item_condition.findUnique({ where: { id: condition }, select: { id: true } }),
         prisma.category.findUnique({ where: { id: category }, select: { id: true } }),
@@ -54,6 +55,7 @@ export default async function createItemAction(
             conditon_id: condition,
             category_id: category,
             price,
+            shipping_fee,
             user_id: userId,
             ...(images ? {
                 item_img: {

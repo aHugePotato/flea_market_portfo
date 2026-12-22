@@ -40,7 +40,6 @@ export default function ConfirmScreen({
                     </ConfirmButton>
                 </Box>
                 <ConfirmCancelButton
-                    variant="outlined"
                     disableElevation
                     sx={{ minWidth: "150px", mt: "10px", mx: "auto" }}
                     onClick={() => {

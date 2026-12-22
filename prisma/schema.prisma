@@ -17,6 +17,7 @@ model item {
   createdAt      DateTime       @default(now()) @db.Timestamp(6)
   price          Int            @default(0)
   status         item_status    @default(listed)
+  shipping_fee   Int            @default(0)
   category       category?      @relation(fields: [category_id], references: [id], onDelete: Restrict, map: "fk_item_category")
   item_condition item_condition @relation(fields: [conditon_id], references: [id], map: "fk_item_item_condition")
   user           user           @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_item_user")
@@ -119,7 +120,7 @@ model order {
   id                         String                @id @db.Uuid
   item_id                    String?               @db.Uuid
   item_name                  String                @db.VarChar(256)
-  total                      Int
+  item_total                 Int
   user_id                    String?               @db.Uuid
   balance_pay_amount         Int
   extern_pay_amount          Int
@@ -136,6 +137,8 @@ model order {
   createdAt                  DateTime              @default(now()) @db.Timestamp(6)
   rating                     Int?
   seller_id                  String?               @db.Uuid
+  shipping_fee               Int
+  payout                     Int
   item                       item?                 @relation(fields: [item_id], references: [id], map: "fk_order_item")
   user_order_seller_idTouser user?                 @relation("order_seller_idTouser", fields: [seller_id], references: [id], map: "fk_order_seller_user")
   user                       user?                 @relation(fields: [user_id], references: [id], map: "fk_order_user")

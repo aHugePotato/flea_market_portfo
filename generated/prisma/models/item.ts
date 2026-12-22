@@ -30,12 +30,14 @@ export type ItemAvgAggregateOutputType = {
   conditon_id: number | null
   category_id: number | null
   price: number | null
+  shipping_fee: number | null
 }
 
 export type ItemSumAggregateOutputType = {
   conditon_id: number | null
   category_id: number | null
   price: number | null
+  shipping_fee: number | null
 }
 
 export type ItemMinAggregateOutputType = {
@@ -48,6 +50,7 @@ export type ItemMinAggregateOutputType = {
   createdAt: Date | null
   price: number | null
   status: $Enums.item_status | null
+  shipping_fee: number | null
 }
 
 export type ItemMaxAggregateOutputType = {
@@ -60,6 +63,7 @@ export type ItemMaxAggregateOutputType = {
   createdAt: Date | null
   price: number | null
   status: $Enums.item_status | null
+  shipping_fee: number | null
 }
 
 export type ItemCountAggregateOutputType = {
@@ -72,6 +76,7 @@ export type ItemCountAggregateOutputType = {
   createdAt: number
   price: number
   status: number
+  shipping_fee: number
   _all: number
 }
 
@@ -80,12 +85,14 @@ export type ItemAvgAggregateInputType = {
   conditon_id?: true
   category_id?: true
   price?: true
+  shipping_fee?: true
 }
 
 export type ItemSumAggregateInputType = {
   conditon_id?: true
   category_id?: true
   price?: true
+  shipping_fee?: true
 }
 
 export type ItemMinAggregateInputType = {
@@ -98,6 +105,7 @@ export type ItemMinAggregateInputType = {
   createdAt?: true
   price?: true
   status?: true
+  shipping_fee?: true
 }
 
 export type ItemMaxAggregateInputType = {
@@ -110,6 +118,7 @@ export type ItemMaxAggregateInputType = {
   createdAt?: true
   price?: true
   status?: true
+  shipping_fee?: true
 }
 
 export type ItemCountAggregateInputType = {
@@ -122,6 +131,7 @@ export type ItemCountAggregateInputType = {
   createdAt?: true
   price?: true
   status?: true
+  shipping_fee?: true
   _all?: true
 }
 
@@ -221,6 +231,7 @@ export type ItemGroupByOutputType = {
   createdAt: Date
   price: number
   status: $Enums.item_status
+  shipping_fee: number
   _count: ItemCountAggregateOutputType | null
   _avg: ItemAvgAggregateOutputType | null
   _sum: ItemSumAggregateOutputType | null
@@ -256,6 +267,7 @@ export type itemWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"item"> | Date | string
   price?: Prisma.IntFilter<"item"> | number
   status?: Prisma.Enumitem_statusFilter<"item"> | $Enums.item_status
+  shipping_fee?: Prisma.IntFilter<"item"> | number
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.categoryWhereInput> | null
   item_condition?: Prisma.XOR<Prisma.Item_conditionScalarRelationFilter, Prisma.item_conditionWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
@@ -274,6 +286,7 @@ export type itemOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  shipping_fee?: Prisma.SortOrder
   category?: Prisma.categoryOrderByWithRelationInput
   item_condition?: Prisma.item_conditionOrderByWithRelationInput
   user?: Prisma.userOrderByWithRelationInput
@@ -295,6 +308,7 @@ export type itemWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"item"> | Date | string
   price?: Prisma.IntFilter<"item"> | number
   status?: Prisma.Enumitem_statusFilter<"item"> | $Enums.item_status
+  shipping_fee?: Prisma.IntFilter<"item"> | number
   category?: Prisma.XOR<Prisma.CategoryNullableScalarRelationFilter, Prisma.categoryWhereInput> | null
   item_condition?: Prisma.XOR<Prisma.Item_conditionScalarRelationFilter, Prisma.item_conditionWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.userWhereInput>
@@ -313,6 +327,7 @@ export type itemOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  shipping_fee?: Prisma.SortOrder
   _count?: Prisma.itemCountOrderByAggregateInput
   _avg?: Prisma.itemAvgOrderByAggregateInput
   _max?: Prisma.itemMaxOrderByAggregateInput
@@ -333,6 +348,7 @@ export type itemScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"item"> | Date | string
   price?: Prisma.IntWithAggregatesFilter<"item"> | number
   status?: Prisma.Enumitem_statusWithAggregatesFilter<"item"> | $Enums.item_status
+  shipping_fee?: Prisma.IntWithAggregatesFilter<"item"> | number
 }
 
 export type itemCreateInput = {
@@ -342,6 +358,7 @@ export type itemCreateInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   category?: Prisma.categoryCreateNestedOneWithoutItemInput
   item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   user: Prisma.userCreateNestedOneWithoutItemInput
@@ -360,6 +377,7 @@ export type itemUncheckedCreateInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
   order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
@@ -372,6 +390,7 @@ export type itemUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.categoryUpdateOneWithoutItemNestedInput
   item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   user?: Prisma.userUpdateOneRequiredWithoutItemNestedInput
@@ -390,6 +409,7 @@ export type itemUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
   order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
@@ -405,6 +425,7 @@ export type itemCreateManyInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
 }
 
 export type itemUpdateManyMutationInput = {
@@ -414,6 +435,7 @@ export type itemUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type itemUncheckedUpdateManyInput = {
@@ -426,6 +448,7 @@ export type itemUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type itemCountOrderByAggregateInput = {
@@ -438,12 +461,14 @@ export type itemCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  shipping_fee?: Prisma.SortOrder
 }
 
 export type itemAvgOrderByAggregateInput = {
   conditon_id?: Prisma.SortOrder
   category_id?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  shipping_fee?: Prisma.SortOrder
 }
 
 export type itemMaxOrderByAggregateInput = {
@@ -456,6 +481,7 @@ export type itemMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  shipping_fee?: Prisma.SortOrder
 }
 
 export type itemMinOrderByAggregateInput = {
@@ -468,12 +494,14 @@ export type itemMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   price?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  shipping_fee?: Prisma.SortOrder
 }
 
 export type itemSumOrderByAggregateInput = {
   conditon_id?: Prisma.SortOrder
   category_id?: Prisma.SortOrder
   price?: Prisma.SortOrder
+  shipping_fee?: Prisma.SortOrder
 }
 
 export type ItemListRelationFilter = {
@@ -705,6 +733,7 @@ export type itemCreateWithoutCategoryInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   user: Prisma.userCreateNestedOneWithoutItemInput
   item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
@@ -721,6 +750,7 @@ export type itemUncheckedCreateWithoutCategoryInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
   order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
@@ -765,6 +795,7 @@ export type itemScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"item"> | Date | string
   price?: Prisma.IntFilter<"item"> | number
   status?: Prisma.Enumitem_statusFilter<"item"> | $Enums.item_status
+  shipping_fee?: Prisma.IntFilter<"item"> | number
 }
 
 export type itemCreateWithoutUserInput = {
@@ -774,6 +805,7 @@ export type itemCreateWithoutUserInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   category?: Prisma.categoryCreateNestedOneWithoutItemInput
   item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
@@ -790,6 +822,7 @@ export type itemUncheckedCreateWithoutUserInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
   order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
@@ -828,6 +861,7 @@ export type itemCreateWithoutItem_imgInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   category?: Prisma.categoryCreateNestedOneWithoutItemInput
   item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   user: Prisma.userCreateNestedOneWithoutItemInput
@@ -845,6 +879,7 @@ export type itemUncheckedCreateWithoutItem_imgInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
   order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
 }
@@ -872,6 +907,7 @@ export type itemUpdateWithoutItem_imgInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.categoryUpdateOneWithoutItemNestedInput
   item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   user?: Prisma.userUpdateOneRequiredWithoutItemNestedInput
@@ -889,6 +925,7 @@ export type itemUncheckedUpdateWithoutItem_imgInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
   order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
 }
@@ -900,6 +937,7 @@ export type itemCreateWithoutItem_likeInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   category?: Prisma.categoryCreateNestedOneWithoutItemInput
   item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   user: Prisma.userCreateNestedOneWithoutItemInput
@@ -917,6 +955,7 @@ export type itemUncheckedCreateWithoutItem_likeInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
   order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
 }
@@ -944,6 +983,7 @@ export type itemUpdateWithoutItem_likeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.categoryUpdateOneWithoutItemNestedInput
   item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   user?: Prisma.userUpdateOneRequiredWithoutItemNestedInput
@@ -961,6 +1001,7 @@ export type itemUncheckedUpdateWithoutItem_likeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
   order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
 }
@@ -972,6 +1013,7 @@ export type itemCreateWithoutItem_conditionInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   category?: Prisma.categoryCreateNestedOneWithoutItemInput
   user: Prisma.userCreateNestedOneWithoutItemInput
   item_img?: Prisma.item_imgCreateNestedManyWithoutItemInput
@@ -988,6 +1030,7 @@ export type itemUncheckedCreateWithoutItem_conditionInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
   order?: Prisma.orderUncheckedCreateNestedManyWithoutItemInput
@@ -1026,6 +1069,7 @@ export type itemCreateWithoutOrderInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   category?: Prisma.categoryCreateNestedOneWithoutItemInput
   item_condition?: Prisma.item_conditionCreateNestedOneWithoutItemInput
   user: Prisma.userCreateNestedOneWithoutItemInput
@@ -1043,6 +1087,7 @@ export type itemUncheckedCreateWithoutOrderInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
   item_img?: Prisma.item_imgUncheckedCreateNestedManyWithoutItemInput
   item_like?: Prisma.item_likeUncheckedCreateNestedManyWithoutItemInput
 }
@@ -1070,6 +1115,7 @@ export type itemUpdateWithoutOrderInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.categoryUpdateOneWithoutItemNestedInput
   item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   user?: Prisma.userUpdateOneRequiredWithoutItemNestedInput
@@ -1087,6 +1133,7 @@ export type itemUncheckedUpdateWithoutOrderInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
 }
@@ -1100,6 +1147,7 @@ export type itemCreateManyCategoryInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
 }
 
 export type itemUpdateWithoutCategoryInput = {
@@ -1109,6 +1157,7 @@ export type itemUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   user?: Prisma.userUpdateOneRequiredWithoutItemNestedInput
   item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
@@ -1125,6 +1174,7 @@ export type itemUncheckedUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
   order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
@@ -1139,6 +1189,7 @@ export type itemUncheckedUpdateManyWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type itemCreateManyUserInput = {
@@ -1150,6 +1201,7 @@ export type itemCreateManyUserInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
 }
 
 export type itemUpdateWithoutUserInput = {
@@ -1159,6 +1211,7 @@ export type itemUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.categoryUpdateOneWithoutItemNestedInput
   item_condition?: Prisma.item_conditionUpdateOneRequiredWithoutItemNestedInput
   item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
@@ -1175,6 +1228,7 @@ export type itemUncheckedUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
   order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
@@ -1189,6 +1243,7 @@ export type itemUncheckedUpdateManyWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type itemCreateManyItem_conditionInput = {
@@ -1200,6 +1255,7 @@ export type itemCreateManyItem_conditionInput = {
   createdAt?: Date | string
   price?: number
   status?: $Enums.item_status
+  shipping_fee?: number
 }
 
 export type itemUpdateWithoutItem_conditionInput = {
@@ -1209,6 +1265,7 @@ export type itemUpdateWithoutItem_conditionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   category?: Prisma.categoryUpdateOneWithoutItemNestedInput
   user?: Prisma.userUpdateOneRequiredWithoutItemNestedInput
   item_img?: Prisma.item_imgUpdateManyWithoutItemNestedInput
@@ -1225,6 +1282,7 @@ export type itemUncheckedUpdateWithoutItem_conditionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
   item_img?: Prisma.item_imgUncheckedUpdateManyWithoutItemNestedInput
   item_like?: Prisma.item_likeUncheckedUpdateManyWithoutItemNestedInput
   order?: Prisma.orderUncheckedUpdateManyWithoutItemNestedInput
@@ -1239,6 +1297,7 @@ export type itemUncheckedUpdateManyWithoutItem_conditionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   price?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.Enumitem_statusFieldUpdateOperationsInput | $Enums.item_status
+  shipping_fee?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -1300,6 +1359,7 @@ export type itemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   price?: boolean
   status?: boolean
+  shipping_fee?: boolean
   category?: boolean | Prisma.item$categoryArgs<ExtArgs>
   item_condition?: boolean | Prisma.item_conditionDefaultArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
@@ -1319,6 +1379,7 @@ export type itemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   createdAt?: boolean
   price?: boolean
   status?: boolean
+  shipping_fee?: boolean
   category?: boolean | Prisma.item$categoryArgs<ExtArgs>
   item_condition?: boolean | Prisma.item_conditionDefaultArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
@@ -1334,6 +1395,7 @@ export type itemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   createdAt?: boolean
   price?: boolean
   status?: boolean
+  shipping_fee?: boolean
   category?: boolean | Prisma.item$categoryArgs<ExtArgs>
   item_condition?: boolean | Prisma.item_conditionDefaultArgs<ExtArgs>
   user?: boolean | Prisma.userDefaultArgs<ExtArgs>
@@ -1349,9 +1411,10 @@ export type itemSelectScalar = {
   createdAt?: boolean
   price?: boolean
   status?: boolean
+  shipping_fee?: boolean
 }
 
-export type itemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "conditon_id" | "category_id" | "user_id" | "createdAt" | "price" | "status", ExtArgs["result"]["item"]>
+export type itemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "conditon_id" | "category_id" | "user_id" | "createdAt" | "price" | "status" | "shipping_fee", ExtArgs["result"]["item"]>
 export type itemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.item$categoryArgs<ExtArgs>
   item_condition?: boolean | Prisma.item_conditionDefaultArgs<ExtArgs>
@@ -1392,6 +1455,7 @@ export type $itemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdAt: Date
     price: number
     status: $Enums.item_status
+    shipping_fee: number
   }, ExtArgs["result"]["item"]>
   composites: {}
 }
@@ -1830,6 +1894,7 @@ export interface itemFieldRefs {
   readonly createdAt: Prisma.FieldRef<"item", 'DateTime'>
   readonly price: Prisma.FieldRef<"item", 'Int'>
   readonly status: Prisma.FieldRef<"item", 'item_status'>
+  readonly shipping_fee: Prisma.FieldRef<"item", 'Int'>
 }
     
 

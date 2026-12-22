@@ -5,7 +5,7 @@ import Image from "next/image";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
-import { ErrorMsgPaper, FormTextField, ContainedGreyButton, OutlinedGrayButton } from "@/components/CustomMuiComponents";
+import { ErrorMsgPaper, FormTextField, ContainedGreyButton, OutlinedGrayButton, NothingButtonBase } from "@/components/CustomMuiComponents";
 import updateAccountAction from "./action";
 
 const profilePictureExtensions: Record<string, string> = {
@@ -76,7 +76,7 @@ export default function AccountEditForm({
             setCurrentProfilePictureObjectId(profilePictureObjectId ?? "");
             setUploadError("");
         }} sx={{
-            mt: "50px", px: { xs: "10px", md: "50px" },
+            mt: "50px", px: { xs: "10px", md: "20px" },
             "&>*:not(:first-child)": { mt: "30px" },
         }}>
             {(actionState?.error || uploadError) && (
@@ -155,25 +155,21 @@ export default function AccountEditForm({
                     sx={{ mt: "10px" }}
                 />
             </Box>
-
-            <OutlinedGrayButton
-                type="reset"
-                variant="outlined"
-                fullWidth
-                disabled={pending || uploading}
-                sx={{ "&:not(.specificityup)": { mt: "50px" } }}
-            >
-                入力内容をリセットする
-            </OutlinedGrayButton>
             <Button
                 type="submit"
                 variant="contained"
                 disableElevation
                 disabled={pending || uploading}
-                sx={{ "&:not(.specificityup)": { mt: "10px" }, display: "flex", width: "100%", mb: "80px" }}
+                sx={{ "&:not(.specificityup)": { mt: "50px" }, display: "flex", width: "100%", }}
             >
                 {pending ? "保存中..." : "保存する"}
             </Button>
+            <NothingButtonBase
+                type="reset" disabled={pending || uploading} disableRipple
+                sx={{ "&:not(.specificityup)": { mt: "20px", mb: "80px" }, mx: "auto", width: "fit-content", color: "linkBlue.main" }}
+            >
+                入力内容をリセットする
+            </NothingButtonBase>
         </Box>
     );
 }

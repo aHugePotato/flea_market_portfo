@@ -9,7 +9,7 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Pagination from "@/components/Pagination";
 import Image from "next/image";
 import Button from "@mui/material/Button";
-import { OutlinedDangerRedCardButton, OutlinedGrayCardButton, PrimaryCardButton, StatusChip } from "@/components/CustomMuiComponents";
+import { DangerRedCardButton, GrayCardButton, PrimaryCardButton, StatusChip } from "@/components/CustomMuiComponents";
 import Form from "next/form"
 import Chip from "@mui/material/Chip";
 import itemStatusConfig from "@/lib/type-config/itemStatusConfig";
@@ -105,10 +105,16 @@ export default async function PublishedPage({
                                                                 color: itemStatusConfig[a.status].textColor, mt: "4px",
                                                             }} />
                                                         <Box sx={{ mt: "6px", display: "flex", columnGap: "18px", flexWrap: "wrap" }}>
-                                                            <Typography sx={{ color: "grey", }}>値段:&#32;
-                                                                <Typography component="span" sx={{ color: "priceRed.main" }}>￥{a.price}</Typography>
+                                                            <Typography sx={{ color: "grey", }}>値段:&nbsp;
+                                                                <Typography component="span" sx={{ color: "priceRed.main", fontWeight: "600" }}>￥{a.price}</Typography>
                                                             </Typography>
-                                                            <Typography sx={{ color: "grey", }}>出品日:&#32;
+                                                            <Typography sx={{ color: "grey", }}>
+                                                                送料:&nbsp;
+                                                                <Typography component="span" sx={{ color: "black" }}>
+                                                                    {a.shipping_fee ? `￥${a.shipping_fee}` : "無料"}
+                                                                </Typography>
+                                                            </Typography>
+                                                            <Typography sx={{ color: "grey", }}>出品日:&nbsp;
                                                                 <Typography component="span" sx={{ color: "black" }}>{dateToDateString(a.createdAt!)}</Typography>
                                                             </Typography>
                                                         </Box>
@@ -120,19 +126,20 @@ export default async function PublishedPage({
                                                     mt: { xs: "8px", md: 0 }, py: { md: "4px" },
                                                     "&>*:not(:first-child)": { mt: { md: "5px" }, },
                                                     "& .MuiButtonBase-root": {
-                                                        minWidth: "75px", width: { md: "100%" }, height: { md: "2em" },
+                                                        display:"flex",minWidth: "75px", width: { md: "100%" }, height: { md: "2em" },
                                                         fontWeight: "normal"
                                                     }
                                                 }}>
                                                     {(a.status === item_status.listed || a.status === item_status.unlisted) &&
-                                                        <Form action={`/mypage/published/${a.id}/list/${a.status === item_status.unlisted ? "list" : "unlist"}`}>
-                                                            <PrimaryCardButton type="submit">{a.status === item_status.listed ? "出品停止" : "出品開始"}</PrimaryCardButton>
-                                                        </Form>}
-                                                    <OutlinedGrayCardButton LinkComponent={NLink} href={`/item/${a.id}`}>
+                                                        <PrimaryCardButton LinkComponent={NLink} href={`/mypage/published/${a.id}/list/${a.status === item_status.unlisted ? "list" : "unlist"}`}>
+                                                            {a.status === item_status.listed ? "出品停止" : "出品開始"}
+                                                        </PrimaryCardButton>
+                                                    }
+                                                    <GrayCardButton LinkComponent={NLink} href={`/item/${a.id}`}>
                                                         商品ページ
-                                                    </OutlinedGrayCardButton>
+                                                    </GrayCardButton>
                                                     {!a.order.length && <Form action={`/mypage/published/${a.id}/delete`}>
-                                                        <OutlinedGrayCardButton type="submit">削除</OutlinedGrayCardButton>
+                                                        <GrayCardButton type="submit">削除</GrayCardButton>
                                                     </Form>}
                                                 </Box>
                                             </Box>

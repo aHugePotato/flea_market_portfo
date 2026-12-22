@@ -7,7 +7,7 @@ import { grey } from "@mui/material/colors";
 import pathToNameObj from "./pathToNameObj"
 
 const NavPBox = styled(Box)<BoxProps>(({ theme }) => ({
-    height: "50px", borderRight: "2px solid", borderColor: "#E8E8E8", backgroundColor: "white",
+    height: "46px", backgroundColor: "white", borderRadius: "8px", marginTop: "4px",
     "&:hover": { filter: areaHoverGray },
     "&>a": {
         width: "100%", height: "100%",
@@ -21,10 +21,6 @@ export default function ({ currentPage, sx }: { currentPage: string, sx?: object
 
     return (
         <Box sx={{
-            display: "grid", gridTemplateRows: "20px auto 1fr",
-            "::before,::after": {
-                content: "''", display: "block", borderRight: "2px solid", borderColor: "#E8E8E8",
-            },
             ...sx
         }}>
             <Box component="ul" sx={{
@@ -33,7 +29,7 @@ export default function ({ currentPage, sx }: { currentPage: string, sx?: object
                 {Object.entries(pathToNameObj).map(
                     ([k, v]) =>
                         <NavPBox component="li" key={k} sx={currentPage == k ?
-                            { borderRightColor: "primary.main", backgroundColor: grey[100] } : null}>
+                            { backgroundColor: grey[100] } : null}>
                             <NLink href={`/mypage/${k}`}>{v}</NLink>
                         </NavPBox>
                 )}

@@ -17,7 +17,7 @@ export default async function AccountEditPage() {
             display: "flex", justifyContent: "center", minWidth: 0,
             pt: "10px", pb: "25px", px: "5px"
         }}>
-            <Box sx={{ width: "100%", maxWidth: "550px" }}>
+            <Box sx={{ width: "100%", maxWidth: "500px" }}>
                 <Box sx={{ display: "flex", justifyContent: "center", position: "relative" }}>
                     <Box sx={{ position: "absolute", top: 0, left: 0, display: "flex", height: "100%", alignItems: "center" }}>
                         <BackLink href="/mypage/account" hideLabel style={{ fontSize: "1.25em" }} />

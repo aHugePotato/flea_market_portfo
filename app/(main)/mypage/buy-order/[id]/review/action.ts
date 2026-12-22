@@ -28,7 +28,7 @@ export default async function reviewAction(_: unknown, formData: FormData) {
             where: { id: parsed.data.order_id, user_id: userId },
             select: {
                 id: true,
-                total: true,
+                payout: true,
                 status: true,
                 delivery_status: true,
                 rating: true,
@@ -50,7 +50,7 @@ export default async function reviewAction(_: unknown, formData: FormData) {
         await tx.user.update({
             where: { id: sellerId },
             data: {
-                balance: { increment: order.total },
+                balance: { increment: order.payout },
                 review_sum: { increment: parsed.data.rating },
                 review_count: { increment: 1 },
             },
@@ -58,7 +58,7 @@ export default async function reviewAction(_: unknown, formData: FormData) {
         await tx.balance_transac.create({
             data: {
                 id: crypto.randomUUID(),
-                amount: order.total,
+                amount: order.payout,
                 order_id: order.id,
                 type: balance_transac_type.sell,
                 user_id: sellerId,

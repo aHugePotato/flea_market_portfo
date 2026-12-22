@@ -116,9 +116,11 @@ export default async function SellOrderPage({
                                                     </Box>
                                                     <Box sx={{ minWidth: 0 }}>
                                                         <LineClampTypography>{order.item_name}</LineClampTypography>
-                                                        <Typography sx={{ color: "priceRed.main", mt: "6px" }}>￥{order.total}</Typography>
-                                                        <Typography sx={{ color: "grey" }}>
-                                                            購入日: <Typography component="span" sx={{ color: "black" }}>{dateToDateString(order.createdAt)}</Typography>
+                                                        <Typography sx={{ color: "priceRed.main", fontWeight: "600", mt: "4px", ml: "-0.15em" }}>
+                                                            ￥{order.item_total}
+                                                        </Typography>
+                                                        <Typography>
+                                                            {dateToDateString(order.createdAt)}
                                                         </Typography>
                                                     </Box>
                                                 </Box>

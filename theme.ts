@@ -33,9 +33,9 @@ const theme = createTheme({
             contrastText: "#000000"
         },
         borderGray: {
-            main: "#D8D8D8",
+            main: "#DFDFDF",
             light: "#E8E8E8",
-            dark: "#D0D0D0"
+            dark: "#D8D8D8"
         },
         priceRed: {
             main: red[600]

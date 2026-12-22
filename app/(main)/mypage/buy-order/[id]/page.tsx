@@ -7,7 +7,7 @@ import z from "zod";
 
 import { auth } from "@/auth";
 import BackLink from "@/components/BackLink";
-import { LineClampTypography, OutlinedGrayCardButton, PrimaryCardButton, StatusChip } from "@/components/CustomMuiComponents";
+import { LineClampTypography, GrayCardButton, PrimaryCardButton, StatusChip } from "@/components/CustomMuiComponents";
 import NLink from "@/components/NLink";
 import prisma from "@/lib/prisma";
 import orderDeliveryStatusConfig from "@/lib/type-config/orderDeliveryStatusConfig";
@@ -57,6 +57,7 @@ export default async function BuyOrderDetailPage({
         : "/img/no_image.jpg";
     const orderStatus = orderStatusConfig[order.status];
     const deliveryStatus = orderDeliveryStatusConfig[order.delivery_status];
+    const orderTotal = order.item_total + order.shipping_fee;
     const canReview = order.status === order_status.paid &&
         orderDeliveryStatusConfig[order.delivery_status].order >= orderDeliveryStatusConfig.sent.order &&
         order.rating === null;
@@ -89,7 +90,7 @@ export default async function BuyOrderDetailPage({
                                 </Box>
                                 <Box sx={{ minWidth: 0 }}>
                                     <LineClampTypography>{order.item_name}</LineClampTypography>
-                                    <Typography sx={{ color: "priceRed.main", mt: "6px" }}>￥{order.total}</Typography>
+                                    <Typography sx={{ color: "priceRed.main", ml: "-0.15em", fontWeight: "600", mt: "6px" }}>￥{order.item_total}</Typography>
                                 </Box>
                             </Box>
 
@@ -119,14 +120,14 @@ export default async function BuyOrderDetailPage({
                                         <PrimaryCardButton LinkComponent={NLink} href={`/mypage/buy-order/${order.id}/review`}>
                                             受け取りと評価
                                         </PrimaryCardButton>}
-                                    <OutlinedGrayCardButton LinkComponent={NLink} href={`/mypage/buy-order/${order.id}/tracking`}>
+                                    <GrayCardButton LinkComponent={NLink} href={`/mypage/buy-order/${order.id}/tracking`}>
                                         配達状況を見る
-                                    </OutlinedGrayCardButton>
+                                    </GrayCardButton>
                                 </>}
                             {item &&
-                                <OutlinedGrayCardButton LinkComponent={NLink} href={`/item/${item.id}`} sx={{ whiteSpace: "nowrap" }}>
+                                <GrayCardButton LinkComponent={NLink} href={`/item/${item.id}`} sx={{ whiteSpace: "nowrap" }}>
                                     商品ページ
-                                </OutlinedGrayCardButton>}
+                                </GrayCardButton>}
                         </Box>
                     </Box>
 
@@ -167,10 +168,11 @@ export default async function BuyOrderDetailPage({
                             </Box>
                             <Box>
                                 <Typography sx={{ fontWeight: "600", mb: "5px" }}>金額明細</Typography>
-                                <Box sx={{ display: "flex", justifyContent: "space-between", gap: "15px" }}><Typography>商品代金</Typography><Typography>￥{order.total}</Typography></Box>
+                                <Box sx={{ display: "flex", justifyContent: "space-between", gap: "15px" }}><Typography>商品代金</Typography><Typography>￥{order.item_total}</Typography></Box>
+                                <Box sx={{ display: "flex", justifyContent: "space-between", gap: "15px" }}><Typography>送料</Typography><Typography>￥{order.shipping_fee}</Typography></Box>
                                 <Box sx={{ display: "flex", justifyContent: "space-between", gap: "15px", fontWeight: "600" }}>
                                     <Typography sx={{ fontWeight: "600" }}>合計</Typography>
-                                    <Typography sx={{ fontWeight: "600" }}>￥{order.total}</Typography>
+                                    <Typography sx={{ fontWeight: "600" }}>￥{orderTotal}</Typography>
                                 </Box>
                             </Box>
                         </Box>

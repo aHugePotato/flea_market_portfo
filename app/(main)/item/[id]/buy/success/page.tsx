@@ -25,7 +25,7 @@ export default function () {
                     sx={{ minWidth: "150px", mt: "40px", mx: "auto" }}>
                     注文を見る
                 </ConfirmButton>
-                <ConfirmCancelButton variant="outlined" disableElevation LinkComponent={NLink} href="/"
+                <ConfirmCancelButton disableElevation LinkComponent={NLink} href="/"
                     sx={{ minWidth: "150px", mt: "10px", mx: "auto" }}>
                     買い物を続ける
                 </ConfirmCancelButton>

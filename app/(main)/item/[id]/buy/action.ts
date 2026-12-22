@@ -39,6 +39,9 @@ export default async function buyAction(previousState: unknown, formData: FormDa
                 if (!thisAddress)
                     throw new Error("invalid_address")
 
+                const orderTotal = thisItem.price + thisItem.shipping_fee
+                const payout = Math.floor(orderTotal * 9 / 10)
+
                 await tx.item.update({
                     where: { id: item_id },
                     data: { status: item_status.sold }
@@ -50,11 +53,13 @@ export default async function buyAction(previousState: unknown, formData: FormDa
                         id: newOrderId,
                         item_id: thisItem.id,
                         item_name: thisItem.name,
-                        total: thisItem.price,
+                        item_total: thisItem.price,
+                        shipping_fee: thisItem.shipping_fee,
+                        payout,
                         user_id: thisUserId,
                         seller_id: thisItem.user_id,
-                        balance_pay_amount: payment_method === "balance" ? thisItem.price : 0,
-                        extern_pay_amount: payment_method === "credit_card" ? thisItem.price : 0,
+                        balance_pay_amount: payment_method === "balance" ? orderTotal : 0,
+                        extern_pay_amount: payment_method === "credit_card" ? orderTotal : 0,
                         address_postal: thisAddress.postal_code,
                         last_name: thisAddress.last_name,
                         first_name: thisAddress.first_name,
@@ -88,17 +93,18 @@ export default async function buyAction(previousState: unknown, formData: FormDa
                 })
                 if (!pendingOrder)
                     throw new Error()
+                const orderTotal = pendingOrder.item_total + pendingOrder.shipping_fee
 
                 if (payment_method === "balance") {
                     await tx.user.update({
-                        where: { id: thisUserId, balance: { gte: pendingOrder.total } },
-                        data: { balance: { decrement: pendingOrder.total } }
+                        where: { id: thisUserId, balance: { gte: orderTotal } },
+                        data: { balance: { decrement: orderTotal } }
                     })
 
                     await tx.balance_transac.create({
                         data: {
                             id: crypto.randomUUID(),
-                            amount: pendingOrder.total,
+                            amount: orderTotal,
                             order_id: orderId,
                             type: balance_transac_type.buy,
                             user_id: thisUserId,

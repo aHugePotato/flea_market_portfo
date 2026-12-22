@@ -1214,7 +1214,8 @@ export const ItemScalarFieldEnum = {
   user_id: 'user_id',
   createdAt: 'createdAt',
   price: 'price',
-  status: 'status'
+  status: 'status',
+  shipping_fee: 'shipping_fee'
 } as const
 
 export type ItemScalarFieldEnum = (typeof ItemScalarFieldEnum)[keyof typeof ItemScalarFieldEnum]
@@ -1315,7 +1316,7 @@ export const OrderScalarFieldEnum = {
   id: 'id',
   item_id: 'item_id',
   item_name: 'item_name',
-  total: 'total',
+  item_total: 'item_total',
   user_id: 'user_id',
   balance_pay_amount: 'balance_pay_amount',
   extern_pay_amount: 'extern_pay_amount',
@@ -1331,7 +1332,9 @@ export const OrderScalarFieldEnum = {
   tracking_number: 'tracking_number',
   createdAt: 'createdAt',
   rating: 'rating',
-  seller_id: 'seller_id'
+  seller_id: 'seller_id',
+  shipping_fee: 'shipping_fee',
+  payout: 'payout'
 } as const
 
 export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]

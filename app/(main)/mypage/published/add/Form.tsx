@@ -322,6 +322,26 @@ export default function PublishedAddForm({
                 />
             </Box>
 
+            <Box sx={{ mt: "20px" }}>
+                <Typography component="label" htmlFor="mypage/published/add-shipping-fee">送料</Typography>
+                <FormTextField
+                    name="shipping_fee"
+                    type="number"
+                    variant="standard"
+                    defaultValue={0}
+                    required
+                    placeholder="0"
+                    slotProps={{
+                        htmlInput: { min: 0, max: 1000000, step: 1 },
+                        input: {
+                            startAdornment: <InputAdornment position="start">￥</InputAdornment>,
+                        },
+                    }}
+                    id="mypage/published/add-shipping-fee"
+                    sx={{ mt: "10px" }}
+                />
+            </Box>
+
             <Button type="submit" variant="contained" disableElevation
                 disabled={pending || files.some((file) => file.uploading || file.error)}
                 sx={{

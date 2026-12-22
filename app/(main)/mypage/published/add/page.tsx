@@ -27,7 +27,7 @@ export default async function PublishedAddPage() {
         }}>
             <Box sx={{ "& > *": { display: "block" }, width: "100%", maxWidth: "550px" }}>
                 <Typography component="h1" variant="h5" sx={{ fontWeight: "500", textAlign: "center" }}>
-                    商品を出品
+                    出品
                 </Typography>
                 <Form categories={categories} itemConditions={itemConditions} />
             </Box>

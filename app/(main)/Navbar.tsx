@@ -1,7 +1,7 @@
 "use client"
 import NLink from "@/components/NLink"
 import loginAction from "./loginAction";
-import { CustomIconButton, LineClampTypography, NothingButtonBase, OutlinedGrayButton } from "@/components/CustomMuiComponents";
+import { CustomIconButton, LineClampTypography, NothingButtonBase, ContainedGreyButton } from "@/components/CustomMuiComponents";
 import HomeIcon from '@mui/icons-material/Home';
 import Box from "@mui/material/Box";
 import InputBase from "@mui/material/InputBase";
@@ -113,7 +113,7 @@ export default function Navbar({ user, objectBaseUrl }: {
       display: { xs: (mobileSearchMenuOpen ? "block" : "none"), md: "none" },
       position: "fixed", top: 0, left: 0,
       width: "100%", height: "100%",
-      backgroundColor: "rgb(0 0 0 / 0.3)"
+      backgroundColor: "rgb(0 0 0 / 0.5)"
     }}
       onClick={e => { if (e.target === e.currentTarget) setmobileSearchMenuOpen(false) }
       }
@@ -190,9 +190,9 @@ export default function Navbar({ user, objectBaseUrl }: {
           出品する
         </Button>
         <LogoutFrom>
-          <OutlinedGrayButton type="submit" variant="outlined" fullWidth sx={{ mt: "5px" }}>
+          <ContainedGreyButton type="submit" fullWidth sx={{ mt: "5px" }}>
             ログアウト
-          </OutlinedGrayButton>
+          </ContainedGreyButton>
         </LogoutFrom>
       </Box>
     </SwipeableDrawer>
@@ -202,7 +202,8 @@ export default function Navbar({ user, objectBaseUrl }: {
     <Box component="nav" sx={{
       width: "100%", height: "3.2em", top: "0px", px: "0.5em", position: "sticky", zIndex: 2,
       display: "flex", alignItems: "center", justifyContent: "space-between",
-      backgroundColor: "white", borderBottom: "1px solid", borderColor: "borderGray.dark"
+      backgroundColor: "#FFFFFFEC", backdropFilter: "blur(15px)", WebkitBackdropFilter: "blur(15px)", // Safari support
+      borderBottom: "1px solid", borderColor: "borderGray.main"
     }}>
       <CustomIconButton href="/" component={NLink} size="small" sx={{ borderRadius: "0.4em" }} aria-label="ホームボタン">
         <HomeIcon sx={{ color: "primary.dark", }} />
@@ -361,8 +362,8 @@ function RecomList({ sx, keyword, recommendations, activeRecom, onClick }: {
             <NothingButtonBase disableRipple onMouseDown={() => onClick(index)}
               sx={{ width: "100%" }}>
               <SearchIcon sx={{ fontSize: "1.25em", color: "grey" }} />
-              <Box sx={{ display: "flex", alignItems:"center"}}>
-                <Typography component="span" sx={{fontWeight:"600",fontSize:"0.9em"}}>カテゴリー&nbsp;&nbsp;:&nbsp;&nbsp;</Typography>
+              <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Typography component="span" sx={{ fontWeight: "600", fontSize: "0.9em" }}>カテゴリー&nbsp;&nbsp;:&nbsp;&nbsp;</Typography>
                 <Typography component="span">{val.category.name}</Typography>
               </Box>
             </NothingButtonBase>

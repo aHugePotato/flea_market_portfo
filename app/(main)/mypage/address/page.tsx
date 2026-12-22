@@ -9,7 +9,7 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Pagination from "@/components/Pagination";
 import Image from "next/image";
 import Button from "@mui/material/Button";
-import { OutlinedDangerRedCardButton, OutlinedGrayCardButton } from "@/components/CustomMuiComponents";
+import { DangerRedCardButton, GrayCardButton } from "@/components/CustomMuiComponents";
 import Form from "next/form"
 import setDefaultAction from "./setDefaultAction";
 import { getValidUserOrRedirect } from "@/utils/helpers";
@@ -60,16 +60,15 @@ export default async function () {
                                             border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px"
                                         }}>
                                             <Box sx={{
-                                                borderBottom: "1px solid", borderColor: "borderGray.main",
-                                                px: "10px", py: "5px", display: "flex", justifyContent: "space-between"
+                                                p: "10px", pb: "0", display: "flex", justifyContent: "space-between", alignItems: "center"
                                             }}>
-                                                <Typography component="h2" sx={{ fontWeight: "600" }}>{a.address_name}</Typography>
-                                                {a.default && <Typography component="h2" sx={{ color: "gray", }}>デフォルト</Typography>}
+                                                <Typography component="h2" sx={{ fontWeight: "600", fontSize: "1.1em" }}>{a.address_name}</Typography>
+                                                {a.default && <Typography component="h2" sx={{ color: "gray", fontSize: "0.9em" }}>デフォルト</Typography>}
                                             </Box>
                                             <Box sx={{
                                                 display: "grid", gridTemplateAreas: { xs: "'a' 'b'", md: "'a b'" },
                                                 gridTemplateColumns: { md: "1fr auto" }, columnGap: "20px",
-                                                px: "12px", py: "8px",
+                                                px: "12px", py: "10px",
                                             }}>
                                                 <Box sx={{ pb: "10px" }}>
                                                     <Typography>{a.last_name}&nbsp;{a.first_name}&nbsp;&nbsp;{a.phone}</Typography>
@@ -78,24 +77,24 @@ export default async function () {
                                                 </Box>
                                                 <Box sx={{
                                                     minWidth: 0,
-                                                    display: { xs: "flex", md: "block" }, gap: "5px",
-                                                    justifyContent: "flex-end", flexWrap: "wrap",
+                                                    display: "flex", flexDirection: { xs: "row", md: "column" }, gap: { xs: "5px", md: 0 },
+                                                    justifyContent: { xs: "flex-end", md: "flex-start" }, flexWrap: "wrap", alignItems: "strech",
                                                     "&>*": { mt: { xs: "8px", md: "5px" }, },
                                                     "& .MuiButtonBase-root": {
-                                                        minWidth: "75px", width: { md: "100%" }, height: { md: "1.8em" },
+                                                        minWidth: "75px", height: { md: "2em" }, width: "90px",
                                                         fontWeight: "normal"
                                                     }
                                                 }}>
                                                     {!a.default &&
                                                         <Form action={setDefaultAction}>
                                                             <input type="hidden" name="address_id" value={a.id} />
-                                                            <OutlinedGrayCardButton type="submit">デフォルトにする</OutlinedGrayCardButton>
+                                                            <GrayCardButton type="submit">デフォルト</GrayCardButton>
                                                         </Form>
                                                     }
                                                     <Form action="address/delete">
                                                         <input type="hidden" name="address_id" value={a.id} />
                                                         <input type="hidden" name="address_name" value={a.address_name} />
-                                                        <OutlinedDangerRedCardButton type="submit">削除</OutlinedDangerRedCardButton>
+                                                        <DangerRedCardButton type="submit">削除</DangerRedCardButton>
                                                     </Form>
                                                 </Box>
                                             </Box>
@@ -106,7 +105,7 @@ export default async function () {
                                 </Box>}
                         </Box>
                         <Box sx={{ pt: addresses.length ? "40px" : "30px", "&>*": { mx: "auto", display: "block" } }}>
-                            <Button variant="contained" disableElevation sx={{width:"fit-content", height: "2.5em", mx: "auto", display: "flex" }}
+                            <Button variant="contained" disableElevation sx={{ width: "fit-content", height: "2.5em", mx: "auto", display: "flex" }}
                                 disabled={addresses.length >= 10} LinkComponent={NLink} href="address/add">
                                 新しい住所を登録する
                             </Button>

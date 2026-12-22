@@ -23,13 +23,13 @@ export default async function OrderTrackingPage({
 }) {
     await connection();
 
-    const sessionUser = await getValidUserOrRedirect(await auth());
+    const thisUser = await getValidUserOrRedirect(await auth());
 
     const awaitedParams = await params;
     if (!z.object({ id: z.uuid() }).validate(awaitedParams)) notFound();
 
     const order = await prisma.order.findFirst({
-        where: { id: awaitedParams.id, user_id: sessionUser!.id },
+        where: { id: awaitedParams.id, user_id: thisUser.id },
         select: {
             id: true,
             delivery_status: true,
@@ -45,40 +45,42 @@ export default async function OrderTrackingPage({
     return (
         <Box sx={{
             display: "flex", justifyContent: "center", minWidth: 0,
-            pt: "10px", pb: "25px", px: { xs: "15px", md: "50px" },
+            pt: "10px", pb: "25px", px: "5px",
         }}>
             <Box sx={{ width: "100%", maxWidth: "900px", minWidth: 0 }}>
                 <Box sx={{ display: "flex", justifyContent: "center", position: "relative", mt: "0px" }}>
                     <Box sx={{ position: "absolute", top: 0, left: 0, display: "flex", height: "100%", alignItems: "center" }}>
-                        <BackLink href={`/mypage/buy-order/${order.id}`} hideLabel style={{ fontSize: "1.25em" }} />
+                        <BackLink href={`/mypage/sell-order/${order.id}`} hideLabel style={{ fontSize: "1.25em" }} />
                     </Box>
                     <Typography component="h1" variant="h6" sx={{ fontSize: "1.1em" }}>
-                        配達状況
+                        配送状況
                     </Typography>
                 </Box>
 
-                <Box sx={{
-                    mt: "20px",
-                    border: "1px solid",
-                    borderColor: "borderGray.main",
-                    borderRadius: "8px",
-                    p: { xs: "20px 15px", md: "30px" },
-                }}>
-                    <Typography sx={{ color: currentStatus.textColor, mb: "25px" }}>{currentStatus.text}</Typography>
-                    <Stepper activeStep={activeStep} alternativeLabel>
-                        {Object.keys(orderDeliveryStatusConfig).map((status) => (
-                            <Step key={status}>
-                                <StepLabel>{orderDeliveryStatusConfig[status as keyof typeof orderDeliveryStatusConfig].text}</StepLabel>
-                            </Step>
-                        ))}
-                    </Stepper>
-                    <Box sx={{ mt: "35px", display: "grid", gap: "8px" }}>
-                        <Typography sx={{ color: "grey" }}>
-                            注文日: <Typography component="span" sx={{ color: "black" }}>{dateToDateString(order.createdAt)}</Typography>
-                        </Typography>
-                        <Typography sx={{ color: "grey" }}>
-                            追跡番号: <Typography component="span" sx={{ color: "black" }}>{order.tracking_number ?? "未登録"}</Typography>
-                        </Typography>
+                <Box sx={{ px: "10px" }}>
+                    <Box sx={{
+                        mt: "20px",
+                        border: "1px solid",
+                        borderColor: "borderGray.main",
+                        borderRadius: "8px",
+                        p: { xs: "20px 15px", md: "30px" },
+                    }}>
+                        <Typography sx={{ color: currentStatus.textColor, mb: "25px" }}>{currentStatus.text}</Typography>
+                        <Stepper activeStep={activeStep} alternativeLabel>
+                            {Object.keys(orderDeliveryStatusConfig).map((status) => (
+                                <Step key={status}>
+                                    <StepLabel>{orderDeliveryStatusConfig[status as keyof typeof orderDeliveryStatusConfig].text}</StepLabel>
+                                </Step>
+                            ))}
+                        </Stepper>
+                        <Box sx={{ mt: "35px", display: "grid", gap: "8px" }}>
+                            <Typography sx={{ color: "grey" }}>
+                                注文日: <Typography component="span" sx={{ color: "black" }}>{dateToDateString(order.createdAt)}</Typography>
+                            </Typography>
+                            <Typography sx={{ color: "grey" }}>
+                                追跡番号: <Typography component="span" sx={{ color: "black" }}>{order.tracking_number ?? "未登録"}</Typography>
+                            </Typography>
+                        </Box>
                     </Box>
                 </Box>
             </Box>
