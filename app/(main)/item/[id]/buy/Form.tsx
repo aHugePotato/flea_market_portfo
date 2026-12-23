@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     description: "購入ページ",
 }
 
-export default function ({ thisItem, imgUrlBase, addresses, balance }: {
+export default function BuyForm({ thisItem, imgUrlBase, addresses, balance }: {
     thisItem: NonNullable<itemQueryResultType>,
     imgUrlBase: string,
     addresses: address[],

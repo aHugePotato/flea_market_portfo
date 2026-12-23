@@ -4,6 +4,6 @@ export const metadata: Metadata = {
     description: "マイページ",
 }
 
-export default async function ({ children }: LayoutProps<"/mypage">) {
+export default async function MypageLayout({ children }: LayoutProps<"/mypage">) {
   return children
 }

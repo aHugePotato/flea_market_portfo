@@ -6,7 +6,7 @@ import { getValidUser } from "@/utils/helpers";
 
 export const instant = false
 
-export default async function ({ children }: LayoutProps<"/">) {
+export default async function MainLayout({ children }: LayoutProps<"/">) {
  
   await connection()
   const thisUser = await getValidUser(await auth())

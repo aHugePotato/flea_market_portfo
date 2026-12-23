@@ -5,7 +5,7 @@ import PaginationItem from "@mui/material/PaginationItem";
 
 type SearchParams = Record<string, string | string[] | undefined>
 
-export default function ({ color, sx, count, page, basePath, query }: {
+export default function Pagination({ color, sx, count, page, basePath, query }: {
     color: PaginationProps["color"],
     sx?: object,
     count: number,

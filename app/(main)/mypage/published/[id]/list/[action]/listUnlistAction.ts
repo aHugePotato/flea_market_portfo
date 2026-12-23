@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { getValidUserOrRedirect } from "@/utils/helpers"
 
-export default async function (formData: FormData) {
+export default async function listUnlistAction(formData: FormData) {
     const item_id = formData.get("item_id") as string
     const action = formData.get("action") as string
     const thisUserId = (await getValidUserOrRedirect(await auth())).id

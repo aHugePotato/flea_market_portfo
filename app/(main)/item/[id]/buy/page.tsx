@@ -11,7 +11,7 @@ import getItem from "./getItem";
 import { getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false
-export default async function ({
+export default async function BuyPage({
     params,
 }: {
     params: Promise<{ id: string }>

@@ -20,7 +20,7 @@ import InputLabel from "@mui/material/InputLabel";
 import { useActionState, useState } from "react";
 import Checkbox from "@mui/material/Checkbox";
 
-export default function () {
+export default function AddressAddForm() {
     const [postalCode, setPostalCode] = useState("")
     const [address1, setAddress1] = useState("東京都")
     const [address2, setAddress2] = useState("")

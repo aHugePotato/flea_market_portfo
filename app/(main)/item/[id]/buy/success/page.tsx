@@ -6,7 +6,7 @@ import NLink from "@/components/NLink"
 import { ConfirmButton, ConfirmCancelButton } from "@/components/CustomMuiComponents"
 export const instant = false
 
-export default function () {
+export default function BuySuccessPage() {
     return (
         <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", p: "25px" }}>
             <Box sx={

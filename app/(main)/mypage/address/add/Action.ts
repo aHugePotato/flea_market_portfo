@@ -21,7 +21,7 @@ const addressSchema = z.object({
     default: z.literal("true").optional()
 })
 
-export default async function (previousState: any, formData: FormData) {
+export default async function addAddressAction(previousState: any, formData: FormData) {
     const thisUserId = (await getValidUserOrRedirect(await auth())).id
     let error: object | null = null
 

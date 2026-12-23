@@ -12,7 +12,7 @@ import { getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false
 
-export default async function () {
+export default async function Mypage() {
     await connection()
     const thisUser = await getValidUserOrRedirect(await auth())
 

@@ -7,7 +7,7 @@ import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import itemLikeAction from "@/lib/itemLikeAction"
 import { LineClampTypography } from "@/components/CustomMuiComponents"
 
-export default function ({ title, imgUrl, itemId, userLikeId, linkUrlPath, sx, imageSizes, price }: {
+export default function ItemCardWithFav({ title, imgUrl, itemId, userLikeId, linkUrlPath, sx, imageSizes, price }: {
     title: string,
     imgUrl: string,
     itemId: string,

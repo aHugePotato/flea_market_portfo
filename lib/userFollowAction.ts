@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { getValidUserOrRedirect } from "@/utils/helpers"
 
-export default async function (formData: FormData) {
+export default async function userFollowAction(formData: FormData) {
     const target_user_id = formData.get("target_user_id") as string, follow_id = formData.get("follow_id") as string
     const thisUserId = (await getValidUserOrRedirect(await auth())).id
     if(thisUserId===target_user_id)

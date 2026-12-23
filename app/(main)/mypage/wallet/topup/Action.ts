@@ -10,7 +10,7 @@ import { Prisma } from "@/generated/prisma/client"
 import { headers } from "next/headers"
 import { getValidUserOrRedirect } from "@/utils/helpers"
 
-export default async function (formData: FormData) {
+export default async function topupWalletAction(formData: FormData) {
     let _amount = formData.get("amount") as string, payment_method = formData.get("payment_method") as string
     let amount: number
     const thisUserId = (await getValidUserOrRedirect(await auth())).id

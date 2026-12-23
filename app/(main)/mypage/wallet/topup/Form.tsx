@@ -14,7 +14,7 @@ import RadioGroup from "@mui/material/RadioGroup";
 import action from "./action";
 import { OutlinedFormControlLabel } from "@/components/CustomMuiComponents";
 
-export default function () {
+export default function WalletTopupForm() {
     return (
         <Box component="form" action={action} sx={{
             mt: "100px",

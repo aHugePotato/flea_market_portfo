@@ -14,7 +14,7 @@ type Props = {
     mainImgSizes: string
 }
 
-export default function (props: Props) {
+export default function Carousel(props: Props) {
     return (
         <CarouselProvider
             naturalSlideWidth={100}

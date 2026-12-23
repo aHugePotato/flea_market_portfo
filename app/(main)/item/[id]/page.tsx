@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     description: "商品ページ",
 }
 
-export default async function ({
+export default async function ItemPage({
     params,
 }: {
     params: Promise<{ id: string }>

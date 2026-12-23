@@ -2,7 +2,7 @@
 import SuccessScreen from "@/components/SuccessScreen";
 
 export const instant = false
-export default async function ({
+export default async function WalletTopupSuccessPage({
     searchParams,
 }: {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>

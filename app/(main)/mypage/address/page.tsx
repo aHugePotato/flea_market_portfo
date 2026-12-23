@@ -16,7 +16,7 @@ import { getValidUserOrRedirect } from "@/utils/helpers";
 import BackLink from "@/components/BackLink";
 
 export const instant = false
-export default async function () {
+export default async function AddressPage() {
     await connection()
     const thisUser = await getValidUserOrRedirect(await auth())
 

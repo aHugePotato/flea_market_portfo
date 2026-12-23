@@ -6,7 +6,7 @@ import { auth } from "@/auth";
 import { getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false
-export default async function () {
+export default async function AddressAddPage() {
     await connection()
     await getValidUserOrRedirect(await auth())
 

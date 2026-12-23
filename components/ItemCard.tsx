@@ -4,7 +4,7 @@ import NLink from "./NLink"
 import Typography from "@mui/material/Typography"
 import { LineClampTypography } from "./CustomMuiComponents"
 
-export default function ({ title, imgUrl, linkUrlPath, sx, imageSizes, price }: {
+export default function ItemCard({ title, imgUrl, linkUrlPath, sx, imageSizes, price }: {
     title: string,
     imgUrl: string,
     linkUrlPath: string

@@ -17,7 +17,7 @@ const NavPBox = styled(Box)<BoxProps>(({ theme }) => ({
 }))
 
 
-export default function ({ currentPage, sx }: { currentPage: string, sx?: object }) {
+export default function NavPanel({ currentPage, sx }: { currentPage: string, sx?: object }) {
 
     return (
         <Box sx={{

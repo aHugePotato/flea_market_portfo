@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   description: "ユーザーページ",
 }
 
-export default async function ({
+export default async function UserPage({
   searchParams,
   params,
 }: {

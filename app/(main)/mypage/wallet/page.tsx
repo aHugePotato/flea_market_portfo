@@ -14,7 +14,7 @@ import Pagination from "@/components/Pagination";
 import { getValidUserOrRedirect } from "@/utils/helpers";
 
 export const instant = false
-export default async function ({
+export default async function WalletPage({
     searchParams,
 }: {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>

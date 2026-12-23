@@ -12,7 +12,7 @@ import { getValidUserOrRedirect } from "@/utils/helpers";
 import BackLink from "@/components/BackLink";
 
 export const instant = false
-export default async function ({
+export default async function FollowPage({
     searchParams,
 }: {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
