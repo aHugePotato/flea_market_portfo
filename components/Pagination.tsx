@@ -1,5 +1,5 @@
 "use client"
-import Pagination, { PaginationProps } from "@mui/material/Pagination";
+import MuiPagination, { PaginationProps } from "@mui/material/Pagination";
 import NLink from "@/components/NLink"
 import PaginationItem from "@mui/material/PaginationItem";
 
@@ -27,7 +27,7 @@ export default function Pagination({ color, sx, count, page, basePath, query }: 
         }
     }
     return (
-        <Pagination
+        <MuiPagination
             count={count}
             page={page}
             color={color}
