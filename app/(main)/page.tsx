@@ -68,12 +68,12 @@ export default async function Home({
         display: "flex", justifyContent: "center", minWidth: 0,
       }}>
         <Box sx={{
-          minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto", "--item-size": "210px",
-          width: { xs: "100%", md: "calc( (var(--item-size) + 2px) * 4 + 10px * (4 - 1))" },
+          minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto", "--item-size": "205px",
+          width: { xs: "100%", md: "calc( (var(--item-size) + 2px) * 4 + 15px * (4 - 1))" },
         }}>
           <Box sx={{
             display: "grid", gridTemplateColumns: !items.length ? null : { xs: "repeat(2,1fr)", md: "repeat(auto-fill,var(--item-size))" },
-            height: "fit-content", gap: "10px", justifyContent: items.length ? "center" : null,
+            height: "fit-content", gap: { xs: "10px", sm: "15px" }, justifyContent: items.length ? "center" : null,
           }}>
             <Typography component="h1" variant="h6"
               sx={{ mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
