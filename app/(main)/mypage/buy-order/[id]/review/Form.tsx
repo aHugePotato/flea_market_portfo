@@ -16,7 +16,7 @@ export default function ReviewForm({ orderId }: { orderId: string }) {
     const [state, formAction, isPending] = useActionState(reviewAction, null);
 
     return (
-        <Box component="form" action={formAction} sx={{ mt: "100px", display: "grid", gap: "25px" }}>
+        <Box component="form" action={formAction} sx={{ mx: { xs: "10px", md: "20px" }, mt: "100px", display: "grid", gap: "25px" }}>
             <input type="hidden" name="order_id" value={orderId} />
             <input type="hidden" name="received" value={received ? "true" : "false"} />
             <Box>

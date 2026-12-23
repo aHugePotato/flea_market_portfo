@@ -67,7 +67,7 @@ export default async function BasicInfoPage() {
                             m: 0,
                             "&>div": {
                                 px: "0.25em", display: "grid", gridTemplateColumns: { xs: "auto 1fr" },
-                                columnGap: "5%", py: "14px", borderTop: "1px solid", borderColor: "borderGray.main",
+                                columnGap: { xs: "5%", md: "10%" }, py: "14px", borderTop: "1px solid", borderColor: "borderGray.main",
                             },
                             "&>div:last-child": { borderBottom: "1px solid", borderColor: "borderGray.main" },
                             "& dt": { fontWeight: 500, overflowWrap: "anywhere" },

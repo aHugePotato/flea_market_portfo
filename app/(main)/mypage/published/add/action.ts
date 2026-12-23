@@ -16,7 +16,7 @@ const itemSchema = z.object({
     category: z.coerce.number().int(),
     condition: z.coerce.number().int(),
     price: z.coerce.number().int().min(0).max(99999999),
-    shipping_fee: z.coerce.number().int().min(0).max(99999999),
+    shipping_fee: z.coerce.number().int().min(0).max(99999999).default(0),
     images: z.array(z.string().min(1).max(64)).max(10).optional(),
 })
 
@@ -45,7 +45,7 @@ export default async function createItemAction(
     ])
 
     if (!itemCondition || !itemCategory)
-        return { error: "選択したカテゴリーまたは商品の状態が無効です。" }
+        return { error: "カテゴリーまたは商品の状態が無効です。" }
 
     await prisma.item.create({
         data: {

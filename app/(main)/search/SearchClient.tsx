@@ -291,8 +291,8 @@ export default function SearchClient({
                     />
                 </Box>
                 <Box sx={{
-                    display: "grid", height: "fit-content", mt: "15px","--item-size":"180px",
-                    gridTemplateColumns: !items.length ? null : { xs: "repeat(2,1fr)", md: "repeat(auto-fill,minmax(var(--item-size),1fr))" },
+                    display: "grid", height: "fit-content", mt: "15px", "--item-size": "180px",
+                    gridTemplateColumns: !items.length ? null : { xs: "repeat(2,1fr)", sm: "repeat(3,1fr)", md: "repeat(auto-fill,minmax(var(--item-size),1fr))" },
                     gap: "10px",
                 }}>
                     {items.length ? (

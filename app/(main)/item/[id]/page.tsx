@@ -87,7 +87,7 @@ export default async function ({
     return (
         <Box sx={{
             display: "flex", justifyContent: "center", minWidth: 0,
-            py: "50px", px: { xs: "10px", sm: "50px" }
+            pt: "50px", pb: "125px", px: { xs: "10px", sm: "50px" }
         }}>
             <Box sx={{
                 width: "950px", display: "grid", height: "fit-content",
@@ -101,7 +101,7 @@ export default async function ({
                     overflow: "auto", pl: { xs: 0, md: "50px" }, pt: { xs: "50px", md: 0 }
                 }}>
                     <Typography variant="h5" component="h1" >{thisItem.name}</Typography>
-                    <Box sx={{ mt: "10px", pr: "15px", pb: "1em", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <Box sx={{ mt: "20px", pr: "15px", pb: "1em", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <Typography sx={{ color: grey[800] }}>
                             {dateToDateString(thisItem.createdAt!)}
                         </Typography>
@@ -120,7 +120,6 @@ export default async function ({
                     </Box>
                     <Typography variant="h4" sx={{ mt: "40px", color: "priceRed.main" }}>
                         ￥{thisItem.price}
-                        <span style={{ color: "gray", fontSize: "0.45em" }}>&nbsp;税込</span>
                     </Typography>
                     <Typography sx={{ display: "flex", mt: "2px", pl: "0.35em" }}>
                         送料&nbsp;:&nbsp;

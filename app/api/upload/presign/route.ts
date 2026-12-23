@@ -6,23 +6,40 @@ import { z } from "zod";
 import { getValidUser } from "@/utils/helpers";
 import { auth } from "@/auth";
 
-const uploeadRequestSchema = z.object({
+const MAX_UPLOAD_SIZE = 24 * 1024 * 1024;
+const ALLOWED_IMAGE_TYPES = [
+    "image/avif",
+    "image/gif",
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+] as const;
+const MIME_EXTENSION = {
+    "image/avif": "avif",
+    "image/gif": "gif",
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+} as const;
+
+const uploadRequestSchema = z.object({
     uploadType: z.enum(["item", "profPic"]),
-    extension: z.string(),
-    contentType: z.string(),
-    size: z.number(),
+    contentType: z.enum(ALLOWED_IMAGE_TYPES),
+    size: z.number().int().positive().max(MAX_UPLOAD_SIZE),
 });
 
 export async function POST(request: Request) {
-    if (!getValidUser(await auth())) return new NextResponse(null, { status: 403 });
+    const user = await getValidUser(await auth());
+    if (!user) return new NextResponse(null, { status: 403 });
+
     try {
         const body = await request.json();
-        const validation = uploeadRequestSchema.safeParse(body);
+        const validation = uploadRequestSchema.safeParse(body);
         if (!validation.success)
             return new NextResponse(null, { status: 400 });
 
-        const { uploadType, extension, contentType, size } = validation.data;
-        const uniqueKey = `${uploadType}/${crypto.randomUUID()}.${extension}`;
+        const { uploadType, contentType, size } = validation.data, extension = MIME_EXTENSION[contentType]
+        const uniqueKey = `${uploadType}/${crypto.randomUUID()}.${extension}`
 
         const command = new PutObjectCommand({
             Bucket: process.env.R2_BUCKET_NAME,

@@ -44,6 +44,7 @@ export default function SortSelect({
                     </InputAdornment>
                 }
                 sx={{
+                    "& fieldset": { borderColor: "borderGray.main", },
                     width: "fit-content", height: "2em", px: 0,
                     "&>.MuiSelect-select:not(#specificityUp)": { pr: "0.5em", pl: "2.5em", ml: "-2.5em" },
                     "&>.MuiSelect-icon": { display: "none" }, ...sx

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     default: "フリマ"
   },
   description: "フリマサイト",
+  icons: { icon: "/img/favicon.svg" }
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -103,8 +103,8 @@ export default async function BuyOrderDetailPage({
                             </Box>
                         </Box>
                         <Box sx={{
-                            display: "flex",
-                            flexDirection: { xs: "row", md: "column" },
+                            mt: "10px",
+                            display: "flex", flexDirection: { xs: "row", md: "column" }, flexWrap: "wrap",
                             justifyContent: { xs: "flex-end", md: "center" },
                             gap: "6px",
                             alignItems: { md: "stretch" },

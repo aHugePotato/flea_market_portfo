@@ -11,7 +11,6 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import CloseIcon from '@mui/icons-material/Close';
 import React, { useEffect, useState, type MouseEvent, type SubmitEvent } from "react";
-import Paper from "@mui/material/Paper";
 import Image from "next/image";
 import { User } from "next-auth";
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
@@ -23,6 +22,7 @@ import SwipeableDrawer from "@mui/material/SwipeableDrawer";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useDebouncedCallback } from 'use-debounce'
 import Typography from "@mui/material/Typography";
+import Drawer from "@mui/material/Drawer";
 
 interface recommendation { category?: { id: string, name: string } }
 
@@ -109,45 +109,42 @@ export default function Navbar({ user, objectBaseUrl }: {
     : "/img/no_profile_pic.jpg"
 
   const mobileSearchMenu = !isDesktop && (
-    <Box sx={{
-      display: { xs: (mobileSearchMenuOpen ? "block" : "none"), md: "none" },
-      position: "fixed", top: 0, left: 0,
-      width: "100%", height: "100%",
-      backgroundColor: "rgb(0 0 0 / 0.5)"
-    }}
-      onClick={e => { if (e.target === e.currentTarget) setmobileSearchMenuOpen(false) }
-      }
+    <Drawer
+      anchor="top"
+      open={mobileSearchMenuOpen}
+      onClose={() => setmobileSearchMenuOpen(false)}
+      transitionDuration={0}
+      elevation={0}
+      slotProps={{
+        paper: { sx: { width: "100%", borderRadius: 0, boxShadow: "none", minHeight: "4.5em" } }
+      }}
     >
-      <Paper sx={{
-        width: "100%", borderRadius: 0, boxShadow: "none", minHeight: "4.5em"
-      }}>
-        <Box component="form"
-          onSubmit={handleSubmit}
-          onKeyDown={handleKeyDown}
-          sx={{ px: "1em", py: "0.5em", display: "flex", alignItems: "center", gap: "0.5em" }}>
-          <SearchBar
-            sx={{ flexGrow: 1, minWidth: 0, borderRadius: "100em" }}
-            keyword={keyword}
-            onInputChange={handleSearchChange}
-            autoFocus
-          />
-          <CustomIconButton type="button" size="small"
-            sx={{ borderRadius: "50%", flexShrink: 0 }}
-            aria-label="検索を閉じる" onClick={() => setmobileSearchMenuOpen(false)}
-          >
-            <CloseIcon />
-          </CustomIconButton>
-        </Box>
-        {keyword !== "" &&
-          <RecomList
-            keyword={keyword}
-            recommendations={recommendations}
-            activeRecom={activeRecom}
-            onClick={handleSearch}
-            sx={{ pt: "0.5em", pb: "0.5em", px: "0.5em" }}
-          />}
-      </Paper>
-    </Box >
+      <Box component="form"
+        onSubmit={handleSubmit}
+        onKeyDown={handleKeyDown}
+        sx={{ px: "1em", py: "0.5em", display: "flex", alignItems: "center", gap: "0.5em" }}>
+        <SearchBar
+          sx={{ flexGrow: 1, minWidth: 0, borderRadius: "100em" }}
+          keyword={keyword}
+          onInputChange={handleSearchChange}
+          autoFocus
+        />
+        <CustomIconButton type="button" size="small"
+          sx={{ borderRadius: "50%", flexShrink: 0 }}
+          aria-label="検索を閉じる" onClick={() => setmobileSearchMenuOpen(false)}
+        >
+          <CloseIcon />
+        </CustomIconButton>
+      </Box>
+      {keyword !== "" &&
+        <RecomList
+          keyword={keyword}
+          recommendations={recommendations}
+          activeRecom={activeRecom}
+          onClick={handleSearch}
+          sx={{ pb: "1em", px: "0.5em" }}
+        />}
+    </Drawer>
   )
   const profileMenu = user && !isDesktop && (
     <SwipeableDrawer

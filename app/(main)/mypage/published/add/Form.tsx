@@ -329,7 +329,6 @@ export default function PublishedAddForm({
                     type="number"
                     variant="standard"
                     defaultValue={0}
-                    required
                     placeholder="0"
                     slotProps={{
                         htmlInput: { min: 0, max: 1000000, step: 1 },

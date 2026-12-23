@@ -27,7 +27,7 @@ export default async function SendItemPage({ params }: { params: Promise<{ id: s
     if (!order || order.status !== order_status.paid || order.delivery_status !== order_delivery_status.not_sent) notFound();
 
     return (
-        <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, pt: "10px", pb: "25px", px: { xs: "15px", md: "50px" } }}>
+        <Box sx={{ display: "flex", justifyContent: "center", minWidth: 0, pt: "10px", pb: "25px", px: "5px" }}>
             <Box sx={{ width: "100%", maxWidth: "500px", minWidth: 0 }}>
                 <Box sx={{ display: "flex", justifyContent: "center", position: "relative" }}>
                     <Box sx={{ position: "absolute", top: 0, left: 0, display: "flex", height: "100%", alignItems: "center" }}>

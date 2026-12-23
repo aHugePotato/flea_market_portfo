@@ -35,7 +35,7 @@ export default async function PublishedPage({
             skip: (curPage - 1) * 10, take: 10,
             orderBy: { createdAt: "desc" },
             include: {
-                item_img: { take: 1 },
+                item_img: { take: 1, orderBy: { order: "asc" } },
                 order: {//完成してない注文
                     where: { status: { in: [order_status.pending, order_status.paid] } },
                     select: { id: true },
@@ -126,7 +126,7 @@ export default async function PublishedPage({
                                                     mt: { xs: "8px", md: 0 }, py: { md: "4px" },
                                                     "&>*:not(:first-child)": { mt: { md: "5px" }, },
                                                     "& .MuiButtonBase-root": {
-                                                        display:"flex",minWidth: "75px", width: { md: "100%" }, height: { md: "2em" },
+                                                        display: "flex", minWidth: "75px", width: { md: "100%" }, height: { md: "2em" },
                                                         fontWeight: "normal"
                                                     }
                                                 }}>

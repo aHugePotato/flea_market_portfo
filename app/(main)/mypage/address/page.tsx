@@ -60,7 +60,7 @@ export default async function () {
                                             border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px"
                                         }}>
                                             <Box sx={{
-                                                p: "10px", pb: "0", display: "flex", justifyContent: "space-between", alignItems: "center"
+                                                p: "10px", pb: "0", display: "flex", columnGap:"20px", alignItems: "center"
                                             }}>
                                                 <Typography component="h2" sx={{ fontWeight: "600", fontSize: "1.1em" }}>{a.address_name}</Typography>
                                                 {a.default && <Typography component="h2" sx={{ color: "gray", fontSize: "0.9em" }}>デフォルト</Typography>}
@@ -68,7 +68,7 @@ export default async function () {
                                             <Box sx={{
                                                 display: "grid", gridTemplateAreas: { xs: "'a' 'b'", md: "'a b'" },
                                                 gridTemplateColumns: { md: "1fr auto" }, columnGap: "20px",
-                                                px: "12px", py: "10px",
+                                                px: "12px", py: "10px", pt: "4px"
                                             }}>
                                                 <Box sx={{ pb: "10px" }}>
                                                     <Typography>{a.last_name}&nbsp;{a.first_name}&nbsp;&nbsp;{a.phone}</Typography>
@@ -79,8 +79,9 @@ export default async function () {
                                                     minWidth: 0,
                                                     display: "flex", flexDirection: { xs: "row", md: "column" }, gap: { xs: "5px", md: 0 },
                                                     justifyContent: { xs: "flex-end", md: "flex-start" }, flexWrap: "wrap", alignItems: "strech",
-                                                    "&>*": { mt: { xs: "8px", md: "5px" }, },
+                                                    "&>*": { mt: { xs: "8px", md: "0px" }, },
                                                     "& .MuiButtonBase-root": {
+                                                        "&:not(:first-child)": { mt: "5px" },
                                                         minWidth: "75px", height: { md: "2em" }, width: "90px",
                                                         fontWeight: "normal"
                                                     }

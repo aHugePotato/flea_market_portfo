@@ -57,7 +57,7 @@ export default function LoginForm({ callbackUrl }: { callbackUrl: string }) {
                 <form action={formAction}>
                     <input type="hidden" name="provider_id" value="google" />
                     <input type="hidden" name="callbackUrl" value={callbackUrl} />
-                    <NothingButtonBase type="submit" sx={{
+                    <NothingButtonBase type="submit" disabled={pending} sx={{
                         mt: "20px", width: "100%", px: "20px", py: "10px",
                         display: "flex", columnGap: "15px",
                         border: "1px solid", borderColor: "borderGray.main", borderRadius: "8px",

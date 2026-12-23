@@ -29,7 +29,7 @@ const baseTheme = createTheme()
 const theme = createTheme({
     palette: {
         primary: {
-            main: "#bee805",
+            main: "#BAE805",
             contrastText: "#000000"
         },
         borderGray: {
@@ -38,7 +38,7 @@ const theme = createTheme({
             dark: "#D8D8D8"
         },
         priceRed: {
-            main: red[600]
+            main: red[400]
         },
         linkBlue: {
             main: blue[700],

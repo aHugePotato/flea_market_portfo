@@ -15,7 +15,7 @@ export default function SendItemForm({ orderId }: { orderId: string }) {
     const [, formAction, isPending] = useActionState(sendItemAction, null);
 
     return (
-        <Box component="form" action={formAction} sx={{ mt: "100px", display: "grid", gap: "25px" }}>
+        <Box component="form" action={formAction} sx={{ mx: { xs: "10px", md: "20px" }, mt: "100px", display: "grid", gap: "25px" }}>
             <input type="hidden" name="order_id" value={orderId} />
             <input type="hidden" name="sent" value={sent ? "true" : "false"} />
             <Box>

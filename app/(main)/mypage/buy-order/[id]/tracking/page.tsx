@@ -50,7 +50,7 @@ export default async function OrderTrackingPage({
             <Box sx={{ width: "100%", maxWidth: "900px", minWidth: 0 }}>
                 <Box sx={{ display: "flex", justifyContent: "center", position: "relative", mt: "0px" }}>
                     <Box sx={{ position: "absolute", top: 0, left: 0, display: "flex", height: "100%", alignItems: "center" }}>
-                        <BackLink href={`/mypage/sell-order/${order.id}`} hideLabel style={{ fontSize: "1.25em" }} />
+                        <BackLink href={`/mypage/buy-order/${order.id}`} hideLabel style={{ fontSize: "1.25em" }} />
                     </Box>
                     <Typography component="h1" variant="h6" sx={{ fontSize: "1.1em" }}>
                         配送状況

@@ -39,7 +39,11 @@ export default async function SearchPage({
 
     const where: Prisma.itemWhereInput = {
         status: item_status.listed,
-        ...(keyword ? { name: { contains: keyword, mode: "insensitive" } } : {}),
+        ...(keyword ? {
+            OR: [{ name: { contains: keyword, mode: "insensitive" } },
+            { description: { contains: keyword, mode: "insensitive" } }
+            ]
+        } : {}),
         ...(category !== undefined ? { category_id: category } : {}),
         ...(conditions.length ? { conditon_id: { in: conditions } } : {}),
         ...((minPrice !== undefined || maxPrice !== undefined) ? {

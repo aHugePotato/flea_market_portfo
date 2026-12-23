@@ -30,8 +30,8 @@ export default function ({ title, imgUrl, itemId, userLikeId, linkUrlPath, sx, i
                 <Box component="form" action={itemLikeAction} sx={{ position: "absolute", top: 0, right: 0, p: "3px" }}>
                     <IconButton type="submit" size="small" sx={{ color: "gold", }} aria-label="いいねする">
                         {userLikeId ?
-                            <StarRoundedIcon sx={{ filter: "drop-shadow(0 0 1px rgb(0 0 0 / 0.5))" }} /> :
-                            <StarBorderRoundedIcon sx={{ filter: "drop-shadow(0 0 1px rgb(0 0 0 / 0.5))" }} />}
+                            <StarRoundedIcon sx={{ filter: "drop-shadow(0 0 2px rgb(0 0 0 / 0.3))" }} /> :
+                            <StarBorderRoundedIcon sx={{ filter: "drop-shadow(0 0 2px rgb(0 0 0 / 0.3))" }} />}
                     </IconButton>
                     <input type="hidden" name="item_id" value={itemId ?? ""} />
                     <input type="hidden" name="item_like_id" value={userLikeId ?? ""} />

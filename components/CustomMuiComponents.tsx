@@ -22,7 +22,7 @@ export const CustomIconButton = styled(IconButton)((theme) => ({
 })) as typeof IconButton
 
 export const NothingButtonBase = styled(ButtonBase)<ButtonBaseProps & { href?: string }>({
-    fontSize: "inherit", lineHeight: "inherit",
+    fontSize: "inherit", lineHeight: "inherit", font: "inherit",
     display: "block", width: "auto", textAlign: "left"
 })
 
@@ -55,17 +55,22 @@ export const OutlinedFormControlLabel = styled(FormControlLabel)<FormControlLabe
 }));
 
 export function GreySelect<Value = unknown>(props: SelectProps<Value>) {
-    return <Select<Value> {...props} MenuProps={{
-        anchorOrigin: { vertical: 'bottom', horizontal: 'left', },
-        transformOrigin: { vertical: 'top', horizontal: 'left', },
-        ...props.MenuProps,
-        sx: {
-            maxHeight: "300px",
-            "& .MuiMenuItem-root": { backgroundColor: "white", },
-            "& .MuiMenuItem-root.Mui-selected,& .MuiMenuItem-root.Mui-selected:hover": { backgroundColor: "#F0F0F0" },
-            ...props.MenuProps?.sx
-        }
-    }} />
+    return <Select<Value> {...props}
+        MenuProps={{
+            anchorOrigin: { vertical: 'bottom', horizontal: 'left', },
+            transformOrigin: { vertical: 'top', horizontal: 'left', },
+            ...props.MenuProps,
+            sx: {
+                maxHeight: "400px",
+                "& .MuiMenuItem-root": { backgroundColor: "white", },
+                "& .MuiMenuItem-root.Mui-selected,& .MuiMenuItem-root.Mui-selected:hover": { backgroundColor: "#F0F0F0" },
+                ...props.MenuProps?.sx
+            }
+        }}
+        sx={{
+            "& fieldset": { borderColor: "borderGray.dark", },
+            ...props.sx
+        }} />
 }
 
 /** variant ="outlined"が必要 */
@@ -96,7 +101,7 @@ export function PrimaryCardButton(props: ButtonProps) {
 
 export const GrayCardButton = styled(Button)<ButtonProps>(({ theme }) => ({
     color: theme.palette.text.primary,
-    borderRadius:"8px",
+    borderRadius: "8px",
     height: "2.25em",
     backgroundColor: grey[100],
     "&:hover": { backgroundColor: "#00000020" }
