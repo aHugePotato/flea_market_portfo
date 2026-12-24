@@ -68,29 +68,31 @@ export default async function Home({
         display: "flex", justifyContent: "center", minWidth: 0,
       }}>
         <Box sx={{
-          minHeight: "100%", display: "grid", gridTemplateRows: "1fr auto", "--item-size": "205px",
-          width: { xs: "100%", md: "calc( (var(--item-size) + 2px) * 4 + 15px * (4 - 1))" },
+          minHeight: "100%", display: "grid", gridTemplateRows: "auto 1fr auto", "--item-size": "210px",
+          width: { xs: "100%", md: "960px" },
         }}>
+          <Typography component="h1" variant="h6"
+            sx={{ mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
+            おすすめ
+          </Typography>
           <Box sx={{
-            display: "grid", gridTemplateColumns: !items.length ? null : { xs: "repeat(2,1fr)", md: "repeat(auto-fill,var(--item-size))" },
-            height: "fit-content", gap: { xs: "10px", sm: "15px" }, justifyContent: items.length ? "center" : null,
+            mt:"10px", display: "grid", gridTemplateColumns: !items.length ? null : {
+              xs: "repeat(2,1fr)", sm: "repeat(3,1fr)", md: "repeat(auto-fill,minmax(var(--item-size), 1fr))"
+            },
+            height: "fit-content", gap: { xs: "10px", md: "18px" }, justifyContent: items.length ? "center" : null,
           }}>
-            <Typography component="h1" variant="h6"
-              sx={{ mt: 0, mb: "0.5em", gridArea: "1 / 1 / 2 / -1" }}>
-              おすすめ
-            </Typography>
             {items.length ?
               items.map((a) => {
                 let imgUrl = a.item_img.length ? process.env.R2_URL! + a.item_img[0].object_id : "/img/no_image.jpg"
                 return (<ItemCardWithFav title={a.name} price={a.price} imgUrl={imgUrl} linkUrlPath={`/item/${a.id}`}
-                  imageSizes="(min-width: 600px) 225px, 50vw"
+                  imageSizes="(min-width: 600px) 210px, 50vw"
                   itemId={a.id} userLikeId={a.item_like?.length ? a.item_like[0].id : ""}
-                  sx={{ width: { xs: "100%", md: "var(--item-size)" } }} key={a.id} />
+                  sx={{ width: { xs: "100%" } }} key={a.id} />
                 )
               })
               :
-              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "2/1/3/-1" }}>
-                <Typography sx={{ color: "grey", py: "100px" }}>商品がありません。</Typography>
+              <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gridArea: "1/1/2/-1" }}>
+                <Typography sx={{ color: "grey", py: "200px" }}>商品がありません。</Typography>
               </Box>
             }
           </Box>
